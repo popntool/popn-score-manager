@@ -1,4 +1,3 @@
-import{drawOfficialBadge}from"./chart-badges.js?v=3.3.87";
 import{popClassSelection,songPopClass}from"./scores.js?v=3.3.79";
 import{medalInfo}from"./ui.js?v=3.2.49";
 
@@ -84,9 +83,15 @@ async function drawScoreTile(ctx,row,x,y,w,h){
  rounded(ctx,x,y,w,h,8,PANEL,LINE,2);
  const cell=scoreTileLayout(x,y,w,h);
  await drawBanner(ctx,row,cell.banner.x,cell.banner.y,cell.banner.w,cell.banner.h,false);
- const badgeSize=Math.min(39,cell.chart.h);
- drawOfficialBadge(ctx,row.chart,'chart',null,cell.chart.x+(cell.chart.w-badgeSize)/2,cell.chart.y+(cell.chart.h-badgeSize)/2,badgeSize);
- drawOfficialBadge(ctx,row.chart,'level',row.level,cell.level.x+(cell.level.w-badgeSize)/2,cell.level.y+(cell.level.h-badgeSize)/2,badgeSize);
+ const chartPalette={LIGHT:'#3695d5',NORMAL:'#33b75d',HYPER:'#efbd31',EX:'#e9478e'};
+ const chartShort={LIGHT:'L',NORMAL:'N',HYPER:'H',EX:'EX'};
+ const chartLabel=chartShort[row.chart]||String(row.chart||'').toUpperCase();
+ const chartFill=chartPalette[row.chart]||'#e9eef8';
+ // Keep a simple, centered color-backed difficulty label; level is plain text.
+ const chartBoxW=Math.min(35,cell.chart.w-6),chartBoxH=24;
+ rounded(ctx,cell.chart.x+(cell.chart.w-chartBoxW)/2,cell.chart.y+(cell.chart.h-chartBoxH)/2,chartBoxW,chartBoxH,12,chartFill,null,0);
+ text(ctx,chartLabel,cell.chart.x+cell.chart.w/2,cell.chart.y+cell.chart.h/2,14,900,'#141414','center');
+ text(ctx,String(Number(row.level)||'－'),cell.level.x+cell.level.w/2,cell.level.y+cell.level.h/2,16,800,INK,'center');
  const medalSize=Math.min(34,cell.medal.h);
  await drawMedal(ctx,row,cell.medal.x+(cell.medal.w-medalSize)/2,cell.medal.y+(cell.medal.h-medalSize)/2,medalSize,true);
  drawMetricColumn(ctx,'スコア',String(Number(row.version_score||0)),cell.score);
