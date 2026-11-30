@@ -21,11 +21,10 @@ export function historyDiff(before,after){const old=new Map((before||[]).map(r=>
 const psr=rows=>popClassSelection(rows||[]).total;
 export async function listUpdateHistory(versionId=null){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');let query=db.from('update_histories').select('id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,psr_before,psr_after,changed_count').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(versionId)query=query.eq('game_version_id',versionId);const{data,error}=await query;if(error)throw error;return data||[];}
 export async function getUpdateHistory(id){const db=requireDb();const{data:{user}}=await db.auth.getUser();if(!user)throw new Error('ログインしてください');const{data,error}=await db.from('update_histories').select('*').eq('id',id).eq('user_id',user.id).single();if(error)throw error;return data;}
+export async function deleteUpdateHistory(id){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');const{error}=await db.from('update_histories').delete().eq('id',id).eq('user_id',user.id);if(error)throw error;return true;}
 export async function saveUpdateHistory({rows,version,official,source='manual',fallbackBefore=null,fallbackOfficial=null}){
  if(!version?.id)throw new Error('ゲームバージョンが選択されていません');const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');
  const{data:prior,error:priorError}=await db.from('update_histories').select('created_at,after_snapshot,official_after,psr_after').eq('user_id',user.id).eq('game_version_id',version.id).order('created_at',{ascending:false}).limit(1);if(priorError)throw priorError;
- // The first save is a baseline, not an update. Never compare an existing
- // score catalog against an empty history (even after the first official sync).
  const previous=prior?.[0],after=historySnapshot(rows);
  const before=previous?.after_snapshot||after;
  const changes=previous?historyDiff(before,after):[];
@@ -42,34 +41,99 @@ function round(ctx,x,y,w,h,r,fill,stroke=null){ctx.beginPath();ctx.roundRect(x,y
 function when(value){return value?new Date(value).toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'－';}
 const bitmapCache=new Map();
 async function bitmap(url){if(!url)return null;if(bitmapCache.has(url))return bitmapCache.get(url);
- const promise=(async()=>{for(const candidate of [url,`https://wsrv.nl/?url=${encodeURIComponent(new URL(url,location.href).href)}&output=png`]){try{const resp=await fetch(candidate,{mode:'cors',signal:AbortSignal.timeout(6500)});if(resp.ok)return await createImageBitmap(await resp.blob());}catch{}}return null;})();bitmapCache.set(url,promise);return promise;}
-export const HISTORY_IMAGE_PAGE_SIZE=60;
-function crop(ctx,img,x,y,w,h){const r=Math.max(w/img.width,h/img.height),iw=img.width*r,ih=img.height*r;ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,10);ctx.clip();ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);ctx.restore();}
-async function drawValue(ctx,field,x,y){
- const label=field.label.replace('スコア','得点');
- if(field.kind==='medal'){
-  fit(ctx,`${label}：`,x,y,128,16,false,'#52658e');
-  let at=x+128;
-  for(const [v,last] of [[field.before,false],[field.after,true]]){
-   const info=medalInfo(v),icon=await bitmap(info.url),textValue=info.label||'－';
-   if(icon){ctx.drawImage(icon,at,y-12,25,25);at+=28;}
-   else{fit(ctx,textValue,at,y,75,15,true);at+=Math.min(80,ctx.measureText(textValue).width+7);}
-   if(!last){fit(ctx,'→',at,y,25,16,true);at+=26;}
+ const promise=(async()=>{
+  const candidates=[];
+  candidates.push(url);
+  try{
+   const absolute=new URL(url,location.href).href;
+   candidates.push(`https://wsrv.nl/?url=${encodeURIComponent(absolute)}&output=png`);
+  }catch{}
+  for(const candidate of candidates){
+   try{const resp=await fetch(candidate,{mode:'cors',signal:AbortSignal.timeout(6500)});if(resp.ok)return await createImageBitmap(await resp.blob());}catch{}
   }
+  return null;
+ })();bitmapCache.set(url,promise);return promise;}
+export const HISTORY_IMAGE_PAGE_SIZE=60;
+function drawBanner(ctx,img,x,y,w,h){
+ round(ctx,x,y,w,h,12,'#eff3ff','#d9e1f5');
+ if(!img){fit(ctx,'NO IMAGE',x+14,y+h/2,w-28,16,false,'#68789c');return;}
+ const scale=Math.min(w/img.width,h/img.height);
+ const dw=img.width*scale,dh=img.height*scale;
+ ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.clip();
+ ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+ ctx.restore();
+}
+function rankAsset(code){const value=String(code||'none').toLowerCase();if(!value||value==='none')return '';return `./assets/ranks/${value.replace(/\+/g,'plus')}.png`;}
+async function drawMedalPair(ctx,field,x,y,width){
+ fit(ctx,`${field.label}`,x,y,width,15,true,'#52658e');
+ let at=x+96;
+ for(const [value,last] of [[field.before,false],[field.after,true]]){
+  const info=medalInfo(value),icon=await bitmap(info.url),label=info.label||'－';
+  if(icon){ctx.drawImage(icon,at,y-13,26,26);at+=31;}else{fit(ctx,label,at,y,70,14,true,'#1e3367');at+=Math.min(72,ctx.measureText(label).width+6);}
+  if(!last){fit(ctx,'→',at,y,18,15,true,'#8190b3');at+=18;}
+ }
+}
+async function drawRankPair(ctx,field,x,y,width){
+ fit(ctx,`${field.label}`,x,y,width,15,true,'#52658e');
+ let at=x+96;
+ for(const [value,last] of [[field.before,false],[field.after,true]]){
+  const code=String(value||'none');
+  const icon=code!=='none'?await bitmap(rankAsset(code)):null;
+  if(icon){ctx.drawImage(icon,at,y-15,34,30);at+=38;}else{fit(ctx,'－',at,y,18,15,true,'#1e3367');at+=18;}
+  if(!last){fit(ctx,'→',at,y,18,15,true,'#8190b3');at+=18;}
+ }
+}
+async function drawChangeLine(ctx,field,x,y,width){
+ if(field.kind==='score'){
+  fit(ctx,`${field.label}`,x,y,width,15,true,'#52658e');
+  fit(ctx,`${fmt(field.before)} → ${fmt(field.after)}`,x+96,y,width-96,17,false,'#1e3367');
   return;
  }
- const value=v=>field.kind==='score'?fmt(v):(String(v||'none')==='none'?'－':String(v));
- fit(ctx,`${label}：${value(field.before)} → ${value(field.after)}`,x,y,350,17,false,'#1e3367');
+ if(field.kind==='medal')return drawMedalPair(ctx,field,x,y,width);
+ if(field.kind==='rank')return drawRankPair(ctx,field,x,y,width);
 }
 export async function renderUpdateHistoryImage(history,page=0){
- const isBaseline=!history.previous_saved_at;const allEntries=history.changes||[],totalPages=Math.max(1,Math.ceil(allEntries.length/HISTORY_IMAGE_PAGE_SIZE)),pageIndex=Math.min(totalPages-1,Math.max(0,page)),entries=allEntries.slice(pageIndex*HISTORY_IMAGE_PAGE_SIZE,(pageIndex+1)*HISTORY_IMAGE_PAGE_SIZE),w=1100,header=286,rowHeights=entries.map(e=>Math.max(125,92+Math.ceil((e.fields||[]).length/2)*32)),h=header+Math.max(125,rowHeights.reduce((a,b)=>a+b,0))+80;const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.fillStyle='#f4f6ff';ctx.fillRect(0,0,w,h);round(ctx,18,18,w-36,h-36,22,'#fff','#cbd5ef');
- round(ctx,38,36,1024,73,14,'#edf2ff');fit(ctx,isBaseline?'Popn Score Manager  |  初回保存（基準データ）':'Popn Score Manager  |  更新結果',58,72,900,32,true);fit(ctx,`${history.source==='sync'?'公式同期':'手動保存'}　${when(history.created_at)}　${history.game_version_name||''}`,48,142,960,19,false,'#5a6c94');
- round(ctx,40,172,1020,94,15,'#f5f7ff','#d8e0f5');const delta=(now,was,digit)=>isBaseline||was===null||was===undefined?'－':`${now-Number(was)>=0?'+':''}${(now-Number(was)).toFixed(digit)}`;fit(ctx,`ポップンクラス  ${history.official_after===null?'－':Number(history.official_after).toFixed(2)}`,58,205,470,27,true);fit(ctx,`増減 ${history.official_after===null?'－':delta(Number(history.official_after),history.official_before,2)}`,58,240,300,18,false,'#20865c');fit(ctx,`PSR  ${Number(history.psr_after||0).toFixed(2)}`,530,205,230,27,true);fit(ctx,`増減 ${delta(Number(history.psr_after||0),history.psr_before,2)}`,530,240,220,18,false,'#20865c');fit(ctx,`更新 ${history.changed_count??entries.length} 譜面`,818,218,230,22,true);
- if(!entries.length){fit(ctx,isBaseline?'初回保存：現在の登録データを基準として保存しました':'前回保存からの更新はありません',62,header+55,900,26,true,'#6a769b');}
- await Promise.all(entries.flatMap(r=>[bitmap(r.banner_url),...(r.fields||[]).filter(f=>f.kind==='medal').flatMap(f=>[bitmap(medalInfo(f.before).url),bitmap(medalInfo(f.after).url)])]));
- let currentY=header;for(let i=0;i<entries.length;i++){const r=entries[i],y=currentY,rowH=rowHeights[i];currentY+=rowH;round(ctx,39,y,1020,rowH-9,12,i%2?'#f8faff':'#fff','#e1e7f5');const im=await bitmap(r.banner_url);if(im)crop(ctx,im,51,y+23,195,70);else{round(ctx,51,y+23,195,70,9,'#e6ebf7');fit(ctx,'NO IMAGE',92,y+57,125,16,false,'#68789c');}
- const c=chartColors[r.chart]||'#8f99b7';round(ctx,257,y+25,51,29,7,c);fit(ctx,chartLabels[r.chart]||r.chart,266,y+39,42,18,true,'#171f35');fit(ctx,String(r.level||'－'),267,y+76,41,21,true);fit(ctx,r.genre,326,y+30,690,15,false,'#617197');fit(ctx,r.title,326,y+61,690,23,true);const fields=r.fields||[];for(let j=0;j<fields.length;j++)await drawValue(ctx,fields[j],326+(j%2)*365,y+91+Math.floor(j/2)*32);}
- fit(ctx,`前回保存：${when(history.previous_saved_at)}　｜　今回保存：${when(history.created_at)}　｜　${pageIndex+1}/${totalPages}`,55,h-52,960,17,false,'#65749a');return canvas;
+ const isBaseline=!history.previous_saved_at;
+ const allEntries=history.changes||[];
+ const totalPages=Math.max(1,Math.ceil(allEntries.length/HISTORY_IMAGE_PAGE_SIZE));
+ const pageIndex=Math.min(totalPages-1,Math.max(0,page));
+ const entries=allEntries.slice(pageIndex*HISTORY_IMAGE_PAGE_SIZE,(pageIndex+1)*HISTORY_IMAGE_PAGE_SIZE);
+ const w=1180,header=288;
+ const rowHeights=entries.map(e=>Math.max(132,58+(e.fields||[]).length*28));
+ const h=header+Math.max(132,rowHeights.reduce((a,b)=>a+b,0))+82;
+ const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#f4f6ff';ctx.fillRect(0,0,w,h);round(ctx,18,18,w-36,h-36,22,'#fff','#cbd5ef');
+ round(ctx,38,36,w-76,73,14,'#edf2ff');fit(ctx,isBaseline?'Popn Score Manager  |  初回保存（基準データ）':'Popn Score Manager  |  更新結果',58,72,980,32,true);fit(ctx,`${history.source==='sync'?'公式同期':'手動保存'}　${when(history.created_at)}　${history.game_version_name||''}`,48,142,1080,19,false,'#5a6c94');
+ round(ctx,40,172,w-80,94,15,'#f5f7ff','#d8e0f5');
+ const delta=(now,was,digit)=>isBaseline||was===null||was===undefined?'－':`${now-Number(was)>=0?'+':''}${(now-Number(was)).toFixed(digit)}`;
+ fit(ctx,`ポップンクラス  ${history.official_after===null?'－':Number(history.official_after).toFixed(2)}`,58,205,520,27,true);
+ fit(ctx,`増減 ${history.official_after===null?'－':delta(Number(history.official_after),history.official_before,2)}`,58,240,320,18,false,'#20865c');
+ fit(ctx,`PSR  ${Number(history.psr_after||0).toFixed(2)}`,560,205,240,27,true);
+ fit(ctx,`増減 ${delta(Number(history.psr_after||0),history.psr_before,2)}`,560,240,240,18,false,'#20865c');
+ fit(ctx,`更新 ${history.changed_count??entries.length} 譜面`,910,218,210,22,true);
+ if(!entries.length){fit(ctx,isBaseline?'初回保存：現在の登録データを基準として保存しました':'前回保存からの更新はありません',62,header+55,1000,26,true,'#6a769b');}
+ await Promise.all(entries.flatMap(r=>[
+  bitmap(r.banner_url),
+  ...(r.fields||[]).filter(f=>f.kind==='medal').flatMap(f=>[bitmap(medalInfo(f.before).url),bitmap(medalInfo(f.after).url)]),
+  ...(r.fields||[]).filter(f=>f.kind==='rank').flatMap(f=>[bitmap(rankAsset(f.before)),bitmap(rankAsset(f.after))])
+ ]));
+ let currentY=header;
+ for(let i=0;i<entries.length;i++){
+  const r=entries[i],y=currentY,rowH=rowHeights[i];currentY+=rowH;
+  round(ctx,39,y,w-158,rowH-9,12,i%2?'#f8faff':'#fff','#e1e7f5');
+  drawBanner(ctx,await bitmap(r.banner_url),52,y+20,252,76);
+  const badgeY=y+111;
+  const c=chartColors[r.chart]||'#8f99b7';
+  round(ctx,52,badgeY-16,46,29,7,c);fit(ctx,chartLabels[r.chart]||r.chart,61,badgeY-1,36,18,true,'#171f35');
+  round(ctx,108,badgeY-16,62,29,7,'#eef3ff','#d2daef');fit(ctx,String(r.level||'－'),130,badgeY-1,32,18,true,'#1e3367');
+  fit(ctx,r.genre||'－',326,y+32,330,15,false,'#617197');
+  fit(ctx,r.title||'－',326,y+63,330,24,true);
+  const lines=r.fields||[];
+  const rightX=676,rightW=452;
+  for(let j=0;j<lines.length;j++)await drawChangeLine(ctx,lines[j],rightX,y+34+j*28,rightW);
+ }
+ fit(ctx,`前回保存：${when(history.previous_saved_at)}　｜　今回保存：${when(history.created_at)}　｜　${pageIndex+1}/${totalPages}`,55,h-52,1060,17,false,'#65749a');
+ return canvas;
 }
 export function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('画像を作成できませんでした')),'image/png'));}
 export async function downloadHistoryImage(canvas,history){const blob=await canvasToBlob(canvas),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`PSM_更新履歴_${new Date(history.created_at).toISOString().replace(/[:.]/g,'-')}${history._page?`_p${history._page+1}`:''}.png`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
