@@ -62,20 +62,21 @@ async function bitmap(url){if(!url)return null;if(bitmapCache.has(url))return bi
  })();bitmapCache.set(url,promise);return promise;}
 export const HISTORY_IMAGE_PAGE_SIZE=80;
 function drawBanner(ctx,img,x,y,w,h){
- if(!img){fit(ctx,'NO IMAGE',x+20,y+h/2,w-40,16,false,'#68789c');return;}
- // Keep the full artwork visible, without an extra frame or padding.
- const scale=Math.min(w/img.width,h/img.height);
- const dw=img.width*scale,dh=img.height*scale;
- ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,9);ctx.clip();
- ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
- ctx.restore();
+ // Match the square-cornered banner frame used by the site's song cards.
+ // Contain the entire supplied artwork instead of cropping its edges.
+ ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
+ if(img){
+  const scale=Math.min(w/img.width,h/img.height);
+  const dw=img.width*scale,dh=img.height*scale;
+  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+ }else{fit(ctx,'NO IMAGE',x+20,y+h/2,w-40,16,false,'#68789c');}
+ ctx.strokeStyle=HISTORY_PALETTE.line;ctx.lineWidth=1.5;ctx.strokeRect(x+0.75,y+0.75,w-1.5,h-1.5);
 }
 function rankAsset(code){const value=String(code||'none').toLowerCase();if(!value||value==='none')return '';return `./assets/ranks/${value.replace(/\+/g,'plus')}.png`;}
 // Share image design follows the existing PSM cards: pale blue surfaces, navy text,
 // colored chart labels and compact, readable score/medal/rank changes.
 const HISTORY_PALETTE={navy:'#182d61',muted:'#61739b',line:'#cdd7f2',page:'#f3f6ff',lavender:'#edf0ff',pink:'#ffe9f3',green:'#147d53'};
 function pill(ctx,x,y,w,h,fill,stroke=null){round(ctx,x,y,w,h,h/2,fill,stroke);}
-function dotPattern(ctx,x,y,columns,rows,color,step=16,r=2.5){ctx.fillStyle=color;for(let row=0;row<rows;row++){for(let col=0;col<columns;col++){ctx.beginPath();ctx.arc(x+col*step,y+row*step,r,0,Math.PI*2);ctx.fill();}}}
 function maxTextLines(ctx,value,width,maxLines=2,fontSize=21){
  const txt=String(value||'－');setText(ctx,fontSize,true,HISTORY_PALETTE.navy);
  const all=Array.from(txt);const result=[];let line='';
@@ -107,7 +108,7 @@ function drawMetric(ctx,{x,y,w,label,value,diff,accent,tint}){
 }
 // Consistent columns for score, medal and rank: label | before | arrow | after.
 // Each value uses the center of its own column (not content-dependent offsets).
-const CHANGE_GRID={labelX:762,labelW:112,beforeX:892,beforeW:95,arrowX:988,afterX:1016,afterW:102};
+const CHANGE_GRID={labelX:774,labelW:105,beforeX:886,beforeW:93,arrowX:981,afterX:1008,afterW:110};
 function centerText(ctx,text,x,y,w,fontSize=18,bold=true,color=HISTORY_PALETTE.navy){
  setText(ctx,fontSize,bold,color);
  const value=String(text??'－');let size=fontSize;
@@ -159,8 +160,6 @@ export async function renderUpdateHistoryImage(history,page=0){
  round(ctx,17,17,W-34,H-34,26,'#fff',P.line);
  // Sparse accents use the same chart palette, never unverified data.
  round(ctx,32,32,W-64,86,19,'#f0f3ff');
- round(ctx,46,47,9,56,4,'#e9478e');
- dotPattern(ctx,W-140,52,6,3,'#d7ddfa',15,2.8);
  fit(ctx,baseline?'初回保存（基準データ）':'更新結果',60,76,650,34,true,P.navy);
  // Recording source belongs in the history list, not on the shared image.
  // The dates are present once at the top, with balanced spacing.
@@ -191,18 +190,20 @@ export async function renderUpdateHistoryImage(history,page=0){
   round(ctx,48,y,W-96,rowHeight,17,i%2===0?'#ffffff':'#fbfcff',P.line);
   // A single horizontal song row, matching the site's score/PSR cards.
   // No decorative left-side stripe or separate box around changes.
-  drawBanner(ctx,await bitmap(row.banner_url),68,y+19,244,82);
+  drawBanner(ctx,await bitmap(row.banner_url),68,y+14,244,92);
   const color=chartColors[row.chart]||'#8995b3';
-  pill(ctx,334,y+19,60,32,color);
-  centerText(ctx,chartLabels[row.chart]||row.chart,334,y+35,60,18,true,'#15233f');
-  pill(ctx,334,y+65,60,32,'#eef2fb','#d6def2');
-  centerText(ctx,String(row.level||'－'),334,y+81,60,19,true,P.navy);
-  fit(ctx,row.genre||'－',415,y+37,315,16,false,P.muted);
+  pill(ctx,334,y+17,60,32,color);
+  centerText(ctx,chartLabels[row.chart]||row.chart,334,y+33,60,18,true,'#15233f');
+  pill(ctx,334,y+71,60,32,'#eef2fb','#d6def2');
+  centerText(ctx,String(row.level||'－'),334,y+87,60,19,true,P.navy);
   const titleLines=maxTextLines(ctx,row.title||'－',315,2,23);
-  for(let j=0;j<titleLines.length;j++)fit(ctx,titleLines[j],415,y+68+j*27,315,23,true,P.navy);
-  // Alignment is independent of text length or icon dimensions.
+  const titleBlockHeight=24+titleLines.length*26;
+  const titleStart=y+(rowHeight-titleBlockHeight)/2+12;
+  fit(ctx,row.genre||'－',415,titleStart,315,16,false,P.muted);
+  for(let j=0;j<titleLines.length;j++)fit(ctx,titleLines[j],415,titleStart+26+j*26,315,23,true,P.navy);
+  // Columns stay centered vertically for one, two or three updated fields.
   const fields=row.fields||[];
-  const positions=fields.length===1?[y+60]:fields.length===2?[y+40,y+80]:[y+23,y+60,y+97];
+  const positions=fields.length===1?[y+60]:fields.length===2?[y+42,y+78]:[y+29,y+60,y+91];
   for(let j=0;j<fields.length;j++)await drawCurrentField(ctx,fields[j],positions[j]??(y+82));
  }
  setText(ctx,16,true,'#8190b0');ctx.textAlign='right';ctx.fillText('Popn Score Manager',W-52,H-36);ctx.textAlign='left';

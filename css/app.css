@@ -1531,7 +1531,12 @@ html[data-theme="dark"] #userList .user-row-v3095{
 .update-history-entry-delete{flex:none;min-width:72px;padding:0 14px;border-radius:14px;border:1px solid #e3b7c0;background:#fff5f7;color:#b33a53;font-weight:700;cursor:pointer}
 .update-history-entry-delete:hover{background:#ffe9ee}
 .update-history-entry strong,.update-history-entry small{display:block}.update-history-entry small{font-size:.78rem;color:var(--muted);margin-top:5px}.update-history-entry-open{flex:none;color:var(--navy);font-size:.82rem;font-weight:700}
-@media (max-width:640px){.update-history-entry{flex-direction:column}.update-history-entry-delete{width:100%;min-height:42px}}
+/* Keep the date and Delete button on one line even on narrow phones. */
+.update-history-entry{flex-direction:row;min-width:0}
+.update-history-entry-main{min-width:0;overflow:hidden}
+.update-history-entry-main>span:first-child{min-width:0;overflow-wrap:anywhere}
+.update-history-entry-delete{width:auto;min-width:56px;padding:0 10px}
+@media (max-width:640px){.update-history-entry{flex-direction:row;gap:7px}.update-history-entry-main{padding:11px 10px;gap:5px}.update-history-entry-delete{flex:none;width:56px;min-height:52px;padding:0 6px}.update-history-entry-open{font-size:1.1rem}}
 .update-history-preview-wrap{background:var(--page);padding:10px;border-radius:12px;overflow:auto;max-height:65dvh;text-align:center}
 .update-history-preview-wrap img{width:100%;max-width:1100px;height:auto;display:block;margin:auto;border-radius:8px}
 .update-history-image-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}.update-history-image-actions>button{flex:1;max-width:280px;padding:12px;border-radius:12px;border:1px solid var(--line)}
