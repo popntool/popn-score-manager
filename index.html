@@ -3,8 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <script>
+    // Keep the 400px mobile layout intact on unusually narrow viewports.
+    // Mobile browsers shrink a 400px layout viewport to fit; desktop browser
+    // responsive emulation needs the equivalent zoom fallback.
+    (() => {
+      const BASE_WIDTH = 400;
+      const viewport = document.querySelector('meta[name="viewport"]');
+      function configureViewport() {
+        const screenWidth = Number(window.screen?.width) || window.innerWidth;
+        const windowWidth = window.innerWidth;
+        const narrow = Math.min(screenWidth, windowWidth) < BASE_WIDTH;
+        const value = narrow
+          ? `width=${BASE_WIDTH},viewport-fit=cover`
+          : 'width=device-width,initial-scale=1,viewport-fit=cover';
+        if (viewport.content !== value) viewport.content = value;
+      }
+      function fitNarrowDesktopViewport() {
+        const root = document.documentElement;
+        // On mobile the viewport meta already gives a 400px layout viewport
+        // and applies a visual scale. Never scale it a second time.
+        const browserLayoutWidth = root.clientWidth;
+        const cssViewportWidth = window.innerWidth;
+        const needsDesktopFallback = browserLayoutWidth < BASE_WIDTH && cssViewportWidth < BASE_WIDTH;
+        if (needsDesktopFallback) {
+          const scale = cssViewportWidth / BASE_WIDTH;
+          root.style.zoom = String(scale);
+          root.style.width = `${BASE_WIDTH}px`;
+          root.style.maxWidth = 'none';
+          document.body.style.width = `${BASE_WIDTH}px`;
+          document.body.style.maxWidth = 'none';
+        } else {
+          root.style.removeProperty('zoom');
+          root.style.removeProperty('width');
+          root.style.removeProperty('max-width');
+          if (document.body) {
+            document.body.style.removeProperty('width');
+            document.body.style.removeProperty('max-width');
+          }
+        }
+      }
+      configureViewport();
+      document.addEventListener('DOMContentLoaded', fitNarrowDesktopViewport);
+      window.addEventListener('resize', () => {
+        configureViewport();
+        fitNarrowDesktopViewport();
+      });
+    })();
+  </script>
   <meta name="theme-color" content="#ffd34e">
-  <meta name="psm-app-version" content="3.4.3">
+  <meta name="psm-app-version" content="3.4.4">
   <meta name="description" content="pop'n musicのスコアとメダルを管理する非公式ツール">
   <link rel="icon" type="image/x-icon" sizes="any" href="./assets/psm-favicon-315.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/psm-icon-192-315.png">
@@ -14,8 +62,8 @@
   <link rel="stylesheet" href="./css/base.css?v=3.0.142">
   <link rel="stylesheet" href="./css/components.css?v=3.3.47">
   <link rel="stylesheet" href="./css/themes.css">
-<link rel="stylesheet" href="./css/responsive.css?v=3.1.9">
-<link rel="stylesheet" href="./css/app.css?v=3.4.3">
+<link rel="stylesheet" href="./css/responsive.css?v=3.4.4">
+<link rel="stylesheet" href="./css/app.css?v=3.4.4">
   <link rel="stylesheet" href="./css/loading-screen.css?v=3.1.6">
   <link rel="stylesheet" href="./css/average-scores.css?v=3.0.141">
   <link rel="stylesheet" href="./css/version-check.css?v=3.1.23">
@@ -97,6 +145,6 @@
   <div id="dialogsMount"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script type="module" src="./js/bootstrap.js?v=3.4.3"></script>
+  <script type="module" src="./js/bootstrap.js?v=3.4.4"></script>
 </body>
 </html>
