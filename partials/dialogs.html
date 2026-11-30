@@ -42,7 +42,7 @@
 </div>
 </form>
 </dialog>
-  <dialog id="syncDialog" class="sync-dialog">
+  <dialog id="syncDialog" class="sync-dialog psm-child-dialog">
 <form method="dialog">
 <div class="account-dialog-header"><h2>スコアを同期する</h2><button class="dialog-back" type="button" data-menu-back aria-label="メニューに戻る">戻る</button></div><small class="sync-kicker">e-amusement連携</small>
 <p class="sync-lead"><strong>実行前にe-amusementへログインしてください。</strong><br>「同期用ブックマーク」を使ってスコアを取得します。2回目以降も同じブックマークを使えます。</p>
@@ -61,18 +61,18 @@
 <section id="syncStep4" class="sync-step" hidden><b>4</b><div><h3 id="syncStep4Title">同期する</h3><div id="syncStep4Action"></div><p id="syncStep4Text"></p></div></section>
 </form>
 </dialog>
-  <dialog id="myPageDialog" class="menu-dialog account-settings-dialog">
+  <dialog id="myPageDialog" class="menu-dialog account-settings-dialog psm-child-dialog">
     <div class="account-dialog-header"><h2>マイページ</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
     <p class="account-settings-lead">アカウント情報の変更やログアウトができます。</p>
     <form id="usernameForm"><section class="mypage-section"><h3>ユーザー名変更</h3><label>新しいユーザー名<input id="newUsernameInput" name="username" required maxlength="32" autocomplete="username"></label><button class="main-button" type="submit">ユーザー名を変更</button><p class="error" aria-live="polite"></p></section></form>
     <form id="passwordForm"><section class="mypage-section"><h3>パスワード変更</h3><label>新しいパスワード<input name="password" type="password" required minlength="6" autocomplete="new-password"></label><label>新しいパスワード（確認）<input name="password_confirm" type="password" required minlength="6" autocomplete="new-password"></label><button class="main-button" type="submit">パスワードを変更</button><p class="error" aria-live="polite"></p></section></form>
     <section class="mypage-section account-logout-section"><h3>ログアウト</h3><button id="logoutButton" type="button" hidden>ログアウト</button></section>
   </dialog>
-  <dialog id="rivalListDialog" class="menu-dialog"><div class="account-dialog-header"><h2>ライバル一覧 <small id="rivalCount">0/10人</small></h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div id="rivalListContent" class="rival-list"></div></dialog>
-<dialog id="visibilityDialog" class="menu-dialog"><div class="account-dialog-header"><h2>公開情報</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><form id="visibilityForm"><section class="mypage-section"><h3>ポプともID</h3><label>ポプともID（12桁）<input id="poptomoIdInput" name="poptomo_id" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="123456789012"></label><label class="check-row"><input id="poptomoPublicInput" name="poptomo_public" type="checkbox">ポプともIDを公開する</label></section><section class="mypage-section"><h3>公開する項目</h3><label class="check-row"><input type="checkbox" name="highest_clear_public">最高クリア難度</label><label class="check-row"><input type="checkbox" name="popn_class_public">ポップンクラス</label><label class="check-row"><input type="checkbox" name="psr_public">PSR</label><h3>ライバル向け公開</h3><p>自分をライバル登録したユーザーにのみ表示します。</p><label class="check-row"><input type="checkbox" name="rival_scores_public">スコアを公開</label><label class="check-row"><input type="checkbox" name="rival_medals_public">メダルを公開</label></section><button class="main-button" type="submit">公開設定を保存</button><p class="error" aria-live="polite"></p></form></dialog>
+  <dialog id="rivalListDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>ライバル一覧 <small id="rivalCount">0/10人</small></h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div id="rivalListContent" class="rival-list"></div></dialog>
+<dialog id="visibilityDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>公開情報</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><form id="visibilityForm"><section class="mypage-section"><h3>ポプともID</h3><label>ポプともID（12桁）<input id="poptomoIdInput" name="poptomo_id" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="123456789012"></label><label class="check-row"><input id="poptomoPublicInput" name="poptomo_public" type="checkbox">ポプともIDを公開する</label></section><section class="mypage-section"><h3>公開する項目</h3><label class="check-row"><input type="checkbox" name="highest_clear_public">最高クリア難度</label><label class="check-row"><input type="checkbox" name="popn_class_public">ポップンクラス</label><label class="check-row"><input type="checkbox" name="psr_public">PSR</label><h3>ライバル向け公開</h3><p>自分をライバル登録したユーザーにのみ表示します。</p><label class="check-row"><input type="checkbox" name="rival_scores_public">スコアを公開</label><label class="check-row"><input type="checkbox" name="rival_medals_public">メダルを公開</label></section><button class="main-button" type="submit">公開設定を保存</button><p class="error" aria-live="polite"></p></form></dialog>
 <dialog id="songDetailDialog" class="menu-dialog"><button class="dialog-close" type="button" data-dialog-close>×</button><h2 id="songDetailTitle">曲詳細</h2><div id="songDetailContent"></div></dialog>
 <dialog id="songRequestDialog"><form id="songRequestForm" method="dialog"><button class="dialog-close" type="button" data-dialog-close>×</button><h2>曲の登録依頼</h2><div class="form-grid"><label>ジャンル名<input name="genre" required maxlength="100"></label><label>曲名<input name="title" required maxlength="200"></label></div><label>アーティスト<input name="artist" required maxlength="200"></label><fieldset class="request-levels"><legend>譜面・レベル（1つ以上入力）</legend><label class="light">LIGHT<input name="light_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="normal">NORMAL<input name="normal_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="hyper">HYPER<input name="hyper_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="ex">EX<input name="ex_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label></fieldset><label>補足<textarea name="note" maxlength="1000"></textarea></label><p class="error"></p><div class="dialog-actions"><button class="sub-button" type="button" data-dialog-close>キャンセル</button><button class="main-button" type="submit">送信</button></div></form></dialog>
-  <dialog id="averageScoreDialog" class="menu-dialog average-score-dialog" aria-labelledby="averageScoreTitle">
+  <dialog id="averageScoreDialog" class="menu-dialog average-score-dialog psm-child-dialog" aria-labelledby="averageScoreTitle">
     <div class="account-dialog-header"><h2 id="averageScoreTitle">レベル別平均スコア</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
     <div class="average-score-body">
       <div class="average-score-filters">
@@ -86,23 +86,23 @@
       <div id="averageScoreResult" class="average-score-result" aria-live="polite">表示レベルを選択して「表示する」を押してください。</div>
     </div>
   </dialog>
-  <dialog id="updateHistoryDialog" class="menu-dialog update-history-dialog" aria-labelledby="updateHistoryTitle">
+  <dialog id="updateHistoryDialog" class="menu-dialog update-history-dialog psm-child-dialog" aria-labelledby="updateHistoryTitle">
     <div class="account-dialog-header"><h2 id="updateHistoryTitle">更新履歴</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
     <p class="update-history-help">公式同期時に自動保存します。各日時から保存時の更新画像を表示できます。</p>
     <button id="saveUpdateHistoryButton" class="main-button" type="button">前回との差分を表示・保存する</button>
     <p id="updateHistoryStatus" class="image-share-status" aria-live="polite"></p>
     <div id="updateHistoryList" class="update-history-list"></div>
   </dialog>
-  <dialog id="updateHistoryImageDialog" class="menu-dialog update-history-image-dialog" aria-labelledby="updateHistoryImageTitle">
+  <dialog id="updateHistoryImageDialog" class="menu-dialog update-history-image-dialog psm-child-dialog" aria-labelledby="updateHistoryImageTitle">
     <div class="account-dialog-header"><h2 id="updateHistoryImageTitle">更新結果の画像</h2><button id="updateHistoryImageBack" class="dialog-back" type="button">履歴へ戻る</button></div>
     <p id="updateHistoryImageStatus" class="image-share-status" aria-live="polite"></p>
     <div class="update-history-preview-wrap"><img id="updateHistoryImagePreview" alt="保存時の更新結果画像" hidden></div>
     <div id="updateHistoryImagePagination" class="update-history-pagination"><button id="updateHistoryImagePrev" type="button" aria-label="前の画像">前へ</button><span id="updateHistoryImagePage">1 / 1</span><button id="updateHistoryImageNext" type="button" aria-label="次の画像">次へ</button></div>
     <div class="update-history-image-actions"><button id="downloadUpdateHistoryButton" class="main-button" type="button">画像を保存</button><button id="shareUpdateHistoryButton" type="button">画像を共有</button></div>
   </dialog>
-  <dialog id="psrHistoryDialog" class="menu-dialog psr-history-dialog"><div class="account-dialog-header"><h2>PSR保存履歴</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><p class="psr-history-help">同期完了時に自動保存します。現在のPSRも手動で保存できます。</p><button id="savePsrSnapshotButton" class="main-button" type="button">現在のPSRを保存</button><p id="psrHistoryStatus" class="image-share-status" aria-live="polite"></p><div id="psrHistoryList"></div></dialog>
-  <dialog id="psrCompareDialog" class="menu-dialog psr-history-dialog"><div class="account-dialog-header"><h2 id="psrCompareTitle">PSR比較</h2><button class="dialog-back" type="button" id="psrCompareBack">戻る</button></div><div id="psrCompareContent"></div></dialog>
-  <dialog id="imageShareDialog" class="image-share-dialog"><div class="image-share-shell">
+  <dialog id="psrHistoryDialog" class="menu-dialog psr-history-dialog psm-child-dialog"><div class="account-dialog-header"><h2>PSR保存履歴</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><p class="psr-history-help">同期完了時に自動保存します。現在のPSRも手動で保存できます。</p><button id="savePsrSnapshotButton" class="main-button" type="button">現在のPSRを保存</button><p id="psrHistoryStatus" class="image-share-status" aria-live="polite"></p><div id="psrHistoryList"></div></dialog>
+  <dialog id="psrCompareDialog" class="menu-dialog psr-history-dialog psm-child-dialog"><div class="account-dialog-header"><h2 id="psrCompareTitle">PSR比較</h2><button class="dialog-back" type="button" id="psrCompareBack">戻る</button></div><div id="psrCompareContent"></div></dialog>
+  <dialog id="imageShareDialog" class="image-share-dialog psm-child-dialog"><div class="image-share-shell">
 <div class="account-dialog-header"><h2>画像共有</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
 <p class="image-share-lead">共有ボタンからSNS・共有先を選べます。共有機能が使えない端末では画像として保存します。</p>
 <section class="image-share-section">
@@ -129,7 +129,7 @@
 <p id="imageShareStatus" class="image-share-status" aria-live="polite"></p>
 </div></dialog>
 
-  <dialog id="bannerRequestDialog" class="banner-request-dialog"><form id="bannerRequestForm" method="dialog">
+  <dialog id="bannerRequestDialog" class="banner-request-dialog psm-child-dialog"><form id="bannerRequestForm" method="dialog">
 <div class="account-dialog-header"><h2>バナーを送信</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
 <p class="banner-request-lead">曲マスターにバナーがない曲だけ送信できます。</p>
 <p class="banner-source-link"><a href="https://p.eagate.573.jp/game/popn/popn29/music/list.html?page=0&amp;version=-1&amp;lv=0&amp;bemani=0&amp;category=0&amp;keyword=&amp;sort=music&amp;sort_type=up" target="_blank" rel="noopener noreferrer">バナー取得はこちらから ↗</a></p>
@@ -139,7 +139,7 @@
 <p class="error"></p>
 <div class="dialog-actions"><button class="sub-button" type="button" data-menu-back>戻る</button><button id="bannerRequestSubmit" class="main-button" type="submit">管理者へ送信</button></div>
 </form></dialog>
-  <dialog id="feedbackDialog"><form id="feedbackForm" method="dialog"><div class="account-dialog-header"><h2>要望・不具合</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><label>種類<select name="category"><option value="request">要望</option><option value="bug">不具合</option></select></label><div class="form-grid"><label>機種名（任意）<input name="device_name" maxlength="100" placeholder="例：iPhone 16"></label><label>ブラウザ名（任意）<input name="browser_name" maxlength="100" placeholder="例：Safari"></label></div><label>内容<textarea name="message" required maxlength="3000"></textarea></label><p class="error"></p><div class="dialog-actions"><button class="sub-button" type="button" data-dialog-close>閉じる</button><button class="main-button" type="submit">送信</button></div><section class="feedback-history"><h3>送信履歴</h3><div id="feedbackHistory"></div></section></form></dialog>
+  <dialog id="feedbackDialog" class="psm-child-dialog"><form id="feedbackForm" method="dialog"><div class="account-dialog-header"><h2>要望・不具合</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><label>種類<select name="category"><option value="request">要望</option><option value="bug">不具合</option></select></label><div class="form-grid"><label>機種名（任意）<input name="device_name" maxlength="100" placeholder="例：iPhone 16"></label><label>ブラウザ名（任意）<input name="browser_name" maxlength="100" placeholder="例：Safari"></label></div><label>内容<textarea name="message" required maxlength="3000"></textarea></label><p class="error"></p><div class="dialog-actions"><button class="sub-button" type="button" data-dialog-close>閉じる</button><button class="main-button" type="submit">送信</button></div><section class="feedback-history"><h3>送信履歴</h3><div id="feedbackHistory"></div></section></form></dialog>
   <div id="adminDialogMount"></div>
   <dialog id="syncUpdateDialog" class="sync-update-dialog" hidden aria-labelledby="syncUpdateTitle">
     <div class="sync-update-modal">
