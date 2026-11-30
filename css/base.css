@@ -2,4 +2,4 @@
 
 /* The header stays in view; reserve space so the content never slides underneath. */
 body.auth-user{padding-top:58px}
-@media(max-width:760px){body.auth-user{padding-top:52px}}
+

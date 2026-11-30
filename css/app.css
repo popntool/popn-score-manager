@@ -73,46 +73,7 @@
 
 
 
-@media(max-width:760px){
-  
-  
-  
-  
-  .list-sort-controls{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:5px;margin-bottom:7px}
-  .list-sort-controls label{grid-template-columns:1fr;gap:2px;font-size:.58rem}
-  .list-sort-controls select{height:38px;min-height:38px;font-size:.72rem}
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-          .master-song-card{flex-direction:row;align-items:stretch;gap:5px;padding:5px}
-  .master-song-card .admin-card-main{grid-template-columns:76px minmax(0,1fr);gap:6px}
-  .master-song-card .admin-card-main img,.master-song-card .admin-no-image{width:76px;height:31px}
-  .master-song-copy strong{font-size:.78rem}
-  .master-song-copy small{font-size:.56rem}
-  .master-song-card>[data-edit-song]{min-height:31px;padding:3px 7px;font-size:.7rem}
-  .feedback-admin-card{flex-direction:column}
-  .request-levels{grid-template-columns:repeat(2,minmax(0,1fr))}
-  
-  
-  
-  
-  .score-overview{grid-template-columns:minmax(0,1fr) 76px;gap:5px}
-  .medal-summary{grid-template-columns:repeat(7,1fr)}
-  .medal-stat:nth-child(7){border-right:1px solid var(--surface-2)}
-  .medal-stat:nth-child(14){border-right:0}
-  .no-play-label{font-size:.44rem}
-  .clear-rate-summary small{font-size:.5rem}
-  .clear-rate-summary strong{font-size:.66rem}
-}
+
 
 
 /* Authentication visibility for the split partial layout. */
@@ -156,7 +117,7 @@ body.auth-user #authMount{display:none}
 #feedbackDialog .dialog-back,#syncDialog .dialog-back{margin-bottom:2px}
 #syncDialog .sync-step{padding-top:9px;padding-bottom:9px}
 #syncDialog .sync-lead,#syncDialog .sync-status{padding:8px 10px}
-@media(max-width:760px){#myPageDialog>form{padding:10px 12px}#myPageDialog>.mypage-section{margin:0 12px 10px}#myPageDialog .mypage-section{padding:8px 10px}.dialog-back{min-height:32px;padding:3px 9px}#feedbackDialog form,#syncDialog form{padding:11px 12px}}
+
 
 #myPageDialog>form>h2{color:var(--navy);font-size:1.18rem;letter-spacing:.02em}
 #myPageDialog .mypage-section h3{color:var(--navy);font-size:1rem;font-weight:900;}
@@ -166,7 +127,7 @@ body.auth-user #authMount{display:none}
 #myPageDialog .main-button{font-size:.9rem;}
 #myPageDialog .error{color:var(--danger);font-size:.72rem}
 [data-theme="dark"] #myPageDialog>form>h2,[data-theme="dark"] #myPageDialog .mypage-section h3{color:var(--text)}
-@media(max-width:760px){#myPageDialog>form>h2{font-size:1.1rem}#myPageDialog .mypage-section h3{font-size:.94rem}#myPageDialog .mypage-section label:not(.check-row){font-size:.74rem}#myPageDialog .mypage-section label:not(.check-row) input{font-size:.92rem}}
+
 
 #scoresPanel.is-score-loading .list-sort-controls,#scoresPanel.is-score-loading #scoreList{display:none}
 .score-loading{min-height:210px;place-items:center;align-content:center;gap:8px;text-align:center;color:var(--text)}
@@ -176,14 +137,7 @@ body.auth-user #authMount{display:none}
 .score-loading-spinner{width:34px;height:34px;border:4px solid var(--surface-2);border-top-color:var(--focus);border-radius:50%;animation:score-loading-spin .8s linear infinite}
 @keyframes score-loading-spin{to{transform:rotate(360deg)}}
 
-@media(max-width:760px){
-  .score-overview{grid-template-columns:minmax(0,1fr) 92px}
-  .clear-rate-summary{padding:6px 7px;gap:5px}
-  
-  
-  
-  .score-loading{min-height:180px}
-}
+
 
 .score-overview{
   display:grid;
@@ -224,15 +178,7 @@ body.auth-user #authMount{display:none}
 .clear-rate-summary small{font-size:.56rem;font-weight:900;color:var(--muted);white-space:nowrap;}
 .clear-rate-summary strong{font-size:.8rem;line-height:1;font-variant-numeric:tabular-nums;}
 
-@media(max-width:760px){
-  .score-overview{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
-  .medal-stat,.clear-rate-summary{min-height:47px;padding:2px 1px}
-  .medal-stat img,.medal-stat>span,.cool-perfect-medal{width:24px!important;height:24px!important}
-  .medal-stat strong{font-size:.65rem}
-  .no-play-label{font-size:.42rem}
-  .clear-rate-summary small{font-size:.43rem}
-  .clear-rate-summary strong{font-size:.64rem}
-}
+
 
 #manualHistoryScore,#manualScoreInput{text-align:center}
 
@@ -252,10 +198,7 @@ body.auth-user #authMount{display:none}
   background:var(--surface-2)!important;
   box-shadow:inset 2px 0 0 var(--line),inset 0 2px 0 var(--line)!important;
 }
-@media(max-width:760px){
-  
-  .medal-picker-button.cool-perfect-active>img{width:38px;height:38px}
-}
+
 
 .banner-request-dialog form{display:grid;gap:10px}
 .banner-request-lead{margin:0;color:var(--muted);font-size:.78rem}
@@ -271,12 +214,7 @@ body.auth-user #authMount{display:none}
 .banner-request-admin-main img{display:block;width:100%;max-height:86px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:var(--page)}
 .banner-request-admin-copy{display:grid;gap:3px;min-width:0}
 .banner-request-admin-copy strong{overflow-wrap:anywhere}
-@media(max-width:760px){
- .banner-request-dialog form{gap:8px}
- .banner-request-admin-main{grid-template-columns:100px minmax(0,1fr);gap:7px}
- .banner-request-admin-main img{max-height:64px}
- .banner-admin-card{flex-direction:column}
-}
+
 
 .image-share-dialog .image-share-shell{display:grid;gap:10px;padding:14px}
 .image-share-dialog h2,.image-share-dialog h3,.image-share-dialog p{margin:0}
@@ -291,7 +229,7 @@ body.auth-user #authMount{display:none}
 #scoreOverview[hidden],.tab-panel[hidden]{display:none!important}
 .image-share-status{min-height:1.3em;color:var(--muted);font-size:.74rem;font-weight:800;text-align:center}
 .image-share-dialog .main-button[disabled]{opacity:.55;cursor:wait}
-@media(max-width:760px){.image-share-dialog .image-share-shell{padding:10px;gap:8px}.image-share-section{padding:10px}.image-share-section label{grid-template-columns:1fr;gap:5px}}
+
 
 .admin-notice-list{display:grid;gap:7px;margin:0 0 12px}
 .admin-notice-list[hidden]{display:none!important}
@@ -318,19 +256,12 @@ body.auth-user #authMount{display:none}
 #userList .user-row-v3095 .user-row-metric small{max-width:100%;color:var(--muted);font-size:.54rem;font-weight:900;line-height:1.1;white-space:nowrap}
 #userList .user-row-v3095 .user-row-metric strong{display:block;max-width:100%;font-size:.78rem;font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
 #userList .user-row-v3095 .poptomo-copy{display:block;width:100%;min-width:0;padding:0;border:0;background:transparent;color:var(--focus);font:inherit;font-size:.67rem;text-align:center;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-@media(max-width:760px){#userList .user-row-v3095{padding:6px 8px!important}}
+
 
 .menu-modal .setting-row>span>strong{display:block;font-size:1rem;font-weight:900;line-height:1.25}
 .menu-modal .setting-row>span>small{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.45;letter-spacing:0}
 
-@media(max-width:760px){
-  .player-bar{padding-left:8px;padding-right:8px}
-  .player-ratings>span{padding:0 6px}
-  .player-ratings small{font-size:.61rem}
-  .player-ratings strong{font-size:1.03rem}
-  .menu-modal .setting-row>span>strong{font-size:.96rem}
-  .menu-modal .setting-row>span>small{font-size:.74rem}
-}
+
 
 /* Rank artwork: the approved 12 separate transparent PNGs. */
 
@@ -341,11 +272,7 @@ body.auth-user #authMount{display:none}
 
 /* iPhone Safari: form controls below 16px trigger focus zoom and can leave the page enlarged.
    Keep all editable controls in the score editor, My Page and feedback dialogs at 16px or above. */
-@media(max-width:760px){
-  #manualDialog input,#manualDialog select,#manualDialog textarea,
-  #myPageDialog input,#myPageDialog select,#myPageDialog textarea,
-  #feedbackDialog input,#feedbackDialog select,#feedbackDialog textarea{font-size:16px!important}
-}
+
 
 /* 登録依頼: 内容を一行単位にまとめ、カードの不要な縦余白をなくす */
 .request-card{display:flex;align-items:center;gap:10px;padding:8px 10px}
@@ -356,7 +283,7 @@ body.auth-user #authMount{display:none}
 .request-card .request-meta{flex-basis:100%;font-size:.73rem;line-height:1.25;overflow-wrap:anywhere}
 .request-card .admin-actions{width:auto;flex:none;margin:0;gap:5px}
 .request-card .admin-actions button{padding:6px 9px}
-@media(max-width:760px){.request-card{flex-direction:row;align-items:center;padding:7px 9px}.request-card .admin-actions{width:auto;margin:0;justify-content:flex-end}.request-card>.request-card-content{gap:4px 7px}}
+
 
 /* v3.0.107 rival UI */
 .user-row-v3095{position:relative;padding-right:3.4rem}
@@ -430,10 +357,7 @@ body.auth-user #authMount{display:none}
 #songDetailContent .rival-comparison strong{grid-column:1/-1;padding-bottom:7px;border-bottom:1px solid var(--line);}
 #songDetailContent .rival-comparison span{min-width:0;overflow-wrap:anywhere;}
 [data-theme="dark"] #visibilityDialog .account-dialog-header>h2,[data-theme="dark"] #rivalListDialog .account-dialog-header>h2,[data-theme="dark"] #songDetailDialog>h2,[data-theme="dark"] #visibilityDialog .mypage-section h3{color:var(--text);}
-@media(max-width:760px){
- #visibilityDialog,#rivalListDialog,#songDetailDialog{padding:12px;max-height:calc(100dvh - 12px);}
- #songDetailContent .rival-comparison{grid-template-columns:1fr;}
-}
+
 
 /* v3.0.110: one-line rival score comparison */
 #songDetailContent .rival-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto) 44px;align-items:center;gap:10px;padding:10px 12px;min-height:58px;}
@@ -640,7 +564,7 @@ button,input,select,textarea{letter-spacing:inherit}
 }
 #myPageDialog>.account-dialog-header{margin:12px 14px 0}
 #myPageDialog>form:first-of-type{padding-top:12px}
-@media(max-width:760px){#myPageDialog>.account-dialog-header{margin:10px 12px 0}}
+
 
 /* v3.1.0: game version selection */
 .game-version-row{gap:10px;align-items:center}
@@ -657,7 +581,7 @@ button,input,select,textarea{letter-spacing:inherit}
 .support-ofuse-link{display:grid;place-items:center;min-height:52px;padding:10px 16px;margin-top:4px;background:#3478e9;color:#fff;border-radius:12px;font-weight:800;text-align:center}
 .support-ofuse-link:hover{background:#2669d7}
 .support-ofuse-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-@media(max-width:760px){#supportDialog{padding:14px 12px 16px}.support-dialog-content{gap:14px}}
+
 
 /* v3.1.24: song detail score ranking. */
 #songDetailContent .rival-comparison{grid-template-columns:2.3rem minmax(0,1fr) minmax(88px,auto) 44px;}
@@ -723,7 +647,7 @@ button,input,select,textarea{letter-spacing:inherit}
 
 
 .image-share-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-@media(max-width:760px){.image-share-range{grid-template-columns:1fr;gap:6px;}}
+
 
 /* v3.3.47: canonical form field and score-editor layout. */
 :root[data-theme="light"]{--field-fill:#f5f7ff;}
@@ -793,16 +717,7 @@ textarea,
 #menuDialog select{background-color:var(--field-fill)!important;color:var(--text);}
 #usersPanel .search input{border:0!important;box-shadow:none!important;border-radius:inherit;}
 #usersPanel .search{overflow:hidden;}
-@media(max-width:760px){
-  #manualDialog .song-search-fields{grid-template-columns:minmax(0,1fr);gap:6px;}
-  #manualDialog .song-search-fields input{height:38px;min-height:38px;}
-  #manualDialog .manual-score-grid{gap:6px;}
-  #manualDialog .manual-score-grid .medal-picker-button,
-  #manualDialog .manual-score-grid .rank-badge,
-  #manualDialog .manual-score-grid input:not([type=hidden]){height:38px;min-height:38px;}
-  #manualDialog .manual-score-grid .rank-badge img{height:28px;}
-  #manualDialog .manual-meta-value{min-height:34px;padding:6px 9px;}
-}
+
 
 /* v3.2.17: registration-only username privacy notice */
 #authGateUsernameNotice[hidden]{display:none!important}
@@ -832,7 +747,7 @@ textarea,
 #menuDialog .menu-fixed-header .dialog-close{position:static;flex:0 0 auto;margin:0;}
 #menuDialog .menu-scroll-body{min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 18px 18px;}
 #menuDialog .menu-scroll-body>.menu-section-title:first-child{margin-top:0;}
-@media(max-width:760px){#menuDialog .menu-modal{padding:0;}#menuDialog .menu-fixed-header{padding:13px 12px 10px;}#menuDialog .menu-scroll-body{padding:7px 10px 13px;}}
+
 
 
 /* v3.2.51: long song titles may wrap in the score editor without widening the dialog. */
@@ -946,7 +861,7 @@ textarea,
 .display-settings-dialog .setting-row>span>strong{display:block;font-size:1rem;font-weight:900;line-height:1.25;}
 .display-settings-dialog .setting-row>span>small{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.45;}
 .display-settings-dialog .setting-row select{max-width:min(280px,48vw);}
-@media(max-width:760px){#menuDialog .menu-scroll-body{gap:8px;padding:8px 10px 14px;}#menuDialog .menu-section-title{margin-top:13px}.display-settings-dialog .display-settings-content{padding:10px}.display-settings-dialog .setting-row{padding:11px 12px}.display-settings-dialog .setting-row select{max-width:46vw}}
+
 
 /* v3.3.47: canonical score-card layout for the score list and PSR target lists.
    Geometry is width-based so Safari/Chrome use the same proportions. */
@@ -1389,13 +1304,7 @@ html,body{
   min-width:0;
   max-width:min(300px,48vw);
 }
-@media(max-width:760px){
-  #displaySettingsDialog{width:min(620px,calc(100vw - 14px));max-height:calc(100dvh - 14px)}
-  #displaySettingsDialog>.account-dialog-header{padding:13px 12px 10px}
-  #displaySettingsDialog .display-settings-content{padding:10px 12px 14px}
-  #displaySettingsDialog .setting-row{padding:11px 12px}
-  #displaySettingsDialog .setting-row select{max-width:46vw}
-}
+
 
 /* v3.3.47: canonical user-list card outline. */
 #userList .user-row-v3095{
@@ -1464,21 +1373,7 @@ html[data-theme="dark"] #userList .user-row-v3095{
 #scoresPanel .score-detail-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px solid var(--line);}
 #scoresPanel .score-detail-actions .sub-button,
 #scoresPanel .score-detail-actions .main-button{min-width:120px;}
-@media(max-width:760px){
-  #scoresPanel .score-history-current-grid{grid-template-columns:minmax(0,1fr);gap:8px;}
-  #scoresPanel .score-detail-panel-inner{padding:10px;gap:8px;}
-  #scoresPanel .score-side-panel{padding:9px 10px;gap:7px;}
-  #scoresPanel .score-detail-title-row h2,
-  #scoresPanel .score-side-panel-head h3{font-size:.9rem;}
-  #scoresPanel .score-detail-title-row p,
-  #scoresPanel .score-side-panel-head p{font-size:.67rem;line-height:1.35;}
-  #scoresPanel .score-basic-filter-grid>label,
-  #scoresPanel .score-side-panel-grid>.score-select-field,
-  #scoresPanel .score-sort-panel-controls label{font-size:.67rem;}
-  #scoresPanel .score-detail-actions{justify-content:stretch;padding-top:7px;}
-  #scoresPanel .score-detail-actions .sub-button,
-  #scoresPanel .score-detail-actions .main-button{flex:1;min-width:0;}
-}
+
 @media(max-width:430px){
   #scoresPanel .score-filter-shell{gap:8px;margin-bottom:10px;}
   #scoresPanel .score-search-inline{height:40px;min-height:40px;}
