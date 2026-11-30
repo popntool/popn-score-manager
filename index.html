@@ -52,25 +52,27 @@
     })();
   </script>
   <meta name="theme-color" content="#ffd34e">
-  <meta name="psm-app-version" content="3.5.14">
-  <meta name="description" content="pop'n musicのスコアとメダルを管理する非公式ツール">
+  <link rel="canonical" href="https://popntool.github.io/popn-score-manager/">
+  <style>#psmStartupLoading.psm-loading-pending{visibility:hidden;pointer-events:none}</style>
+  <meta name="psm-app-version" content="3.5.15">
+  <meta name="description" content="pop'n musicの歴代・今作スコア、クリアメダル、Popn Score Rating（PSR）を記録・管理。公式サイトからの同期や画像共有に対応する非公式ツールです。">
   <link rel="icon" type="image/x-icon" sizes="any" href="./assets/psm-favicon-315.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/psm-icon-192-315.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/psm-touch-315.png">
   <link rel="manifest" href="./manifest.webmanifest?v=3.1.5">
-  <title>pop'n Score Manager</title>
-  <link rel="stylesheet" href="./css/base.css?v=3.5.14">
-  <link rel="stylesheet" href="./css/components.css?v=3.5.14">
+  <title>Popn Score Manager | pop'n music スコア・メダル・PSR管理</title>
+  <link rel="stylesheet" href="./css/base.css?v=3.5.15">
+  <link rel="stylesheet" href="./css/components.css?v=3.5.15">
   <link rel="stylesheet" href="./css/themes.css">
-<link rel="stylesheet" href="./css/responsive.css?v=3.5.14">
-<link rel="stylesheet" href="./css/app.css?v=3.5.14">
-<link rel="stylesheet" href="./css/menu-child-ui.css?v=3.5.14">
+<link rel="stylesheet" href="./css/responsive.css?v=3.5.15">
+<link rel="stylesheet" href="./css/app.css?v=3.5.15">
+<link rel="stylesheet" href="./css/menu-child-ui.css?v=3.5.15">
   <link rel="stylesheet" href="./css/loading-screen.css?v=3.1.6">
-  <link rel="stylesheet" href="./css/average-scores.css?v=3.5.14">
+  <link rel="stylesheet" href="./css/average-scores.css?v=3.5.15">
   <link rel="stylesheet" href="./css/version-check.css?v=3.1.23">
 </head>
 <body class="auth-pending">
-  <div id="psmStartupLoading" role="status" aria-live="polite" aria-label="読み込み中">
+  <div id="psmStartupLoading" class="psm-loading-pending" data-nosnippet role="status" aria-live="polite" aria-label="読み込み中">
     <div class="psm-loading-preview" aria-hidden="true">
       <div class="psm-preview-heading"></div>
       <div class="psm-preview-tabs"><i></i><i></i><i></i></div>
@@ -102,6 +104,11 @@
         '曲カードをタップすると、ライバルとの比較をすばやく確認できます。'
       ];
       let finished = false;
+      // A quick startup should show the application itself, not a full-screen
+      // loading illustration. Reveal it only when loading takes noticeable time.
+      const revealTimer = window.setTimeout(() => {
+        if (!finished) screen.classList.remove('psm-loading-pending');
+      }, 650);
       let tipIndex = 0;
       const tipTimer = window.setInterval(() => {
         if (finished) return;
@@ -126,6 +133,7 @@
         finish() {
           if (finished) return;
           finished = true;
+          clearTimeout(revealTimer);
           clearTimeout(timeout);
           clearInterval(tipTimer);
           status.textContent = '準備ができました';
@@ -133,19 +141,22 @@
         },
         error(error) {
           if (finished) return;
+          clearTimeout(revealTimer);
           clearTimeout(timeout);
           clearInterval(tipTimer);
+          screen.classList.remove('psm-loading-pending');
           screen.classList.add('is-stalled');
           status.textContent = '読み込みに失敗しました：' + (error?.message || String(error || '原因不明')) + '。再読み込みしてください。';
         }
       };
     })();
   </script>
+  <noscript><main><h1>Popn Score Manager</h1><p>pop'n musicのスコア・クリアメダル・Popn Score Rating（PSR）を管理する非公式ツールです。利用するにはJavaScriptを有効にしてください。</p></main></noscript>
   <div id="authMount"></div>
   <div id="appMount"></div>
   <div id="dialogsMount"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script type="module" src="./js/bootstrap.js?v=3.5.14"></script>
+  <script type="module" src="./js/bootstrap.js?v=3.5.15"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@
   font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;text-align:center;
 }
 #psmStartupLoading[hidden]{display:none!important}
+/* Hide the heavy splash during fast starts. Keep it ready for slow requests. */
+#psmStartupLoading.psm-loading-pending{opacity:0;visibility:hidden;pointer-events:none}
+
 #psmStartupLoading .psm-loading-preview{
   position:absolute;inset:0;width:min(100%,560px);margin:auto;
   padding:calc(60px + env(safe-area-inset-top,0px)) 18px 16px;
