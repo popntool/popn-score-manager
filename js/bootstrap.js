@@ -1,4 +1,4 @@
-const VERSION="3.5.9";
+const VERSION="3.5.10";
 
 async function fetchPartial(name){
   const response=await fetch(`./partials/${name}.html?v=${VERSION}`,{cache:"no-store"});
@@ -22,6 +22,9 @@ async function boot(){
 
     document.querySelector("#authMount").innerHTML=auth;
     document.querySelector("#appMount").innerHTML=app;
+    // Display the same version used by the application bootstrap.
+    const versionLabel=document.querySelector("#psmMenuAppVersion");
+    if(versionLabel)versionLabel.textContent=VERSION;
     document.querySelector("#dialogsMount").innerHTML=dialogs;
 
     // These mounts are hidden by their own admin-only/tab-panel state until app.js
