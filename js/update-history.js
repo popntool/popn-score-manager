@@ -62,15 +62,22 @@ async function bitmap(url){if(!url)return null;if(bitmapCache.has(url))return bi
  })();bitmapCache.set(url,promise);return promise;}
 export const HISTORY_IMAGE_PAGE_SIZE=80;
 function drawBanner(ctx,img,x,y,w,h){
- // Match the square-cornered banner frame used by the site's song cards.
- // Contain the entire supplied artwork instead of cropping its edges.
- ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
+ // Keep the banner at its existing scale, but match the rectangular border
+ // to the *painted image bounds*. The nominal 244x76 cell is taller than a
+ // normal wide pop'n banner, which previously created large top/bottom gaps.
+ let dx=x,dy=y,dw=w,dh=h;
  if(img){
   const scale=Math.min(w/img.width,h/img.height);
-  const dw=img.width*scale,dh=img.height*scale;
-  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
- }else{fit(ctx,'NO IMAGE',x+20,y+h/2,w-40,16,false,'#68789c');}
- ctx.strokeStyle=HISTORY_PALETTE.line;ctx.lineWidth=1.5;ctx.strokeRect(x+0.75,y+0.75,w-1.5,h-1.5);
+  dw=img.width*scale;dh=img.height*scale;
+  dx=x+(w-dw)/2;dy=y+(h-dh)/2;
+  ctx.drawImage(img,dx,dy,dw,dh);
+ }else{
+  ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
+  fit(ctx,'NO IMAGE',x+20,y+h/2,w-40,16,false,'#68789c');
+ }
+ ctx.strokeStyle=HISTORY_PALETTE.line;
+ ctx.lineWidth=1.5;
+ ctx.strokeRect(dx+0.75,dy+0.75,dw-1.5,dh-1.5);
 }
 function rankAsset(code){const value=String(code||'none').toLowerCase();if(!value||value==='none')return '';return `./assets/ranks/${value.replace(/\+/g,'plus')}.png`;}
 // Share image design follows the existing PSM cards: pale blue surfaces, navy text,
@@ -140,8 +147,8 @@ async function drawCurrentField(ctx,field,y){
    }
    return String(code||'none')!=='none'?bitmap(rankAsset(code)):null;
   };
-  centerAsset(ctx,await item(field.before),field.before,g.beforeX,y+2,g.beforeW,31);
-  centerAsset(ctx,await item(field.after),field.after,g.afterX,y+2,g.afterW,31);
+  centerAsset(ctx,await item(field.before),field.before,g.beforeX,y+2,g.beforeW,24);
+  centerAsset(ctx,await item(field.after),field.after,g.afterX,y+2,g.afterW,24);
  }
  centerText(ctx,'→',g.arrowX,y+2,24,18,true,'#8492b6');
 }
