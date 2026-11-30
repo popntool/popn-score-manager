@@ -21,7 +21,7 @@ export function historyDiff(before,after){const old=new Map((before||[]).map(r=>
 const psr=rows=>popClassSelection(rows||[]).total;
 export async function listUpdateHistory(versionId=null){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');let query=db.from('update_histories').select('id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,psr_before,psr_after,changed_count').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(versionId)query=query.eq('game_version_id',versionId);const{data,error}=await query;if(error)throw error;return data||[];}
 export async function getUpdateHistory(id){const db=requireDb();const{data:{user}}=await db.auth.getUser();if(!user)throw new Error('ログインしてください');const{data,error}=await db.from('update_histories').select('*').eq('id',id).eq('user_id',user.id).single();if(error)throw error;return data;}
-export async function deleteUpdateHistory(id){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');const{error}=await db.from('update_histories').delete().eq('id',id).eq('user_id',user.id);if(error)throw error;return true;}
+export async function deleteUpdateHistory(id){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');const{data,error}=await db.from('update_histories').delete().eq('id',id).eq('user_id',user.id).select('id');if(error)throw error;if(!Array.isArray(data)||!data.some(row=>row.id===id))throw new Error('履歴を削除できませんでした。アクセス権限とSQLの適用を確認してください。');return true;}
 export async function saveUpdateHistory({rows,version,official,source='manual',fallbackBefore=null,fallbackOfficial=null}){
  if(!version?.id)throw new Error('ゲームバージョンが選択されていません');const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');
  const{data:prior,error:priorError}=await db.from('update_histories').select('created_at,after_snapshot,official_after,psr_after').eq('user_id',user.id).eq('game_version_id',version.id).order('created_at',{ascending:false}).limit(1);if(priorError)throw priorError;
@@ -53,7 +53,7 @@ async function bitmap(url){if(!url)return null;if(bitmapCache.has(url))return bi
   }
   return null;
  })();bitmapCache.set(url,promise);return promise;}
-export const HISTORY_IMAGE_PAGE_SIZE=60;
+export const HISTORY_IMAGE_PAGE_SIZE=80;
 function drawBanner(ctx,img,x,y,w,h){
  round(ctx,x,y,w,h,12,'#eff3ff','#d9e1f5');
  if(!img){fit(ctx,'NO IMAGE',x+14,y+h/2,w-28,16,false,'#68789c');return;}
@@ -65,28 +65,28 @@ function drawBanner(ctx,img,x,y,w,h){
 }
 function rankAsset(code){const value=String(code||'none').toLowerCase();if(!value||value==='none')return '';return `./assets/ranks/${value.replace(/\+/g,'plus')}.png`;}
 async function drawMedalPair(ctx,field,x,y,width){
- fit(ctx,`${field.label}`,x,y,width,15,true,'#52658e');
- let at=x+96;
+ fit(ctx,`${field.label}`,x,y,width,18,true,'#52658e');
+ let at=x+129;
  for(const [value,last] of [[field.before,false],[field.after,true]]){
   const info=medalInfo(value),icon=await bitmap(info.url),label=info.label||'－';
-  if(icon){ctx.drawImage(icon,at,y-13,26,26);at+=31;}else{fit(ctx,label,at,y,70,14,true,'#1e3367');at+=Math.min(72,ctx.measureText(label).width+6);}
+  if(icon){ctx.drawImage(icon,at,y-16,32,32);at+=38;}else{fit(ctx,label,at,y,70,14,true,'#1e3367');at+=Math.min(72,ctx.measureText(label).width+6);}
   if(!last){fit(ctx,'→',at,y,18,15,true,'#8190b3');at+=18;}
  }
 }
 async function drawRankPair(ctx,field,x,y,width){
- fit(ctx,`${field.label}`,x,y,width,15,true,'#52658e');
- let at=x+96;
+ fit(ctx,`${field.label}`,x,y,width,18,true,'#52658e');
+ let at=x+129;
  for(const [value,last] of [[field.before,false],[field.after,true]]){
   const code=String(value||'none');
   const icon=code!=='none'?await bitmap(rankAsset(code)):null;
-  if(icon){ctx.drawImage(icon,at,y-15,34,30);at+=38;}else{fit(ctx,'－',at,y,18,15,true,'#1e3367');at+=18;}
+  if(icon){ctx.drawImage(icon,at,y-18,40,36);at+=44;}else{fit(ctx,'－',at,y,18,15,true,'#1e3367');at+=18;}
   if(!last){fit(ctx,'→',at,y,18,15,true,'#8190b3');at+=18;}
  }
 }
 async function drawChangeLine(ctx,field,x,y,width){
  if(field.kind==='score'){
-  fit(ctx,`${field.label}`,x,y,width,15,true,'#52658e');
-  fit(ctx,`${fmt(field.before)} → ${fmt(field.after)}`,x+96,y,width-96,17,false,'#1e3367');
+  fit(ctx,`${field.label}`,x,y,width,18,true,'#52658e');
+  fit(ctx,`${fmt(field.before)} → ${fmt(field.after)}`,x+129,y,width-129,20,true,'#1e3367');
   return;
  }
  if(field.kind==='medal')return drawMedalPair(ctx,field,x,y,width);
@@ -98,20 +98,28 @@ export async function renderUpdateHistoryImage(history,page=0){
  const totalPages=Math.max(1,Math.ceil(allEntries.length/HISTORY_IMAGE_PAGE_SIZE));
  const pageIndex=Math.min(totalPages-1,Math.max(0,page));
  const entries=allEntries.slice(pageIndex*HISTORY_IMAGE_PAGE_SIZE,(pageIndex+1)*HISTORY_IMAGE_PAGE_SIZE);
- const w=1180,header=288;
- const rowHeights=entries.map(e=>Math.max(132,58+(e.fields||[]).length*28));
- const h=header+Math.max(132,rowHeights.reduce((a,b)=>a+b,0))+82;
- const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
- ctx.fillStyle='#f4f6ff';ctx.fillRect(0,0,w,h);round(ctx,18,18,w-36,h-36,22,'#fff','#cbd5ef');
- round(ctx,38,36,w-76,73,14,'#edf2ff');fit(ctx,isBaseline?'Popn Score Manager  |  初回保存（基準データ）':'Popn Score Manager  |  更新結果',58,72,980,32,true);fit(ctx,`${history.source==='sync'?'公式同期':'手動保存'}　${when(history.created_at)}　${history.game_version_name||''}`,48,142,1080,19,false,'#5a6c94');
- round(ctx,40,172,w-80,94,15,'#f5f7ff','#d8e0f5');
+ const width=1180,header=260;
+ const rowHeights=entries.map(e=>Math.max(164,68+(e.fields||[]).length*33));
+ const height=header+Math.max(136,rowHeights.reduce((a,b)=>a+b,0))+38;
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#f4f6ff';ctx.fillRect(0,0,width,height);
+ round(ctx,18,18,width-36,height-36,22,'#fff','#cbd5ef');
+ // Keep dates in the header, once. No repeated timestamp/version/page footer.
+ fit(ctx,isBaseline?'初回保存（基準データ）':'更新結果',50,57,670,32,true);
+ fit(ctx,`前回保存：${when(history.previous_saved_at)}`,51,102,510,18,false,'#596b91');
+ fit(ctx,`今回保存：${when(history.created_at)}`,580,102,525,18,false,'#596b91');
  const delta=(now,was,digit)=>isBaseline||was===null||was===undefined?'－':`${now-Number(was)>=0?'+':''}${(now-Number(was)).toFixed(digit)}`;
- fit(ctx,`ポップンクラス  ${history.official_after===null?'－':Number(history.official_after).toFixed(2)}`,58,205,520,27,true);
- fit(ctx,`増減 ${history.official_after===null?'－':delta(Number(history.official_after),history.official_before,2)}`,58,240,320,18,false,'#20865c');
- fit(ctx,`PSR  ${Number(history.psr_after||0).toFixed(2)}`,560,205,240,27,true);
- fit(ctx,`増減 ${delta(Number(history.psr_after||0),history.psr_before,2)}`,560,240,240,18,false,'#20865c');
- fit(ctx,`更新 ${history.changed_count??entries.length} 譜面`,910,218,210,22,true);
- if(!entries.length){fit(ctx,isBaseline?'初回保存：現在の登録データを基準として保存しました':'前回保存からの更新はありません',62,header+55,1000,26,true,'#6a769b');}
+ round(ctx,39,133,1102,109,15,'#f5f7ff','#d8e0f5');
+ fit(ctx,'ポップンクラス',61,164,235,18,true,'#53668f');
+ fit(ctx,history.official_after===null?'－':Number(history.official_after).toFixed(2),61,207,185,33,true);
+ fit(ctx,history.official_after===null?'－':delta(Number(history.official_after),history.official_before,2),246,207,148,23,true,'#16845a');
+ fit(ctx,'PSR',469,164,140,18,true,'#53668f');
+ fit(ctx,Number(history.psr_after||0).toFixed(2),469,207,173,33,true);
+ fit(ctx,delta(Number(history.psr_after||0),history.psr_before,2),652,207,145,23,true,'#16845a');
+ fit(ctx,'更新譜面数',920,164,200,18,true,'#53668f');
+ fit(ctx,String(history.changed_count??entries.length),924,207,150,33,true);
+ if(!entries.length){fit(ctx,isBaseline?'現在の登録データを基準として保存しました':'前回保存から変更された譜面はありません',62,header+60,1030,24,true,'#69789b');}
  await Promise.all(entries.flatMap(r=>[
   bitmap(r.banner_url),
   ...(r.fields||[]).filter(f=>f.kind==='medal').flatMap(f=>[bitmap(medalInfo(f.before).url),bitmap(medalInfo(f.after).url)]),
@@ -120,19 +128,21 @@ export async function renderUpdateHistoryImage(history,page=0){
  let currentY=header;
  for(let i=0;i<entries.length;i++){
   const r=entries[i],y=currentY,rowH=rowHeights[i];currentY+=rowH;
-  round(ctx,39,y,w-158,rowH-9,12,i%2?'#f8faff':'#fff','#e1e7f5');
-  drawBanner(ctx,await bitmap(r.banner_url),52,y+20,252,76);
-  const badgeY=y+111;
+  round(ctx,39,y,1102,rowH-8,12,i%2?'#f8faff':'#fff','#e1e7f5');
+  // Contain the entire banner, preserving its original aspect ratio.
+  drawBanner(ctx,await bitmap(r.banner_url),51,y+21,266,82);
+  const badgeY=y+133;
   const c=chartColors[r.chart]||'#8f99b7';
-  round(ctx,52,badgeY-16,46,29,7,c);fit(ctx,chartLabels[r.chart]||r.chart,61,badgeY-1,36,18,true,'#171f35');
-  round(ctx,108,badgeY-16,62,29,7,'#eef3ff','#d2daef');fit(ctx,String(r.level||'－'),130,badgeY-1,32,18,true,'#1e3367');
-  fit(ctx,r.genre||'－',326,y+32,330,15,false,'#617197');
-  fit(ctx,r.title||'－',326,y+63,330,24,true);
+  round(ctx,54,badgeY-17,46,30,7,c);
+  fit(ctx,chartLabels[r.chart]||r.chart,61,badgeY-1,36,18,true,'#171f35');
+  fit(ctx,String(r.level||'－'),112,badgeY-1,59,22,true,'#1e3367');
+  // Distinct columns: song information on left, changes on right.
+  fit(ctx,r.genre||'－',337,y+43,300,17,false,'#617197');
+  fit(ctx,r.title||'－',337,y+84,300,23,true);
   const lines=r.fields||[];
-  const rightX=676,rightW=452;
-  for(let j=0;j<lines.length;j++)await drawChangeLine(ctx,lines[j],rightX,y+34+j*28,rightW);
+  const rightX=672,rightW=454;
+  for(let j=0;j<lines.length;j++)await drawChangeLine(ctx,lines[j],rightX,y+32+j*33,rightW);
  }
- fit(ctx,`前回保存：${when(history.previous_saved_at)}　｜　今回保存：${when(history.created_at)}　｜　${pageIndex+1}/${totalPages}`,55,h-52,1060,17,false,'#65749a');
  return canvas;
 }
 export function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('画像を作成できませんでした')),'image/png'));}

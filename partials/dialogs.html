@@ -91,7 +91,7 @@
     <div class="account-dialog-header"><h2 id="updateHistoryImageTitle">更新結果の画像</h2><button id="updateHistoryImageBack" class="dialog-back" type="button">履歴へ戻る</button></div>
     <p id="updateHistoryImageStatus" class="image-share-status" aria-live="polite"></p>
     <div class="update-history-preview-wrap"><img id="updateHistoryImagePreview" alt="保存時の更新結果画像" hidden></div>
-    <div class="update-history-pagination"><button id="updateHistoryImagePrev" type="button" aria-label="前の画像">前へ</button><span id="updateHistoryImagePage">1 / 1</span><button id="updateHistoryImageNext" type="button" aria-label="次の画像">次へ</button></div>
+    <div id="updateHistoryImagePagination" class="update-history-pagination"><button id="updateHistoryImagePrev" type="button" aria-label="前の画像">前へ</button><span id="updateHistoryImagePage">1 / 1</span><button id="updateHistoryImageNext" type="button" aria-label="次の画像">次へ</button></div>
     <div class="update-history-image-actions"><button id="downloadUpdateHistoryButton" class="main-button" type="button">画像を保存</button><button id="shareUpdateHistoryButton" type="button">画像を共有</button></div>
   </dialog>
   <dialog id="psrHistoryDialog" class="menu-dialog psr-history-dialog"><div class="account-dialog-header"><h2>PSR保存履歴</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><p class="psr-history-help">同期完了時に自動保存します。現在のPSRも手動で保存できます。</p><button id="savePsrSnapshotButton" class="main-button" type="button">現在のPSRを保存</button><p id="psrHistoryStatus" class="image-share-status" aria-live="polite"></p><div id="psrHistoryList"></div></dialog>
