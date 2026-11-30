@@ -62,11 +62,11 @@ async function bitmap(url){if(!url)return null;if(bitmapCache.has(url))return bi
  })();bitmapCache.set(url,promise);return promise;}
 export const HISTORY_IMAGE_PAGE_SIZE=80;
 function drawBanner(ctx,img,x,y,w,h){
- round(ctx,x,y,w,h,12,'#eff3ff','#d9e1f5');
- if(!img){fit(ctx,'NO IMAGE',x+14,y+h/2,w-28,16,false,'#68789c');return;}
+ if(!img){fit(ctx,'NO IMAGE',x+20,y+h/2,w-40,16,false,'#68789c');return;}
+ // Keep the full artwork visible, without an extra frame or padding.
  const scale=Math.min(w/img.width,h/img.height);
  const dw=img.width*scale,dh=img.height*scale;
- ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.clip();
+ ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,9);ctx.clip();
  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
  ctx.restore();
 }
@@ -107,7 +107,7 @@ function drawMetric(ctx,{x,y,w,label,value,diff,accent,tint}){
 }
 // Consistent columns for score, medal and rank: label | before | arrow | after.
 // Each value uses the center of its own column (not content-dependent offsets).
-const CHANGE_GRID={labelX:769,labelW:91,beforeX:867,beforeW:96,arrowX:975,afterX:1000,afterW:110};
+const CHANGE_GRID={labelX:762,labelW:112,beforeX:892,beforeW:95,arrowX:988,afterX:1016,afterW:102};
 function centerText(ctx,text,x,y,w,fontSize=18,bold=true,color=HISTORY_PALETTE.navy){
  setText(ctx,fontSize,bold,color);
  const value=String(text??'－');let size=fontSize;
@@ -123,7 +123,9 @@ function centerAsset(ctx,img,code,x,y,w,h=34){
 async function drawCurrentField(ctx,field,y){
  const g=CHANGE_GRID;
  const label=field.kind==='score'?'スコア':field.kind==='medal'?'メダル':'ランク';
- centerText(ctx,label,g.labelX,y,g.labelW,16,true,HISTORY_PALETTE.muted);
+ const shade=field.kind==='score'?'#eaf0ff':field.kind==='medal'?'#fff0f7':'#eff1fc';
+ pill(ctx,g.labelX,y-16,g.labelW,32,shade);
+ centerText(ctx,label,g.labelX,y,g.labelW,16,true,HISTORY_PALETTE.navy);
  if(field.kind==='score'){
   centerText(ctx,fmt(field.before),g.beforeX,y,g.beforeW,19,true);
   centerText(ctx,fmt(field.after),g.afterX,y,g.afterW,19,true);
@@ -146,9 +148,9 @@ export async function renderUpdateHistoryImage(history,page=0){
  const pages=Math.max(1,Math.ceil(changes.length/HISTORY_IMAGE_PAGE_SIZE));
  const pageIndex=Math.min(pages-1,Math.max(0,page));
  const entries=changes.slice(pageIndex*HISTORY_IMAGE_PAGE_SIZE,(pageIndex+1)*HISTORY_IMAGE_PAGE_SIZE);
- const W=1180,header=362,rowHeight=164,rowGap=12;
+ const W=1180,header=335,rowHeight=120,rowGap=10;
  const cardArea=entries.length?entries.length*(rowHeight+rowGap)-rowGap:138;
- const H=header+cardArea+95;
+ const H=header+cardArea+75;
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext('2d');
  const P=HISTORY_PALETTE;
@@ -173,7 +175,6 @@ export async function renderUpdateHistoryImage(history,page=0){
  drawMetric(ctx,{x:48,y:198,w:392,label:'ポップンクラス',value:classValue,diff:d1,accent:'#8ea3e9',tint:'#eaf7ef'});
  drawMetric(ctx,{x:454,y:198,w:392,label:'PSR',value:psrValue,diff:d2,accent:'#e6a5d4',tint:'#eaf7ef'});
  drawMetric(ctx,{x:860,y:198,w:272,label:'更新譜面数',value:String(changes.length),diff:null,accent:'#f1c657',tint:'#f9f5e6'});
- fit(ctx,baseline?'保存時点の記録':`更新した譜面　${changes.length} 件`,53,343,800,21,true,P.navy);
  if(!entries.length){
   round(ctx,48,header+2,W-96,137,16,'#f8faff','#d9e2f6');
   fit(ctx,baseline?'現在の登録データを基準として保存しました':'前回の保存から今作の変更はありません',84,header+70,980,23,true,P.muted);
@@ -190,22 +191,22 @@ export async function renderUpdateHistoryImage(history,page=0){
   round(ctx,48,y,W-96,rowHeight,17,i%2===0?'#ffffff':'#fbfcff',P.line);
   // A single horizontal song row, matching the site's score/PSR cards.
   // No decorative left-side stripe or separate box around changes.
-  drawBanner(ctx,await bitmap(row.banner_url),68,y+38,244,88);
+  drawBanner(ctx,await bitmap(row.banner_url),68,y+19,244,82);
   const color=chartColors[row.chart]||'#8995b3';
-  pill(ctx,330,y+51,62,34,color);
-  centerText(ctx,chartLabels[row.chart]||row.chart,330,y+68,62,18,true,'#15233f');
-  pill(ctx,402,y+51,56,34,'#eef2fb','#d6def2');
-  centerText(ctx,String(row.level||'－'),402,y+68,56,19,true,P.navy);
-  fit(ctx,row.genre||'－',478,y+57,244,16,false,P.muted);
-  const titleLines=maxTextLines(ctx,row.title||'－',244,2,23);
-  for(let j=0;j<titleLines.length;j++)fit(ctx,titleLines[j],478,y+94+j*29,244,23,true,P.navy);
+  pill(ctx,334,y+19,60,32,color);
+  centerText(ctx,chartLabels[row.chart]||row.chart,334,y+35,60,18,true,'#15233f');
+  pill(ctx,334,y+65,60,32,'#eef2fb','#d6def2');
+  centerText(ctx,String(row.level||'－'),334,y+81,60,19,true,P.navy);
+  fit(ctx,row.genre||'－',415,y+37,315,16,false,P.muted);
+  const titleLines=maxTextLines(ctx,row.title||'－',315,2,23);
+  for(let j=0;j<titleLines.length;j++)fit(ctx,titleLines[j],415,y+68+j*27,315,23,true,P.navy);
   // Alignment is independent of text length or icon dimensions.
   const fields=row.fields||[];
-  const positions=fields.length===1?[y+82]:fields.length===2?[y+61,y+107]:[y+43,y+82,y+121];
+  const positions=fields.length===1?[y+60]:fields.length===2?[y+40,y+80]:[y+23,y+60,y+97];
   for(let j=0;j<fields.length;j++)await drawCurrentField(ctx,fields[j],positions[j]??(y+82));
  }
- fit(ctx,'Popn Score Manager',52,H-42,600,16,true,'#8190b0');
- if(pages>1)fit(ctx,`${pageIndex+1} / ${pages}`,1034,H-42,100,16,true,P.muted);
+ setText(ctx,16,true,'#8190b0');ctx.textAlign='right';ctx.fillText('Popn Score Manager',W-52,H-36);ctx.textAlign='left';
+ if(pages>1)fit(ctx,`${pageIndex+1} / ${pages}`,55,H-36,100,16,true,P.muted);
  return canvas;
 }
 export function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('画像を作成できませんでした')),'image/png'));}
