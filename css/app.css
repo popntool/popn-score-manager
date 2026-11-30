@@ -157,14 +157,16 @@ body.auth-user #authMount{display:none}
   gap:2px;
   min-width:0;
   min-height:56px;
-  padding:3px 2px;
+  padding:4px 4px;
+  text-align:center;
+  overflow:hidden;
   border:0;
   border-radius:0;
   
   color:var(--text);
   }
-.clear-rate-summary small{font-size:.56rem;font-weight:900;color:var(--muted);white-space:nowrap;}
-.clear-rate-summary strong{font-size:.8rem;line-height:1;font-variant-numeric:tabular-nums;}
+.clear-rate-summary small{font-size:.52rem;font-weight:900;color:var(--muted);white-space:nowrap;line-height:1.05;text-align:center;}
+.clear-rate-summary strong{font-size:clamp(.70rem,2.1vw,.78rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;text-align:center;max-width:100%;}
 
 
 
@@ -749,7 +751,7 @@ textarea,
 #menuDialog .menu-tile:is(:hover,:focus-visible){border-color:var(--focus);background:var(--surface)}
 #menuDialog .menu-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 #menuDialog .menu-tile-symbol{display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;box-sizing:border-box;color:var(--navy)}
-#menuDialog .menu-tile-icon{display:block;width:24px;height:24px;flex:none;overflow:visible}
+#menuDialog .menu-tile-icon{display:block;width:24px;height:24px;flex:none;overflow:visible;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision}
 #menuDialog .menu-tile strong{font-size:.86rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 #menuDialog #adminMenuMount:empty{display:none}
 #menuDialog #adminMenuMount:not(:empty){display:grid;gap:8px}
@@ -890,11 +892,8 @@ body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v312 .sc
   width:8.552632%!important;
   height:56.818182%!important;
   box-sizing:border-box!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:clamp(1px,.45cqw,4px)!important;
+  display:grid!important;
+  place-items:center!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
@@ -908,22 +907,22 @@ body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v312 .sc
   min-height:0!important;
   max-height:none!important;
   background:var(--surface-2)!important;
-  color:var(--text)!important;
-  font-size:clamp(8px,1.53cqw,12px)!important;
-  font-weight:850!important;
-  line-height:1!important;
+  color:transparent!important;
+  font-size:0!important;
+  line-height:0!important;
 }
 body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v312 .score-edit::before{
   content:"✎";
   display:grid!important;
   place-items:center!important;
-  width:clamp(16px,3.62cqw,26px)!important;
-  aspect-ratio:1!important;
-  border-radius:8px!important;
+  width:clamp(22px,4.8cqw,34px)!important;
+  height:clamp(22px,4.8cqw,34px)!important;
+  border-radius:10px!important;
   background:#dfe7f8!important;
   color:#355186!important;
-  font-size:clamp(10px,1.98cqw,16px)!important;
+  font-size:clamp(14px,2.8cqw,20px)!important;
   font-weight:900!important;
+  line-height:1!important;
 }
 
 /* lower row */

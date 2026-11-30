@@ -1,4 +1,4 @@
-const VERSION="3.5.10";
+const VERSION="3.5.11";
 
 async function fetchPartial(name){
   const response=await fetch(`./partials/${name}.html?v=${VERSION}`,{cache:"no-store"});
@@ -22,7 +22,6 @@ async function boot(){
 
     document.querySelector("#authMount").innerHTML=auth;
     document.querySelector("#appMount").innerHTML=app;
-    // Display the same version used by the application bootstrap.
     const versionLabel=document.querySelector("#psmMenuAppVersion");
     if(versionLabel)versionLabel.textContent=VERSION;
     document.querySelector("#dialogsMount").innerHTML=dialogs;
