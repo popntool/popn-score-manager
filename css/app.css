@@ -65,7 +65,58 @@
 .feedback-history-card small,.feedback-history-card time{color:var(--muted);font-size:.7rem}
 .feedback-history-card .admin-reply{display:grid;gap:2px}
 
-.request-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:10px;border:2px solid var(--line);border-radius:11px}
+/* Song registration request: constrain all descendants to the dialog's inner width.
+   Keep this screen-specific layout out of the common menu child UI. */
+#songRequestDialog{
+  box-sizing:border-box;
+  width:min(520px,calc(100% - 24px));
+  max-width:calc(100% - 24px);
+  max-height:calc(100dvh - 24px);
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+#songRequestDialog #songRequestForm{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  gap:12px;
+  padding:20px;
+}
+#songRequestForm > *,
+#songRequestForm .form-grid > label,
+#songRequestForm .request-levels > label{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+#songRequestForm .form-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  min-width:0;
+  gap:10px;
+}
+#songRequestForm :is(input,textarea){
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#songRequestForm .dialog-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  min-width:0;
+}
+#songRequestForm .dialog-actions > button{min-width:0;}
+.request-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;min-width:0;padding:10px;border:2px solid var(--line);border-radius:11px}
+@media(max-width:560px){
+  #songRequestDialog #songRequestForm{padding:16px;gap:11px;}
+  #songRequestForm .form-grid{grid-template-columns:minmax(0,1fr);gap:10px;}
+  #songRequestForm .request-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  #songRequestForm .dialog-actions > button{flex:1;}
+}
 .request-levels legend{padding:0 5px;font-weight:900}
 .request-levels label{gap:5px;text-align:center;font-size:.76rem}
 .request-levels input{text-align:center;font-variant-numeric:tabular-nums}
