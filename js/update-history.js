@@ -11,15 +11,22 @@ function recorded(r){return Number(r.score)>0||Number(r.version_score)>0||String
 function currentMedal(r){return String(r.current_medal_code||({perfect:'perfect',full_combo:'fc_21_plus',clear:'clear_bad_21_plus',easy:'easy',long_off:'long_off',failed:Number(r.version_score)>0?'failed_0_11':'none'}[r.current_clear_status]||'none'));}
 export function historySnapshot(rows){return (rows||[]).filter(r=>valid(r)&&recorded(r)).map(r=>({song_id:r.song_id,chart:String(r.chart||'').toUpperCase(),level:Number(r.level)||0,genre:String(r.genre||''),title:String(r.title||''),banner_url:String(r.banner_url||''),score:Number(r.score)||0,version_score:Number(r.version_score)||0,medal_code:String(r.medal_code||'none'),current_medal_code:currentMedal(r),rank_code:rankFromScore(Number(r.score)||0,r.medal_code),current_rank_code:rankFromScore(Number(r.version_score)||0,currentMedal(r))}));}
 const empty=()=>({score:0,version_score:0,medal_code:'none',current_medal_code:'none',rank_code:'none',current_rank_code:'none'});
-export function historyDiff(before,after){const old=new Map((before||[]).map(r=>[key(r),r])),newKeys=new Set((after||[]).map(key));const all=[...(after||[]),...(before||[]).filter(r=>!newKeys.has(key(r))).map(r=>({...r,...empty()}))];const changes=[];for(const next of all){const prev=old.get(key(next))||empty();const fields=[];for(const [score,medal,rank,label] of [['version_score','current_medal_code','current_rank_code','今作'],['score','medal_code','rank_code','歴代']]){
+export function historyDiff(before,after){const old=new Map((before||[]).map(r=>[key(r),r])),newKeys=new Set((after||[]).map(key));const all=[...(after||[]),...(before||[]).filter(r=>!newKeys.has(key(r))).map(r=>({...r,...empty()}))];const changes=[];for(const next of all){const prev=old.get(key(next))||empty();const fields=[];for(const [score,medal,rank,label] of [['version_score','current_medal_code','current_rank_code','今作']]){
   if(Number(prev[score]||0)!==Number(next[score]||0))fields.push({kind:'score',label:`${label}スコア`,before:Number(prev[score])||0,after:Number(next[score])||0});
   if(String(prev[medal]||'none')!==String(next[medal]||'none'))fields.push({kind:'medal',label:`${label}メダル`,before:String(prev[medal]||'none'),after:String(next[medal]||'none')});
   if(Number(prev[score]||0)>0||Number(next[score]||0)>0){if(String(prev[rank]||'none')!==String(next[rank]||'none'))fields.push({kind:'rank',label:`${label}ランク`,before:Number(prev[score]||0)>0?String(prev[rank]||'none'):'none',after:Number(next[score]||0)>0?String(next[rank]||'none'):'none'});}
  }if(fields.length)changes.push({...next,fields});}
  return changes.sort((a,b)=>Number(b.version_score||b.score||0)-Number(a.version_score||a.score||0)||a.title.localeCompare(b.title,'ja'));
 }
+// Older snapshots can include historical-score changes. Keep their underlying data,
+// but the update history is defined exclusively by current-version changes.
+export function currentChanges(history){
+ return (history?.changes||[]).map(row=>({
+  ...row,fields:(row.fields||[]).filter(field=>String(field.label||'').startsWith('今作'))
+ })).filter(row=>row.fields.length);
+}
 const psr=rows=>popClassSelection(rows||[]).total;
-export async function listUpdateHistory(versionId=null){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');let query=db.from('update_histories').select('id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,psr_before,psr_after,changed_count').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(versionId)query=query.eq('game_version_id',versionId);const{data,error}=await query;if(error)throw error;return data||[];}
+export async function listUpdateHistory(versionId=null){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');let query=db.from('update_histories').select('id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,psr_before,psr_after,changed_count,changes').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(versionId)query=query.eq('game_version_id',versionId);const{data,error}=await query;if(error)throw error;return (data||[]).map(row=>({...row,changed_count:currentChanges(row).length,changes:undefined}));}
 export async function getUpdateHistory(id){const db=requireDb();const{data:{user}}=await db.auth.getUser();if(!user)throw new Error('ログインしてください');const{data,error}=await db.from('update_histories').select('*').eq('id',id).eq('user_id',user.id).single();if(error)throw error;return data;}
 export async function deleteUpdateHistory(id){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');const{data,error}=await db.from('update_histories').delete().eq('id',id).eq('user_id',user.id).select('id');if(error)throw error;if(!Array.isArray(data)||!data.some(row=>row.id===id))throw new Error('履歴を削除できませんでした。アクセス権限とSQLの適用を確認してください。');return true;}
 export async function saveUpdateHistory({rows,version,official,source='manual',fallbackBefore=null,fallbackOfficial=null}){
@@ -94,12 +101,12 @@ async function drawChangeLine(ctx,field,x,y,width){
 }
 export async function renderUpdateHistoryImage(history,page=0){
  const isBaseline=!history.previous_saved_at;
- const allEntries=history.changes||[];
+ const allEntries=currentChanges(history);
  const totalPages=Math.max(1,Math.ceil(allEntries.length/HISTORY_IMAGE_PAGE_SIZE));
  const pageIndex=Math.min(totalPages-1,Math.max(0,page));
  const entries=allEntries.slice(pageIndex*HISTORY_IMAGE_PAGE_SIZE,(pageIndex+1)*HISTORY_IMAGE_PAGE_SIZE);
  const width=1180,header=260;
- const rowHeights=entries.map(e=>Math.max(164,68+(e.fields||[]).length*33));
+ const rowHeights=entries.map(e=>Math.max(126,30+(e.fields||[]).length*33));
  const height=header+Math.max(136,rowHeights.reduce((a,b)=>a+b,0))+38;
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const ctx=canvas.getContext('2d');
@@ -118,7 +125,7 @@ export async function renderUpdateHistoryImage(history,page=0){
  fit(ctx,Number(history.psr_after||0).toFixed(2),469,207,173,33,true);
  fit(ctx,delta(Number(history.psr_after||0),history.psr_before,2),652,207,145,23,true,'#16845a');
  fit(ctx,'更新譜面数',920,164,200,18,true,'#53668f');
- fit(ctx,String(history.changed_count??entries.length),924,207,150,33,true);
+ fit(ctx,String(allEntries.length),924,207,150,33,true);
  if(!entries.length){fit(ctx,isBaseline?'現在の登録データを基準として保存しました':'前回保存から変更された譜面はありません',62,header+60,1030,24,true,'#69789b');}
  await Promise.all(entries.flatMap(r=>[
   bitmap(r.banner_url),
@@ -129,19 +136,17 @@ export async function renderUpdateHistoryImage(history,page=0){
  for(let i=0;i<entries.length;i++){
   const r=entries[i],y=currentY,rowH=rowHeights[i];currentY+=rowH;
   round(ctx,39,y,1102,rowH-8,12,i%2?'#f8faff':'#fff','#e1e7f5');
-  // Contain the entire banner, preserving its original aspect ratio.
-  drawBanner(ctx,await bitmap(r.banner_url),51,y+21,266,82);
-  const badgeY=y+133;
+  // Single horizontal row: full banner | L/N/H/EX | level | genre/title | current changes.
+  drawBanner(ctx,await bitmap(r.banner_url),51,y+22,266,80);
   const c=chartColors[r.chart]||'#8f99b7';
-  round(ctx,54,badgeY-17,46,30,7,c);
-  fit(ctx,chartLabels[r.chart]||r.chart,61,badgeY-1,36,18,true,'#171f35');
-  fit(ctx,String(r.level||'－'),112,badgeY-1,59,22,true,'#1e3367');
-  // Distinct columns: song information on left, changes on right.
-  fit(ctx,r.genre||'－',337,y+43,300,17,false,'#617197');
-  fit(ctx,r.title||'－',337,y+84,300,23,true);
+  round(ctx,328,y+28,48,28,7,c);
+  fit(ctx,chartLabels[r.chart]||r.chart,337,y+42,36,17,true,'#171f35');
+  fit(ctx,String(r.level||'－'),343,y+79,43,21,true,'#1e3367');
+  fit(ctx,r.genre||'－',397,y+38,244,16,false,'#617197');
+  fit(ctx,r.title||'－',397,y+77,244,23,true);
   const lines=r.fields||[];
-  const rightX=672,rightW=454;
-  for(let j=0;j<lines.length;j++)await drawChangeLine(ctx,lines[j],rightX,y+32+j*33,rightW);
+  const rightX=676,rightW=449;
+  for(let j=0;j<lines.length;j++)await drawChangeLine(ctx,lines[j],rightX,y+30+j*33,rightW);
  }
  return canvas;
 }
