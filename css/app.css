@@ -105,28 +105,16 @@ body.auth-user #authMount{display:none}
 
 .master-song-card .admin-card-main img,.master-song-card .admin-no-image{background:var(--page)!important;}
 .dialog-back{position:relative;justify-self:end;display:inline-grid;place-items:center;min-height:34px;padding:4px 10px;border:2px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text);font-weight:900;line-height:1}
-#myPageDialog>form{gap:8px;padding:12px 14px}
-#myPageDialog>form+form{padding-top:0}
-#myPageDialog>.mypage-section{margin:0 14px 12px}
-#myPageDialog .mypage-section{gap:6px;padding:10px 12px}
-#myPageDialog .mypage-section h3{margin:0 0 2px;}
-#myPageDialog label{gap:3px}
-#myPageDialog input{min-height:40px;padding-top:6px;padding-bottom:6px}
-#myPageDialog .main-button{min-height:40px;padding-top:6px;padding-bottom:6px;}
 #feedbackDialog form,#syncDialog form{gap:8px;padding:14px}
 #feedbackDialog .dialog-back,#syncDialog .dialog-back{margin-bottom:2px}
 #syncDialog .sync-step{padding-top:9px;padding-bottom:9px}
 #syncDialog .sync-lead,#syncDialog .sync-status{padding:8px 10px}
 
 
-#myPageDialog>form>h2{color:var(--navy);font-size:1.18rem;letter-spacing:.02em}
-#myPageDialog .mypage-section h3{color:var(--navy);font-size:1rem;font-weight:900;}
 #myPageDialog .mypage-section label:not(.check-row){color:var(--muted);font-size:.78rem;font-weight:900}
 #myPageDialog .mypage-section label:not(.check-row) input{color:var(--text);font-size:.98rem;font-weight:800}
 #myPageDialog .check-row{color:var(--text);font-size:.82rem;font-weight:800}
-#myPageDialog .main-button{font-size:.9rem;}
 #myPageDialog .error{color:var(--danger);font-size:.72rem}
-[data-theme="dark"] #myPageDialog>form>h2,[data-theme="dark"] #myPageDialog .mypage-section h3{color:var(--text)}
 
 
 #scoresPanel.is-score-loading .list-sort-controls,#scoresPanel.is-score-loading #scoreList{display:none}
@@ -258,8 +246,6 @@ body.auth-user #authMount{display:none}
 #userList .user-row-v3095 .poptomo-copy{display:block;width:100%;min-width:0;padding:0;border:0;background:transparent;color:var(--focus);font:inherit;font-size:.67rem;text-align:center;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 
 
-.menu-modal .setting-row>span>strong{display:block;font-size:1rem;font-weight:900;line-height:1.25}
-.menu-modal .setting-row>span>small{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.45;letter-spacing:0}
 
 
 
@@ -562,8 +548,6 @@ button,input,select,textarea{letter-spacing:inherit}
 #feedbackDialog .account-dialog-header>.dialog-back{
   position:static;flex:none;align-self:center;width:auto;margin:0;
 }
-#myPageDialog>.account-dialog-header{margin:12px 14px 0}
-#myPageDialog>form:first-of-type{padding-top:12px}
 
 
 /* v3.1.0: game version selection */
@@ -742,11 +726,10 @@ textarea,
 
 
 #menuDialog .menu-modal{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;max-height:calc(100dvh - 24px);}
-#menuDialog .menu-fixed-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:var(--surface);z-index:4;}
+#menuDialog .menu-fixed-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface);z-index:4;}
 #menuDialog .menu-fixed-header h1{margin:0;color:var(--text);font-size:clamp(1.16rem,3.5vw,1.48rem);font-weight:750;line-height:1.35;letter-spacing:-.035em;}
 #menuDialog .menu-fixed-header .dialog-close{position:static;flex:0 0 auto;margin:0;}
-#menuDialog .menu-scroll-body{min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 18px 18px;}
-#menuDialog .menu-scroll-body>.menu-section-title:first-child{margin-top:0;}
+#menuDialog .menu-scroll-body{min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 20px;}
 
 
 
@@ -849,9 +832,7 @@ textarea,
 
 
 /* v3.3.2: reorganized menu sections and spacing. */
-#menuDialog .menu-scroll-body{display:flex;flex-direction:column;gap:9px;}
-#menuDialog .menu-section-title{margin:14px 2px 1px;padding-top:0;}
-#menuDialog .menu-scroll-body>.menu-section-title:first-child{margin-top:0;}
+#menuDialog .menu-scroll-body{display:grid;align-content:start;gap:18px;}
 #menuDialog .setting-row{margin:0;box-sizing:border-box;}
 #menuDialog .menu-info-row{cursor:default;}
 #menuDialog .menu-info-row:hover{background:var(--surface);}
@@ -862,6 +843,40 @@ textarea,
 .display-settings-dialog .setting-row>span>small{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.45;}
 .display-settings-dialog .setting-row select{max-width:min(280px,48vw);}
 
+
+/* Menu navigation: compact two-column tiles, one consistent layout at all widths. */
+#menuDialog .menu-tile-group{display:grid;gap:9px;min-width:0}
+#menuDialog .menu-tile-group>.menu-section-title{margin:0;padding:0 0 7px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.75rem;font-weight:800;letter-spacing:.08em}
+#menuDialog .menu-tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#menuDialog .menu-tile{min-width:0;min-height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 7px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--text);text-decoration:none;text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
+#menuDialog .menu-tile:is(:hover,:focus-visible){border-color:var(--focus);background:var(--surface)}
+#menuDialog .menu-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#menuDialog .menu-tile-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--surface);color:var(--navy);border:1px solid var(--line)}
+#menuDialog .menu-tile-icon{width:22px;height:22px;flex:none}
+#menuDialog .menu-tile strong{font-size:.86rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+#menuDialog #adminMenuMount:empty{display:none}
+#menuDialog #adminMenuMount:not(:empty){display:grid;gap:8px}
+#menuDialog #adminMenuMount .menu-section-title{margin:3px 2px 0}
+#menuDialog .menu-info-row{min-height:56px;padding:10px 12px}
+@media(prefers-reduced-motion:reduce){#menuDialog .menu-tile{transition:none}}
+
+/* Submenu surfaces: compact form sections, common header and theme colors. */
+#myPageDialog.account-settings-dialog{width:min(570px,calc(100% - 18px));padding:16px 18px;overflow-y:auto;color:var(--text);background:var(--surface)}
+#myPageDialog .account-settings-lead{margin:0 0 8px;color:var(--muted);font-size:.82rem;line-height:1.5}
+#myPageDialog>form{margin:0;padding:0}
+#myPageDialog .mypage-section{display:grid;gap:8px;padding:13px 0 15px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent}
+#myPageDialog .mypage-section h3{display:flex;align-items:center;gap:9px;margin:0 0 3px;color:var(--text);font-size:.98rem;line-height:1.35;font-weight:800}
+#myPageDialog .mypage-section h3::before{content:"";display:inline-block;width:4px;height:18px;flex:none;border-radius:3px;background:var(--blue)}
+#myPageDialog .mypage-section label:not(.check-row){display:grid;gap:5px;font-size:.8rem}
+#myPageDialog .mypage-section input{box-sizing:border-box;width:100%;min-height:43px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--text);font-size:1rem}
+#myPageDialog .mypage-section .main-button{min-height:42px;padding:8px 12px;border-radius:10px;font-size:.9rem}
+#myPageDialog .mypage-section .error:empty{display:none}
+#myPageDialog .account-logout-section{padding-bottom:4px;border-bottom:0}
+#myPageDialog #logoutButton{min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);font-weight:800}
+/* Shared content density for other menu child pages. */
+#displaySettingsDialog .display-settings-content{gap:8px;padding:4px 0 8px}
+#displaySettingsDialog .setting-row{padding:11px 12px;min-height:56px}
+#visibilityDialog .mypage-section{box-shadow:none}
 
 /* v3.3.47: canonical score-card layout for the score list and PSR target lists.
    Geometry is width-based so Safari/Chrome use the same proportions. */
