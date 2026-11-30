@@ -1,135 +1,129 @@
-  <header class="topbar">
-    <a class="brand brand-wordmark" href="./" aria-label="Pop'n Score Manager">
-      <img class="psm-wordmark psm-wordmark-header" src="./assets/psm-wordmark-3114.png" alt="" width="320" height="59">
-    </a>
+ <header class="topbar">
+<a aria-label="Pop'n Score Manager" class="brand brand-wordmark" href="./">
+<img alt="" class="psm-wordmark psm-wordmark-header" height="59" src="./assets/psm-wordmark-3114.png" width="320"/>
+</a>
 <div class="header-actions">
-<button id="reloadButton" class="icon-button" type="button" aria-label="ページを再読み込み" title="ページを再読み込み">↻</button>
-<button id="menuButton" class="icon-button" type="button" aria-label="メニューを開く" title="メニュー">☰</button>
+<button aria-label="ページを再読み込み" class="icon-button" id="reloadButton" title="ページを再読み込み" type="button">↻</button>
+<button aria-label="メニューを開く" class="icon-button" id="menuButton" title="メニュー" type="button">☰</button>
 </div>
-  </header>
-
-  <main class="page-shell">
-    <section id="appUpdateNotice" class="app-update-notice" role="status" aria-live="polite" hidden>
-      <div class="app-update-notice-copy"><strong>新しいバージョンがあります</strong><small>現在の画面はそのまま利用できます。操作が終わったら最新版に更新してください。</small></div>
-      <div class="app-update-notice-actions"><button id="appUpdateLater" type="button" class="sub-button">あとで</button><button id="appUpdateNow" type="button" class="main-button">更新する</button></div>
-    </section>
-    <section class="player-bar">
-<span class="player-identity" hidden>
+</header>
+<main class="page-shell">
+<section aria-live="polite" class="app-update-notice" hidden="" id="appUpdateNotice" role="status">
+<div class="app-update-notice-copy"><strong>新しいバージョンがあります</strong><small>現在の画面はそのまま利用できます。操作が終わったら最新版に更新してください。</small></div>
+<div class="app-update-notice-actions"><button class="sub-button" id="appUpdateLater" type="button">あとで</button><button class="main-button" id="appUpdateNow" type="button">更新する</button></div>
+</section>
+<section class="player-bar">
+<span class="player-identity" hidden="">
 <small>PLAYER</small>
 <strong id="playerName"></strong>
 </span>
 <span class="player-ratings"><span class="player-official-class"><small>ポップンクラス</small><strong id="officialPopnClass">－</strong></span><span class="player-popclass"><small>Popn Score Rating</small><strong id="totalPopClass">0.00</strong></span></span>
 </section>
-    <div id="setupNotice" class="notice" hidden>
+<div class="notice" hidden="" id="setupNotice">
 <strong>Supabaseが未設定です</strong>
 <span>
 <code>js/config.js</code>へURLとAnon Keyを設定してください。</span>
 </div>
-
-    <nav class="tabs" aria-label="メインメニュー">
+<nav aria-label="メインメニュー" class="tabs">
 <button data-tab="popclass" type="button">PSR</button>
 <button class="active" data-tab="scores" type="button">スコア</button>
 <button data-tab="users" type="button">ユーザー</button>
-<button id="adminTabButton" data-tab="admin" type="button" hidden>管理</button>
+<button data-tab="admin" hidden="" id="adminTabButton" type="button">管理</button>
 </nav>
-
-    <section id="scoreOverview" class="score-overview" aria-label="スコア概要" hidden>
-      <div id="medalSummary" class="medal-summary" aria-label="メダル別登録数とNO PLAY数"></div>
-      <div id="clearRateSummary" class="clear-rate-summary" aria-label="クリア率"></div>
-    </section>
-
-    <section id="popclassPanel" class="panel tab-panel" hidden>
-      <div class="panel-heading"><div><h1>Popn Score Rating 対象曲</h1></div></div>
-      <div id="popclassContent"><div class="empty">ログインするとPSR対象曲を表示します。</div></div>
-    </section>
-
-    <section id="scoresPanel" class="panel tab-panel">
-      <div class="panel-heading">
+<section aria-label="スコア概要" class="score-overview" hidden="" id="scoreOverview">
+<div aria-label="メダル別登録数とNO PLAY数" class="medal-summary" id="medalSummary"></div>
+<div aria-label="クリア率" class="clear-rate-summary" id="clearRateSummary"></div>
+</section>
+<section class="panel tab-panel" hidden="" id="popclassPanel">
+<div class="panel-heading"><div><h1>Popn Score Rating 対象曲</h1></div></div>
+<div id="popclassContent"><div class="empty">ログインするとPSR対象曲を表示します。</div></div>
+</section>
+<section class="panel tab-panel" id="scoresPanel">
+<div class="panel-heading">
 <div>
 <small>MY PLAY DATA</small>
 <h1>曲・スコア一覧</h1>
 </div>
 <div class="action-row">
-<button id="manualButton" class="sub-button" type="button">＋ 追加依頼</button>
+<button class="sub-button" id="manualButton" type="button">＋ 追加依頼</button>
 </div>
 </div>
-      <div id="scoreLoading" class="score-loading" role="status" aria-live="polite" hidden>
-        <span class="score-loading-spinner" aria-hidden="true"></span>
-        <strong>スコアを読み込んでいます</strong>
-        <small>登録データを取得中です…</small>
-      </div>
-      <div class="score-filter-shell">
-        <label class="search score-search-inline"><span>⌕</span><input id="searchInput" type="search" placeholder="曲名・ジャンル・アーティスト検索"></label>
-        <div class="score-quick-actions">
-          <div class="score-quick-buttons">
-            <button id="scoreFilterToggle" class="score-quick-toggle" type="button" aria-expanded="false" aria-controls="scoreFilterPanel">
-              <span class="score-quick-toggle-label">絞り込み</span>
-              <span id="scoreFilterActiveCount" class="score-quick-toggle-count">0</span>
-              <b aria-hidden="true"></b>
-            </button>
-            <button id="scoreSortToggle" class="score-quick-toggle" type="button" aria-expanded="false" aria-controls="scoreSortPanel">
-              <span class="score-quick-toggle-label">並び替え</span>
-              <b aria-hidden="true"></b>
-            </button>
-          </div>
-          <div class="score-active-conditions" aria-live="polite">
-            <span class="score-active-conditions-label">現在の条件：</span>
-            <div id="scoreActiveFilterChips" class="score-active-filter-chips"></div>
-          </div>
-        </div>
-        <section id="scoreFilterPanel" class="score-detail-panel score-filter-panel" hidden aria-label="詳細絞り込み">
-          <div class="score-detail-panel-inner">
-            <div class="score-detail-section">
-              <div class="score-detail-title-row"><h2>基本条件</h2><p>レベルやカテゴリで絞り込みます。</p></div>
-              <div class="score-basic-filter-grid">
-                <label><span>レベル</span><select id="levelFilter" aria-label="レベル"><option value="ALL">全レベル</option></select></label>
-                <label><span>カテゴリ</span><select id="versionFilter" aria-label="カテゴリ"><option value="ALL">全カテゴリ</option></select></label>
-              </div>
-            </div>
-            <div class="score-history-current-grid">
-              <section class="score-side-panel score-history-panel" aria-label="歴代の絞り込み">
-                <div class="score-side-panel-head"><h3>歴代</h3><p>これまでのプレイ記録</p></div>
-                <div class="score-side-panel-grid">
-                  <label class="score-select-field"><span>メダル</span><div class="filter-medal-wrap history-medal-filter"><input id="medalFilter" type="hidden" value="ALL"><button id="filterMedalButton" class="filter-medal-button" type="button" aria-label="歴代メダル：全メダル" aria-expanded="false"><img alt="" hidden><span>全メダル</span><b aria-hidden="true"></b></button><div id="filterMedalPicker" class="filter-medal-picker compact-filter-medal-picker" hidden></div></div></label>
-                  <label class="score-select-field"><span>ランク</span><div class="filter-rank-wrap history-rank-filter"><input id="rankFilter" type="hidden" value="ALL"><button id="filterRankButton" class="filter-rank-button" type="button" aria-label="歴代ランク：全ランク" aria-expanded="false"><img alt="" hidden><span>全ランク</span><b aria-hidden="true"></b></button><div id="filterRankPicker" class="filter-medal-picker compact-filter-medal-picker" hidden></div></div></label>
-                </div>
-              </section>
-              <section class="score-side-panel score-current-panel" aria-label="今作の絞り込み">
-                <div class="score-side-panel-head"><h3>今作</h3><p>選択中バージョンの記録</p></div>
-                <div class="score-side-panel-grid">
-                  <label class="score-select-field"><span>メダル</span><div class="filter-medal-wrap current-medal-filter"><input id="currentMedalFilter" type="hidden" value="ALL"><button id="filterCurrentMedalButton" class="filter-medal-button" type="button" aria-label="今作メダル：全メダル" aria-expanded="false"><img alt="" hidden><span>全メダル</span><b aria-hidden="true"></b></button><div id="filterCurrentMedalPicker" class="filter-medal-picker compact-filter-medal-picker" hidden></div></div></label>
-                  <label class="score-select-field"><span>ランク</span><div class="filter-rank-wrap current-rank-filter"><input id="currentRankFilter" type="hidden" value="ALL"><button id="filterCurrentRankButton" class="filter-rank-button" type="button" aria-label="今作ランク：全ランク" aria-expanded="false"><img alt="" hidden><span>全ランク</span><b aria-hidden="true"></b></button><div id="filterCurrentRankPicker" class="filter-medal-picker compact-filter-medal-picker" hidden></div></div></label>
-                </div>
-              </section>
-            </div>
-            <div class="score-detail-actions">
-              <button id="scoreFilterResetButton" class="sub-button" type="button">リセット</button>
-              <button id="scoreFilterApplyButton" class="main-button" type="button">適用</button>
-            </div>
-          </div>
-        </section>
-        <section id="scoreSortPanel" class="score-detail-panel score-sort-panel" hidden aria-label="並び替え">
-          <div class="score-detail-panel-inner">
-            <div class="score-detail-section">
-              <div class="score-detail-title-row"><h2>並び替え</h2><p>一覧の表示順を変更します。</p></div>
-              <div class="list-sort-controls score-sort-panel-controls">
-                <label>項目<select id="scoreSortField"><option value="medal" selected>歴代メダル</option><option value="version_score">今作スコア</option><option value="pop_class">PSR</option><option value="level">レベル</option><option value="score">歴代スコア</option><option value="current_medal">今作メダル</option><option value="title">曲名</option><option value="version">カテゴリ</option><option value="wiki_difficulty">Wiki難易度</option></select></label>
-                <label>並び順<select id="scoreSortOrder"><option value="asc" selected>昇順</option><option value="desc">降順</option></select></label>
-              </div>
-            </div>
-            <div class="score-detail-actions">
-              <button id="scoreSortResetButton" class="sub-button" type="button">リセット</button>
-              <button id="scoreSortApplyButton" class="main-button" type="button">適用</button>
-            </div>
-          </div>
-        </section>
-      </div>
-      <div id="scoreList" class="score-list">
+<div aria-live="polite" class="score-loading" hidden="" id="scoreLoading" role="status">
+<span aria-hidden="true" class="score-loading-spinner"></span>
+<strong>スコアを読み込んでいます</strong>
+<small>登録データを取得中です…</small>
+</div>
+<div class="score-filter-shell">
+<label class="search score-search-inline"><span>⌕</span><input id="searchInput" placeholder="曲名・ジャンル・アーティスト検索" type="search"/></label>
+<div class="score-quick-actions">
+<div class="score-quick-buttons">
+<button aria-controls="scoreFilterPanel" aria-expanded="false" class="score-quick-toggle" id="scoreFilterToggle" type="button">
+<span class="score-quick-toggle-label">絞り込み</span>
+<span class="score-quick-toggle-count" id="scoreFilterActiveCount">0</span>
+<b aria-hidden="true"></b>
+</button>
+<button aria-controls="scoreSortPanel" aria-expanded="false" class="score-quick-toggle" id="scoreSortToggle" type="button">
+<span class="score-quick-toggle-label">並び替え</span>
+<b aria-hidden="true"></b>
+</button>
+</div>
+<div aria-live="polite" class="score-active-conditions">
+<span class="score-active-conditions-label">現在の条件：</span>
+<div class="score-active-filter-chips" id="scoreActiveFilterChips"></div>
+</div>
+</div>
+<section aria-label="詳細絞り込み" class="score-detail-panel score-filter-panel" hidden="" id="scoreFilterPanel">
+<div class="score-detail-panel-inner">
+<div class="score-detail-section">
+<div class="score-detail-title-row"><h2>基本条件</h2><p>レベルやカテゴリで絞り込みます。</p></div>
+<div class="score-basic-filter-grid">
+<label><span>レベル</span><select aria-label="レベル" id="levelFilter"><option value="ALL">全レベル</option></select></label>
+<label><span>カテゴリ</span><select aria-label="カテゴリ" id="versionFilter"><option value="ALL">全カテゴリ</option></select></label>
+</div>
+</div>
+<div class="score-history-current-grid">
+<section aria-label="歴代の絞り込み" class="score-side-panel score-history-panel">
+<div class="score-side-panel-head"><h3>歴代</h3><p>これまでのプレイ記録</p></div>
+<div class="score-side-panel-grid">
+<label class="score-select-field"><span>メダル</span><div class="filter-medal-wrap history-medal-filter"><input id="medalFilter" type="hidden" value="ALL"/><button aria-expanded="false" aria-label="歴代メダル：全メダル" class="filter-medal-button" id="filterMedalButton" type="button"><img alt="" hidden=""/><span>全メダル</span><b aria-hidden="true"></b></button><div class="filter-medal-picker compact-filter-medal-picker" hidden="" id="filterMedalPicker"></div></div></label>
+<label class="score-select-field"><span>ランク</span><div class="filter-rank-wrap history-rank-filter"><input id="rankFilter" type="hidden" value="ALL"/><button aria-expanded="false" aria-label="歴代ランク：全ランク" class="filter-rank-button" id="filterRankButton" type="button"><img alt="" hidden=""/><span>全ランク</span><b aria-hidden="true"></b></button><div class="filter-medal-picker compact-filter-medal-picker" hidden="" id="filterRankPicker"></div></div></label>
+</div>
+</section>
+<section aria-label="今作の絞り込み" class="score-side-panel score-current-panel">
+<div class="score-side-panel-head"><h3>今作</h3><p>選択中バージョンの記録</p></div>
+<div class="score-side-panel-grid">
+<label class="score-select-field"><span>メダル</span><div class="filter-medal-wrap current-medal-filter"><input id="currentMedalFilter" type="hidden" value="ALL"/><button aria-expanded="false" aria-label="今作メダル：全メダル" class="filter-medal-button" id="filterCurrentMedalButton" type="button"><img alt="" hidden=""/><span>全メダル</span><b aria-hidden="true"></b></button><div class="filter-medal-picker compact-filter-medal-picker" hidden="" id="filterCurrentMedalPicker"></div></div></label>
+<label class="score-select-field"><span>ランク</span><div class="filter-rank-wrap current-rank-filter"><input id="currentRankFilter" type="hidden" value="ALL"/><button aria-expanded="false" aria-label="今作ランク：全ランク" class="filter-rank-button" id="filterCurrentRankButton" type="button"><img alt="" hidden=""/><span>全ランク</span><b aria-hidden="true"></b></button><div class="filter-medal-picker compact-filter-medal-picker" hidden="" id="filterCurrentRankPicker"></div></div></label>
+</div>
+</section>
+</div>
+<div class="score-detail-actions">
+<button class="sub-button" id="scoreFilterResetButton" type="button">リセット</button>
+<button class="main-button" id="scoreFilterApplyButton" type="button">適用</button>
+</div>
+</div>
+</section>
+<section aria-label="並び替え" class="score-detail-panel score-sort-panel" hidden="" id="scoreSortPanel">
+<div class="score-detail-panel-inner">
+<div class="score-detail-section">
+<div class="score-detail-title-row"><h2>並び替え</h2><p>一覧の表示順を変更します。</p></div>
+<div class="list-sort-controls score-sort-panel-controls">
+<label>項目<select id="scoreSortField"><option selected="" value="medal">歴代メダル</option><option value="version_score">今作スコア</option><option value="pop_class">PSR</option><option value="level">レベル</option><option value="score">歴代スコア</option><option value="current_medal">今作メダル</option><option value="title">曲名</option><option value="version">カテゴリ</option><option value="wiki_difficulty">Wiki難易度</option></select></label>
+<label>並び順<select id="scoreSortOrder"><option selected="" value="asc">昇順</option><option value="desc">降順</option></select></label>
+</div>
+</div>
+<div class="score-detail-actions">
+<button class="sub-button" id="scoreSortResetButton" type="button">リセット</button>
+<button class="main-button" id="scoreSortApplyButton" type="button">適用</button>
+</div>
+</div>
+</section>
+</div>
+<div class="score-list" id="scoreList">
 <div class="empty">ログインすると登録スコアを表示します。</div>
 </div>
-    </section>
-
-    <section id="usersPanel" class="panel tab-panel" hidden>
+</section>
+<section class="panel tab-panel" hidden="" id="usersPanel">
 <div class="panel-heading">
 <div>
 <h1>ユーザーリスト</h1>
@@ -137,53 +131,47 @@
 </div>
 <label class="search">
 <span>⌕</span>
-<input id="userSearchInput" type="search" placeholder="ユーザー名検索">
+<input id="userSearchInput" placeholder="ユーザー名検索" type="search"/>
 </label>
 <div class="list-sort-controls user-sort-controls">
-<label>項目<select id="userSortField"><option value="username">ユーザー名</option><option value="highest_clear_level">最高クリア</option><option value="pop_class" selected>Popn Score Rating</option><option value="official_popn_class">ポップンクラス</option></select></label>
-<label>並び順<select id="userSortOrder"><option value="asc">昇順</option><option value="desc" selected>降順</option></select></label>
+<label>項目<select id="userSortField"><option value="username">ユーザー名</option><option value="highest_clear_level">最高クリア</option><option selected="" value="pop_class">Popn Score Rating</option><option value="official_popn_class">ポップンクラス</option></select></label>
+<label>並び順<select id="userSortOrder"><option value="asc">昇順</option><option selected="" value="desc">降順</option></select></label>
 </div>
-<div id="userList" class="user-list">
+<div class="user-list" id="userList">
 <div class="empty">ユーザーを読み込みます。</div>
 </div>
 </section>
-
-    <dialog id="menuDialog" class="menu-dialog psm-child-dialog"><div class="menu-modal settings">
-      <div class="menu-fixed-header account-dialog-header">
-        <h1>メニュー</h1>
-        <button class="dialog-close" type="button" data-dialog-close aria-label="閉じる">×</button>
-      </div>
-      <div class="menu-scroll-body">
-      <section class="menu-tile-group"><h2 class="menu-section-title">アカウント</h2><div class="menu-tile-grid"><button id="myPageButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><strong>マイページ</strong></button><button id="displaySettingsButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M 9.30 4.36 L 10.15 4.11 L 9.72 2.26 L 14.28 2.26 L 13.85 4.11 L 14.70 4.36 L 15.49 4.69 L 16.27 5.12 L 17.27 3.50 L 20.50 6.73 L 18.88 7.73 L 19.31 8.51 L 19.64 9.30 L 19.89 10.15 L 21.74 9.72 L 21.74 14.28 L 19.89 13.85 L 19.64 14.70 L 19.31 15.49 L 18.88 16.27 L 20.50 17.27 L 17.27 20.50 L 16.27 18.88 L 15.49 19.31 L 14.70 19.64 L 13.85 19.89 L 14.28 21.74 L 9.72 21.74 L 10.15 19.89 L 9.30 19.64 L 8.51 19.31 L 7.73 18.88 L 6.73 20.50 L 3.50 17.27 L 5.12 16.27 L 4.69 15.49 L 4.36 14.70 L 4.11 13.85 L 2.26 14.28 L 2.26 9.72 L 4.11 10.15 L 4.36 9.30 L 4.69 8.51 L 5.12 7.73 L 3.50 6.73 L 6.73 3.50 L 7.73 5.12 L 8.51 4.69 Z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>表示設定</strong></button><button id="visibilityButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>公開情報</strong></button><button id="rivalListButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>ライバル一覧</strong></button></div></section>
-      <section class="menu-tile-group"><h2 class="menu-section-title">データ・共有</h2><div class="menu-tile-grid"><button id="syncHelpButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4"/><path d="M18.3 3.8H21v2.7"/><path d="M21 12a9 9 0 0 1-15.3 6.4"/><path d="M5.7 20.2H3v-2.7"/></svg></span><strong>スコア同期</strong></button><button id="imageShareButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/><circle cx="12.5" cy="12.5" r="1.5"/><path d="m8 19 4-4 2 2 3-3 4 4"/></svg></span><strong>画像共有</strong></button><button id="averageScoreButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M9 17v-5M14 17V7M19 17v-8"/></svg></span><strong>レベル別平均スコア</strong></button><button id="updateHistoryButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v5h5"/><path d="M4.8 8.8A8 8 0 1 1 4 12"/><path d="M12 8v4.5l3 2"/></svg></span><strong>更新履歴</strong></button><button id="psrHistoryButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="13" width="2.6" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="11" y="8" width="2.6" height="10" rx="1" fill="currentColor" stroke="none"/><rect x="15" y="11" width="2.6" height="7" rx="1" fill="currentColor" stroke="none"/></svg></span><strong>PSR保存履歴</strong></button></div></section>
-      <section class="menu-tile-group"><h2 class="menu-section-title">サポート</h2><div class="menu-tile-grid"><button id="guideButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2.7-1.8-5.3-2.3-9-2v14c3.7-.3 6.3.2 9 2 2.7-1.8 5.3-2.3 9-2V4c-3.7-.3-6.3.2-9 2Z"/><path d="M12 6v14"/></svg></span><strong>使い方・サイトマップ</strong></button><button id="bannerRequestButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M4 16v5h16v-5"/></svg></span><strong>バナー送信</strong></button><button id="feedbackButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 2v-6a8.5 8.5 0 1 1 18-4.5Z"/></svg></span><strong>要望・不具合</strong></button><a href="https://popn.wiki/" target="_blank" rel="noopener noreferrer" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><strong>Wiki難易度の出典</strong></a><button id="supportButton" type="button" class="menu-tile"><span class="menu-tile-symbol"><svg class="menu-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span><strong>運営を支援する</strong></button></div></section>
-
-      <div id="adminMenuMount"></div>
-      <div class="menu-version-footer" aria-label="アプリバージョン">APP ver.<span id="psmMenuAppVersion"></span></div>
-      <button id="appUpdateMenu" class="setting-row app-update-menu" type="button" hidden><span><strong>新しいバージョンがあります</strong><small>最新版に更新できます</small></span><b>↻</b></button>
-      </div>
-    </div></dialog>
-
-    <dialog id="displaySettingsDialog" class="menu-dialog display-settings-dialog psm-child-dialog" aria-labelledby="displaySettingsTitle">
-      <div class="account-dialog-header"><h2 id="displaySettingsTitle">表示設定</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
-      <div class="display-settings-content">
-        <button id="settingsThemeButton" class="setting-row" type="button"><span><strong>表示テーマ</strong><small>ライト／ダークを切り替えます</small></span><b id="themeLabel">ライト</b></button>
-        <label class="setting-row default-level-row"><span><strong>デフォルト表示レベル</strong><small>起動時に表示するレベルを選びます</small></span><select id="defaultLevelFilter" aria-label="デフォルト表示レベル"><option value="ALL">全レベル</option></select></label>
-        <label class="setting-row game-version-row"><span><strong>ゲームバージョン</strong><small>今作スコア・クリア状況の表示先を切り替えます</small></span><select id="gameVersionSelect" aria-label="表示するゲームバージョン"><option value="">読み込み中…</option></select></label>
-      </div>
-    </dialog>
-
-    <dialog id="supportDialog" class="menu-dialog support-dialog psm-child-dialog" aria-labelledby="supportTitle">
-      <div class="account-dialog-header"><h2 id="supportTitle">運営を支援する</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
-      <div class="support-dialog-content">
-        <p>Pop'n Score Managerは無料で公開・運営しています。</p>
-        <p>サイトの維持・運営費として、任意でご支援いただけると助かります。</p>
-        <p>支援の有無によって利用できる機能が変わることはありません。</p>
-        <a class="support-ofuse-link" href="https://ofuse.me/gitadorafc" target="_blank" rel="noopener noreferrer">OFUSEで支援する</a>
-      </div>
-    </dialog>
-
-    <div id="adminPanelMount"></div>
-  </main>
-
-  <footer>本サイトは非公式のファン制作ツールです。<br>KONAMIおよび各権利者とは関係ありません。</footer>
+<dialog class="menu-dialog psm-child-dialog" id="menuDialog"><div class="menu-modal settings">
+<div class="menu-fixed-header account-dialog-header">
+<h1>メニュー</h1>
+<button aria-label="閉じる" class="dialog-close" data-dialog-close="" type="button">×</button>
+</div>
+<div class="menu-scroll-body">
+<section class="menu-tile-group"><h2 class="menu-section-title">アカウント</h2><div class="menu-tile-grid"><button class="menu-tile" id="myPageButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-user-round"></use></svg></span><strong>マイページ</strong></button><button class="menu-tile" id="displaySettingsButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-settings"></use></svg></span><strong>表示設定</strong></button><button class="menu-tile" id="visibilityButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-shield-check"></use></svg></span><strong>公開情報</strong></button><button class="menu-tile" id="rivalListButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-users-round"></use></svg></span><strong>ライバル一覧</strong></button></div></section>
+<section class="menu-tile-group"><h2 class="menu-section-title">データ・共有</h2><div class="menu-tile-grid"><button class="menu-tile" id="syncHelpButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-refresh-cw"></use></svg></span><strong>スコア同期</strong></button><button class="menu-tile" id="imageShareButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-images"></use></svg></span><strong>画像共有</strong></button><button class="menu-tile" id="averageScoreButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-chart-no-axes-column"></use></svg></span><strong>レベル別平均スコア</strong></button><button class="menu-tile" id="updateHistoryButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-history"></use></svg></span><strong>更新履歴</strong></button><button class="menu-tile" id="psrHistoryButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-chart-column"></use></svg></span><strong>PSR保存履歴</strong></button></div></section>
+<section class="menu-tile-group"><h2 class="menu-section-title">サポート</h2><div class="menu-tile-grid"><button class="menu-tile" id="guideButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-book-open"></use></svg></span><strong>使い方・サイトマップ</strong></button><button class="menu-tile" id="bannerRequestButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-upload"></use></svg></span><strong>バナー送信</strong></button><button class="menu-tile" id="feedbackButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-message-circle"></use></svg></span><strong>要望・不具合</strong></button><a class="menu-tile" href="https://popn.wiki/" rel="noopener noreferrer" target="_blank"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-globe"></use></svg></span><strong>Wiki難易度の出典</strong></a><button class="menu-tile" id="supportButton" type="button"><span class="menu-tile-symbol"><svg aria-hidden="true" class="menu-tile-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-heart"></use></svg></span><strong>運営を支援する</strong></button></div></section>
+<div id="adminMenuMount"></div>
+<div aria-label="アプリバージョン" class="menu-version-footer">APP ver.<span id="psmMenuAppVersion"></span></div>
+<button class="setting-row app-update-menu" hidden="" id="appUpdateMenu" type="button"><span><strong>新しいバージョンがあります</strong><small>最新版に更新できます</small></span><b>↻</b></button>
+</div>
+<svg aria-hidden="true" class="menu-icon-sprite" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="psm-icon-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></symbol><symbol id="psm-icon-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21h-4v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3v-4h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88L4.2 7.06 7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"></path></symbol><symbol id="psm-icon-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="psm-icon-users-round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></symbol><symbol id="psm-icon-refresh-cw" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"></path></symbol><symbol id="psm-icon-images" viewBox="0 0 24 24"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path><circle cx="12.5" cy="12.5" r="1.5"></circle><path d="m8 19 4-4 2 2 3-3 4 4"></path></symbol><symbol id="psm-icon-chart-no-axes-column" viewBox="0 0 24 24"><path d="M4 20V4"></path><path d="M4 20h16"></path><path d="M9 17v-5M14 17V7M19 17v-8"></path></symbol><symbol id="psm-icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6.7"></path><path d="M3 17v-5h5"></path><path d="M12 7v5l3 2"></path></symbol><symbol id="psm-icon-chart-column" viewBox="0 0 24 24"><rect height="18" rx="3" width="18" x="3" y="3"></rect><path d="M8 17v-4m4 4V8m4 9v-6"></path></symbol><symbol id="psm-icon-book-open" viewBox="0 0 24 24"><path d="M12 6c-2.7-1.8-5.3-2.3-9-2v14c3.7-.3 6.3.2 9 2 2.7-1.8 5.3-2.3 9-2V4c-3.7-.3-6.3.2-9 2Z"></path><path d="M12 6v14"></path></symbol><symbol id="psm-icon-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"></path><path d="M4 16v5h16v-5"></path></symbol><symbol id="psm-icon-message-circle" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 2v-6a8.5 8.5 0 1 1 18-4.5Z"></path></symbol><symbol id="psm-icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></symbol><symbol id="psm-icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></symbol></svg></div></dialog>
+<dialog aria-labelledby="displaySettingsTitle" class="menu-dialog display-settings-dialog psm-child-dialog" id="displaySettingsDialog">
+<div class="account-dialog-header"><h2 id="displaySettingsTitle">表示設定</h2><button class="dialog-back" data-menu-back="" type="button">戻る</button></div>
+<div class="display-settings-content">
+<button class="setting-row" id="settingsThemeButton" type="button"><span><strong>表示テーマ</strong><small>ライト／ダークを切り替えます</small></span><b id="themeLabel">ライト</b></button>
+<label class="setting-row default-level-row"><span><strong>デフォルト表示レベル</strong><small>起動時に表示するレベルを選びます</small></span><select aria-label="デフォルト表示レベル" id="defaultLevelFilter"><option value="ALL">全レベル</option></select></label>
+<label class="setting-row game-version-row"><span><strong>ゲームバージョン</strong><small>今作スコア・クリア状況の表示先を切り替えます</small></span><select aria-label="表示するゲームバージョン" id="gameVersionSelect"><option value="">読み込み中…</option></select></label>
+</div>
+</dialog>
+<dialog aria-labelledby="supportTitle" class="menu-dialog support-dialog psm-child-dialog" id="supportDialog">
+<div class="account-dialog-header"><h2 id="supportTitle">運営を支援する</h2><button class="dialog-back" data-menu-back="" type="button">戻る</button></div>
+<div class="support-dialog-content">
+<p>Pop'n Score Managerは無料で公開・運営しています。</p>
+<p>サイトの維持・運営費として、任意でご支援いただけると助かります。</p>
+<p>支援の有無によって利用できる機能が変わることはありません。</p>
+<a class="support-ofuse-link" href="https://ofuse.me/gitadorafc" rel="noopener noreferrer" target="_blank">OFUSEで支援する</a>
+</div>
+</dialog>
+<div id="adminPanelMount"></div>
+</main>
+<footer>本サイトは非公式のファン制作ツールです。<br/>KONAMIおよび各権利者とは関係ありません。</footer>
