@@ -1,5 +1,5 @@
-/* Popn Score Manager — canonical menu child UI (v3.5.5)
-   Only this file defines the modal shell, headings, shared form controls,
+/* Popn Score Manager — canonical menu and child UI (v3.5.6)
+   Only this file defines the menu/child modal shell, headers, shared form controls,
    action buttons, and section spacing for every menu child.
    Individual screen content/layout remains in app.css. */
 
@@ -35,20 +35,42 @@ dialog.psm-child-dialog>form>.image-share-shell{
   padding:0;
 }
 
-/* Header geometry, titles and return buttons are single-source. */
-dialog.psm-child-dialog .account-dialog-header{
+/* Menu and child screens use the SAME scroll container, header geometry and title. */
+#menuDialog .menu-modal{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  max-height:none;
+  margin:0;
+  padding:0;
+  overflow:visible;
+}
+#menuDialog .menu-scroll-body{
+  box-sizing:border-box;
+  min-width:0;
+  max-height:none;
+  margin:0;
+  padding:0 0 2px;
+  overflow:visible;
+}
+dialog.psm-child-dialog :is(.account-dialog-header,.menu-fixed-header){
+  box-sizing:border-box;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  position:static;
+  position:sticky;
+  top:-18px;
+  z-index:4;
+  min-height:42px;
   margin:0 0 14px;
   padding:0 0 12px;
   border:0;
   border-bottom:1px solid var(--line);
-  background:transparent;
+  background:var(--surface);
 }
-dialog.psm-child-dialog .account-dialog-header h2{
+dialog.psm-child-dialog :is(.account-dialog-header,.menu-fixed-header) :is(h1,h2){
   flex:1;
   min-width:0;
   margin:0;
@@ -59,13 +81,16 @@ dialog.psm-child-dialog .account-dialog-header h2{
   letter-spacing:-.015em;
   font-weight:800;
 }
-dialog.psm-child-dialog .account-dialog-header .dialog-back{
+dialog.psm-child-dialog :is(.account-dialog-header,.menu-fixed-header) :is(.dialog-back,.dialog-close){
   position:static;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   flex:none;
+  box-sizing:border-box;
+  min-width:36px;
   width:auto;
+  height:36px;
   min-height:36px;
   margin:0;
   padding:6px 12px;
@@ -73,10 +98,12 @@ dialog.psm-child-dialog .account-dialog-header .dialog-back{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:11px;
+  box-shadow:none;
   line-height:1.2;
   font-size:.92rem;
   font-weight:800;
 }
+dialog.psm-child-dialog .menu-fixed-header .dialog-close{width:36px;padding:0;font-size:1.2rem;font-weight:400;}
 
 /* Text, section rules and small heading stripe. */
 dialog.psm-child-dialog :is(.account-settings-lead,.update-history-help,.psr-history-help,.image-share-lead,.banner-request-lead,.average-score-note,.sync-lead){
@@ -194,3 +221,6 @@ dialog.psm-child-dialog .check-row input{flex:none;}
   #myPageDialog #passwordForm .mypage-section :is(h3,.error){grid-column:1/-1;}
   #myPageDialog #passwordForm .mypage-section .main-button{grid-column:2;}
 }
+
+/* Average-score content controls keep only their content-specific spacing. */
+dialog#averageScoreDialog.psm-child-dialog .average-score-body{padding:0;display:grid;gap:14px;}

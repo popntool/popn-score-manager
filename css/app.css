@@ -633,11 +633,6 @@ textarea,
 }
 
 
-#menuDialog .menu-modal{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;max-height:calc(100dvh - 24px);}
-#menuDialog .menu-fixed-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface);z-index:4;}
-#menuDialog .menu-fixed-header h1{margin:0;color:var(--text);font-size:clamp(1.16rem,3.5vw,1.48rem);font-weight:750;line-height:1.35;letter-spacing:-.035em;}
-#menuDialog .menu-fixed-header .dialog-close{position:static;flex:0 0 auto;margin:0;}
-#menuDialog .menu-scroll-body{min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 20px;}
 
 
 
@@ -740,7 +735,6 @@ textarea,
 
 
 /* v3.3.2: reorganized menu sections and spacing. */
-#menuDialog .menu-scroll-body{display:grid;align-content:start;gap:18px;}
 #menuDialog .setting-row{margin:0;box-sizing:border-box;}
 #menuDialog .menu-info-row{cursor:default;}
 #menuDialog .menu-info-row:hover{background:var(--surface);}
