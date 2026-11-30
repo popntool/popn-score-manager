@@ -105,16 +105,16 @@ body.auth-user #authMount{display:none}
 
 .master-song-card .admin-card-main img,.master-song-card .admin-no-image{background:var(--page)!important;}
 .dialog-back{position:relative;justify-self:end;display:inline-grid;place-items:center;min-height:34px;padding:4px 10px;border:2px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text);font-weight:900;line-height:1}
-#feedbackDialog form,#syncDialog form{gap:8px;padding:14px}
-#feedbackDialog .dialog-back,#syncDialog .dialog-back{margin-bottom:2px}
-#syncDialog .sync-step{padding-top:9px;padding-bottom:9px}
-#syncDialog .sync-lead,#syncDialog .sync-status{padding:8px 10px}
 
 
-#myPageDialog .mypage-section label:not(.check-row){color:var(--muted);font-size:.78rem;font-weight:900}
-#myPageDialog .mypage-section label:not(.check-row) input{color:var(--text);font-size:.98rem;font-weight:800}
-#myPageDialog .check-row{color:var(--text);font-size:.82rem;font-weight:800}
-#myPageDialog .error{color:var(--danger);font-size:.72rem}
+
+
+
+
+
+
+
+
 
 
 #scoresPanel.is-score-loading .list-sort-controls,#scoresPanel.is-score-loading #scoreList{display:none}
@@ -278,44 +278,11 @@ body.auth-user #authMount{display:none}
 .rival-entry,.rival-comparison{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.75rem .25rem}
 .rival-comparison strong{width:100%}
 
-#visibilityDialog .check-row{display:flex;align-items:center;gap:.6rem;margin:.6rem 0}
-#visibilityDialog input,#visibilityDialog select{font-size:16px}
 
-/* v3.0.109: account subdialogs share the menu's framed, scrollable layout. */
-#visibilityDialog,#rivalListDialog,#songDetailDialog{
-  width:min(520px,calc(100% - 18px));
-  max-width:calc(100% - 18px);
-  max-height:calc(100dvh - 18px);
-  overflow-x:hidden;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  padding:14px;
-  box-sizing:border-box;
-}
-#visibilityDialog .account-dialog-header,#rivalListDialog .account-dialog-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:0 0 12px;
-}
-#visibilityDialog .account-dialog-header>h2,#rivalListDialog .account-dialog-header>h2{
-  flex:1;
-  min-width:0;
-  margin:0;
-  padding:0;
-  color:var(--navy);
-  font-size:1.2rem;
-  line-height:1.4;
-}
-#visibilityDialog .account-dialog-header>.dialog-back,#rivalListDialog .account-dialog-header>.dialog-back{
-  position:static;
-  flex:none;
-  margin:0;
-  width:max-content;
-}
-#visibilityDialog>h2,#rivalListDialog>h2,#songDetailDialog>h2{
+/* Song-detail uses a separate score comparison dialog; menu child shells
+   are centrally defined in menu-child-ui.css. */
+#songDetailDialog{width:min(520px,calc(100% - 18px));max-width:calc(100% - 18px);max-height:calc(100dvh - 18px);overflow:auto;padding:14px;box-sizing:border-box;}
+#songDetailDialog>h2{
   margin:0 0 12px;
   padding-right:44px;
   color:var(--navy);
@@ -323,10 +290,10 @@ body.auth-user #authMount{display:none}
   line-height:1.4;
   overflow-wrap:anywhere;
 }
-#visibilityDialog form{padding:0;gap:12px;min-width:0;}
-#visibilityDialog .check-row{display:flex;align-items:center;gap:10px;margin:0;min-height:38px;font-size:.9rem;}
-#visibilityDialog .check-row input{flex:none;width:20px;height:20px;}
-#visibilityDialog .main-button{width:100%;}
+
+
+
+
 #rivalListDialog .rival-list{display:grid;gap:8px;min-width:0;}
 #rivalListDialog .rival-entry{display:flex;flex-wrap:nowrap;gap:12px;min-width:0;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--page);}
 #rivalListDialog .rival-entry strong{min-width:0;overflow-wrap:anywhere;}
@@ -338,7 +305,7 @@ body.auth-user #authMount{display:none}
 #songDetailContent .rival-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--page);font-size:.86rem;}
 #songDetailContent .rival-comparison strong{grid-column:1/-1;padding-bottom:7px;border-bottom:1px solid var(--line);}
 #songDetailContent .rival-comparison span{min-width:0;overflow-wrap:anywhere;}
-[data-theme="dark"] #visibilityDialog .account-dialog-header>h2,[data-theme="dark"] #rivalListDialog .account-dialog-header>h2,[data-theme="dark"] #songDetailDialog>h2,[data-theme="dark"] #visibilityDialog .mypage-section h3{color:var(--text);}
+[data-theme="dark"] #songDetailDialog>h2{color:var(--text);}
 
 
 /* v3.0.110: one-line rival score comparison */
@@ -399,14 +366,14 @@ input:focus,select:focus,textarea:focus,.search:focus-within{border-color:var(--
 .menu-modal .setting-row:active{transform:scale(.995)}
 .menu-modal .setting-row:hover,.setting-row:hover{background:var(--surface-2)}
 .menu-section-title{border-color:var(--line);letter-spacing:.07em}
-.mypage-section,#visibilityDialog .mypage-section,#rivalListDialog .rival-entry,#songDetailContent .rival-comparison{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 3px 12px rgba(31,53,112,.035)}
+#rivalListDialog .rival-entry,#songDetailContent .rival-comparison{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 3px 12px rgba(31,53,112,.035)}
 #songDetailContent .rival-comparison{grid-template-columns:minmax(0,1fr) minmax(88px,auto) 44px;align-items:center}
 #songDetailContent .rival-comparison strong{grid-column:auto;padding:0;border:0}
 dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 24px 70px rgba(12,25,57,.22)}
 dialog::backdrop{background:rgba(14,25,52,.52);backdrop-filter:blur(5px)}
-#visibilityDialog,#rivalListDialog,#songDetailDialog{background:var(--surface);border-color:var(--line)}
-#visibilityDialog .account-dialog-header,#rivalListDialog .account-dialog-header{padding-bottom:9px;border-bottom:1px solid var(--line)}
-#visibilityDialog .account-dialog-header>h2,#rivalListDialog .account-dialog-header>h2,#songDetailDialog>h2{letter-spacing:-.025em}
+#songDetailDialog{background:var(--surface);border-color:var(--line)}
+
+#songDetailDialog>h2{letter-spacing:-.025em}
 button:not(:disabled){-webkit-tap-highlight-color:transparent}
 @media(hover:hover){.main-button:hover{filter:brightness(1.08)}#userList .user-row-v3095:hover{box-shadow:0 6px 20px rgba(31,53,112,.09)}}
 @media(prefers-reduced-motion:reduce){.tabs button,.menu-modal .setting-row{transition:none}}
@@ -451,10 +418,10 @@ button,input,select,textarea{letter-spacing:inherit}
 }
 
 /* v3.0.118: support guide */
-#guideDialog{width:min(660px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:18px;scroll-padding-top:16px}
-#guideDialog .account-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-#guideDialog .account-dialog-header h2{margin:0;font-size:clamp(1.15rem,4vw,1.45rem);line-height:1.35}
-#guideDialog .account-dialog-header .dialog-back{position:static;flex-shrink:0}
+
+
+
+
 .guide-intro{font-size:.88rem;color:var(--muted);margin:0 0 14px}
 .guide-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .guide-map a{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:700;font-size:.88rem;text-decoration:none}
@@ -465,17 +432,10 @@ button,input,select,textarea{letter-spacing:inherit}
 .guide-sections p,.guide-sections li{font-size:.89rem;line-height:1.75;overflow-wrap:anywhere}
 .guide-sections p{margin:8px 0 0}.guide-sections ol{padding-left:1.4em;margin:8px 0}
 .guide-formula{margin:12px 0;padding:12px;border-radius:10px;background:var(--page);font-size:.88rem;line-height:1.65;font-weight:700;overflow-wrap:anywhere}
-@media(max-width:420px){#guideDialog{padding:14px}.guide-sections section{padding:13px}}
+@media(max-width:420px){.guide-sections section{padding:13px}}
 
 /* PSR history: same modal shell, header, and card language as other menu pages. */
-#psrHistoryDialog,#psrCompareDialog,
-#updateHistoryDialog,#updateHistoryImageDialog{
-  width:min(520px,calc(100% - 18px));max-width:calc(100% - 18px);
-  max-height:calc(100dvh - 18px);box-sizing:border-box;
-  padding:14px;overflow-x:hidden;overflow-y:auto;
-  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  background:var(--surface);color:var(--text);border:1px solid var(--line);
-}
+
 #psrHistoryDialog .psr-history-help,#psrCompareDialog .psr-history-help{
   margin:0 0 14px;color:var(--muted);font-size:.86rem;line-height:1.65;
 }
@@ -498,69 +458,21 @@ button,input,select,textarea{letter-spacing:inherit}
 .psr-compare-score{text-align:right;font-variant-numeric:tabular-nums;}
 @media(max-width:430px){.psr-history-item{grid-template-columns:minmax(0,1fr);gap:10px}.psr-history-actions{justify-content:stretch}.psr-history-actions button{flex:1}.psr-compare-row{grid-template-columns:55px minmax(0,1fr) auto;gap:5px;font-size:.75rem}}
 
-/* v3.0.121: one consistent, non-sticky menu-dialog heading row. */
-#myPageDialog>.account-dialog-header,
-#rivalListDialog>.account-dialog-header,
-#visibilityDialog>.account-dialog-header,
-#psrHistoryDialog>.account-dialog-header,
-#updateHistoryDialog>.account-dialog-header,
-#updateHistoryImageDialog>.account-dialog-header,
-#psrCompareDialog>.account-dialog-header,
-#guideDialog>.account-dialog-header,
-#syncDialog .account-dialog-header,
-#imageShareDialog .account-dialog-header,
-#bannerRequestDialog .account-dialog-header,
-#feedbackDialog .account-dialog-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  position:static;margin:0 0 12px;padding:0 0 10px;
-  border-bottom:1px solid var(--line);background:transparent;
-}
-#myPageDialog>.account-dialog-header>h2,
-#rivalListDialog>.account-dialog-header>h2,
-#visibilityDialog>.account-dialog-header>h2,
-#psrHistoryDialog>.account-dialog-header>h2,
-#updateHistoryDialog>.account-dialog-header>h2,
-#updateHistoryImageDialog>.account-dialog-header>h2,
-#psrCompareDialog>.account-dialog-header>h2,
-#guideDialog>.account-dialog-header>h2,
-#syncDialog .account-dialog-header>h2,
-#imageShareDialog .account-dialog-header>h2,
-#bannerRequestDialog .account-dialog-header>h2,
-#feedbackDialog .account-dialog-header>h2{
-  flex:1;min-width:0;margin:0;padding:0;color:var(--text);
-  font-size:1.2rem;font-weight:800;line-height:1.4;letter-spacing:-.025em;
-}
-#myPageDialog>.account-dialog-header>.dialog-back,
-#rivalListDialog>.account-dialog-header>.dialog-back,
-#visibilityDialog>.account-dialog-header>.dialog-back,
-#psrHistoryDialog>.account-dialog-header>.dialog-back,
-#updateHistoryDialog>.account-dialog-header>.dialog-back,
-#updateHistoryImageDialog>.account-dialog-header>.dialog-back,
-#psrCompareDialog>.account-dialog-header>.dialog-back,
-#guideDialog>.account-dialog-header>.dialog-back,
-#syncDialog .account-dialog-header>.dialog-back,
-#imageShareDialog .account-dialog-header>.dialog-back,
-#bannerRequestDialog .account-dialog-header>.dialog-back,
-#feedbackDialog .account-dialog-header>.dialog-back{
-  position:static;flex:none;align-self:center;width:auto;margin:0;
-}
-
-
 /* v3.1.0: game version selection */
 .game-version-row{gap:10px;align-items:center}
 .game-version-row>span{min-width:0;flex:1}
 .game-version-row select{min-width:0;max-width:52%;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 5px}
 
 /* Optional support page: use the app's existing light/dark theme colors. */
-#supportDialog{padding:16px 18px 20px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:min(520px,calc(100% - 18px));max-height:calc(100dvh - 18px);overflow-y:auto}
-#supportDialog>.account-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:0 0 12px;border-bottom:1px solid var(--line)}
-#supportDialog>.account-dialog-header>h2{flex:1;min-width:0;margin:0;font-size:1.2rem;font-weight:800;line-height:1.4;color:var(--text)}
-#supportDialog>.account-dialog-header>.dialog-back{position:static;flex:none;width:auto;margin:0;align-self:center}
+
+
+
+
 .support-dialog-content{display:grid;gap:16px;line-height:1.65}
 .support-dialog-content p{margin:0;color:var(--text);font-size:.92rem;overflow-wrap:anywhere}
-.support-ofuse-link{display:grid;place-items:center;min-height:52px;padding:10px 16px;margin-top:4px;background:#3478e9;color:#fff;border-radius:12px;font-weight:800;text-align:center}
-.support-ofuse-link:hover{background:#2669d7}
-.support-ofuse-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+
+
 
 
 /* v3.1.24: song detail score ranking. */
@@ -850,92 +762,6 @@ textarea,
 #menuDialog .menu-info-row{min-height:56px;padding:10px 12px}
 @media(prefers-reduced-motion:reduce){#menuDialog .menu-tile{transition:none}}
 
-/* Shared design for every menu child view (v3.5.4).
-   Form data, dialog IDs and interaction handlers stay unchanged.
-   One section/field/button visual system, following My Page. */
-.psm-child-dialog{
-  box-sizing:border-box;
-  background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px;
-  max-height:calc(100dvh - 24px);
-  overflow-y:auto;
-}
-.psm-child-dialog :is(.account-dialog-header),
-.psm-child-dialog>form>.account-dialog-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line);
-  background:transparent;position:static;
-}
-.psm-child-dialog .account-dialog-header h2{flex:1;min-width:0;margin:0;font-size:1.2rem;line-height:1.4;font-weight:800;color:var(--text)}
-.psm-child-dialog .account-dialog-header .dialog-back{position:static;flex:none;align-self:center;margin:0}
-.psm-child-dialog :is(.account-settings-lead,.update-history-help,.psr-history-help,.image-share-lead,.banner-request-lead,.average-score-note,.sync-lead){
-  color:var(--muted);font-size:.84rem;line-height:1.6;margin:0 0 12px;
-}
-/* Sections are separated by space/rules, not large nested cards. */
-.psm-child-dialog :is(.mypage-section,.image-share-section,.feedback-history,.support-dialog-content){
-  min-width:0;margin:0;padding:14px 0;border:0;border-bottom:1px solid var(--line);
-  border-radius:0;background:transparent;box-shadow:none;
-}
-.psm-child-dialog :is(.mypage-section,.image-share-section){display:grid;gap:9px}
-.psm-child-dialog :is(.mypage-section h3,.image-share-section h3,.feedback-history h3){
-  display:flex;align-items:center;gap:9px;
-  margin:0 0 4px;color:var(--text);font-size:1rem;line-height:1.4;font-weight:800;
-}
-.psm-child-dialog :is(.mypage-section h3,.image-share-section h3,.feedback-history h3)::before{
-  content:"";display:block;flex:none;width:4px;height:18px;background:var(--blue);border-radius:3px;
-}
-.psm-child-dialog :is(.mypage-section,.image-share-section) p{margin:0;color:var(--muted);line-height:1.5}
-.psm-child-dialog label:not(.check-row){min-width:0;color:var(--muted);font-size:.83rem;font-weight:700}
-.psm-child-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
-  box-sizing:border-box;max-width:100%;min-width:0;min-height:40px;
-  border:1px solid var(--line);border-radius:10px;
-  background:var(--page);color:var(--text);font-size:1rem;
-}
-.psm-child-dialog :is(.main-button,.sub-button){min-height:40px;padding:8px 14px;border-radius:10px;font-size:.9rem}
-.psm-child-dialog .error:empty{display:none}
-.psm-child-dialog :is(.check-row){min-width:0;line-height:1.45}
-.psm-child-dialog .check-row input{flex:none}
-/* My Page form layout; fields/action share the same density at every width. */
-#myPageDialog.account-settings-dialog{width:min(570px,calc(100% - 18px))}
-#myPageDialog>form{margin:0;padding:0}
-#myPageDialog .mypage-section{grid-template-columns:minmax(0,1fr)}
-#myPageDialog .mypage-section label:not(.check-row){display:grid;gap:5px}
-#myPageDialog .mypage-section input{width:100%;padding:7px 11px;font-weight:800}
-#myPageDialog .account-logout-section{border-bottom:0}
-#myPageDialog #logoutButton{min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);font-weight:800}
-@media(min-width:540px){
- #myPageDialog #usernameForm .mypage-section{grid-template-columns:minmax(0,1fr) 172px;column-gap:12px;align-items:end}
- #myPageDialog #usernameForm .mypage-section :is(h3,.error){grid-column:1/-1}
- #myPageDialog #passwordForm .mypage-section{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
- #myPageDialog #passwordForm .mypage-section :is(h3,.error){grid-column:1/-1}
- #myPageDialog #passwordForm .mypage-section .main-button{grid-column:2}
-}
-/* Public info, image share, settings, and history use the same compact section rhythm. */
-#visibilityDialog .mypage-section{padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
-#visibilityDialog .mypage-section h3{color:var(--text);margin:0 0 4px}
-#visibilityDialog .mypage-section input[type=text]{width:100%}
-#imageShareDialog .image-share-section{padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
-#imageShareDialog .image-share-section label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
-#displaySettingsDialog .display-settings-content{display:grid;gap:0;padding:0}
-#displaySettingsDialog .setting-row{
-  box-sizing:border-box;display:flex;gap:12px;align-items:center;min-width:0;min-height:62px;
-  margin:0;padding:12px 2px;border:0;border-bottom:1px solid var(--line);
-  border-radius:0;background:transparent;box-shadow:none;
-}
-#displaySettingsDialog .setting-row>span{min-width:0;flex:1}
-#displaySettingsDialog .setting-row>span>strong{display:block;font-size:.94rem;line-height:1.35}
-#displaySettingsDialog .setting-row>span>small{display:block;margin-top:3px;color:var(--muted);font-size:.77rem;line-height:1.5}
-#displaySettingsDialog .setting-row select{width:min(205px,45%);max-width:45%;min-width:0;min-height:40px}
-#bannerRequestDialog form,#feedbackDialog form{display:grid;gap:12px}
-#bannerRequestDialog form>label,#feedbackDialog form>label{display:grid;gap:6px}
-#syncDialog .sync-step{box-shadow:none}
-#supportDialog .support-dialog-content{gap:12px}
-#supportDialog .support-dialog-content p{margin:0}
-/* Inputs can stay legible at the 400px reference width; below that the
-   established whole-page scaling takes over. */
 /* v3.3.47: canonical score-card layout for the score list and PSR target lists.
    Geometry is width-based so Safari/Chrome use the same proportions. */
 body.score-card-responsive #scoreList,
@@ -1428,7 +1254,7 @@ html[data-theme="dark"] #userList .user-row-v3095{
 /* Update history: date list and shareable image are intentionally separate views. */
 /* The date list uses the same modal shell and header as PSR history.
    Only the image viewer is wider to fit the actual generated image. */
-#updateHistoryImageDialog{width:min(760px,calc(100% - 18px))}
+
 #updateHistoryDialog #saveUpdateHistoryButton{display:block;width:100%;min-height:46px;margin:0 0 12px;border-radius:12px}
 #updateHistoryDialog #updateHistoryStatus:empty,#updateHistoryImageDialog #updateHistoryImageStatus:empty{display:none}
 #updateHistoryDialog #updateHistoryStatus,#updateHistoryImageDialog #updateHistoryImageStatus{margin:0 0 10px;overflow-wrap:anywhere}
