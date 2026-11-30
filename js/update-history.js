@@ -1,3 +1,4 @@
+import{SHARE_TEXT}from'./share-text.js?v=3.4.6';
 import {requireDb} from './supabase.js';
 import {popClassSelection,rankFromScore} from './scores.js?v=3.3.79';
 import {medalInfo} from './ui.js?v=3.2.49';
@@ -227,4 +228,4 @@ export async function renderUpdateHistoryImage(history,page=0){
 }
 export function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('画像を作成できませんでした')),'image/png'));}
 export async function downloadHistoryImage(canvas,history){const blob=await canvasToBlob(canvas),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`PSM_更新履歴_${new Date(history.created_at).toISOString().replace(/[:.]/g,'-')}${history._page?`_p${history._page+1}`:''}.png`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-export async function shareHistoryImage(canvas,history){const blob=await canvasToBlob(canvas),file=new File([blob],`PSM_更新履歴.png`,{type:'image/png'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'Popn Score Manager 更新履歴'});return;}await downloadHistoryImage(canvas,history);}
+export async function shareHistoryImage(canvas,history){const blob=await canvasToBlob(canvas),file=new File([blob],`PSM_更新履歴.png`,{type:'image/png'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){try{await navigator.share({files:[file],title:'Popn Score Manager 更新履歴',text:SHARE_TEXT});return 'shared';}catch(error){if(error?.name==='AbortError')return 'cancelled';}}await downloadHistoryImage(canvas,history);return 'downloaded';}
