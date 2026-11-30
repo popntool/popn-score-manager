@@ -1,4 +1,4 @@
-const VERSION="3.3.98";
+const VERSION="3.3.99";
 
 async function fetchPartial(name){
   const response=await fetch(`./partials/${name}.html?v=${VERSION}`,{cache:"no-store"});
