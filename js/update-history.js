@@ -108,7 +108,7 @@ function drawMetric(ctx,{x,y,w,label,value,diff,accent,tint}){
 }
 // Consistent columns for score, medal and rank: label | before | arrow | after.
 // Each value uses the center of its own column (not content-dependent offsets).
-const CHANGE_GRID={labelX:774,labelW:105,beforeX:886,beforeW:93,arrowX:981,afterX:1008,afterW:110};
+const CHANGE_GRID={labelX:770,labelW:112,beforeX:894,beforeW:82,arrowX:986,afterX:1022,afterW:100};
 function centerText(ctx,text,x,y,w,fontSize=18,bold=true,color=HISTORY_PALETTE.navy){
  setText(ctx,fontSize,bold,color);
  const value=String(text??'－');let size=fontSize;
@@ -125,11 +125,13 @@ async function drawCurrentField(ctx,field,y){
  const g=CHANGE_GRID;
  const label=field.kind==='score'?'スコア':field.kind==='medal'?'メダル':'ランク';
  const shade=field.kind==='score'?'#eaf0ff':field.kind==='medal'?'#fff0f7':'#eff1fc';
- pill(ctx,g.labelX,y-16,g.labelW,32,shade);
- centerText(ctx,label,g.labelX,y,g.labelW,16,true,HISTORY_PALETTE.navy);
+ // Keep a genuine gap between the three label pills. The extra 2px
+ // optical offset centers Japanese text inside each colored background.
+ pill(ctx,g.labelX,y-13,g.labelW,26,shade);
+ centerText(ctx,label,g.labelX,y+2,g.labelW,16,true,HISTORY_PALETTE.navy);
  if(field.kind==='score'){
-  centerText(ctx,fmt(field.before),g.beforeX,y,g.beforeW,19,true);
-  centerText(ctx,fmt(field.after),g.afterX,y,g.afterW,19,true);
+  centerText(ctx,fmt(field.before),g.beforeX,y+2,g.beforeW,19,true);
+  centerText(ctx,fmt(field.after),g.afterX,y+2,g.afterW,19,true);
  }else{
   const item=async(code)=>{
    if(field.kind==='medal'){
@@ -138,10 +140,10 @@ async function drawCurrentField(ctx,field,y){
    }
    return String(code||'none')!=='none'?bitmap(rankAsset(code)):null;
   };
-  centerAsset(ctx,await item(field.before),field.before,g.beforeX,y,g.beforeW,38);
-  centerAsset(ctx,await item(field.after),field.after,g.afterX,y,g.afterW,38);
+  centerAsset(ctx,await item(field.before),field.before,g.beforeX,y+2,g.beforeW,31);
+  centerAsset(ctx,await item(field.after),field.after,g.afterX,y+2,g.afterW,31);
  }
- centerText(ctx,'→',g.arrowX,y,24,18,true,'#8492b6');
+ centerText(ctx,'→',g.arrowX,y+2,24,18,true,'#8492b6');
 }
 export async function renderUpdateHistoryImage(history,page=0){
  const baseline=!history.previous_saved_at;
@@ -149,7 +151,7 @@ export async function renderUpdateHistoryImage(history,page=0){
  const pages=Math.max(1,Math.ceil(changes.length/HISTORY_IMAGE_PAGE_SIZE));
  const pageIndex=Math.min(pages-1,Math.max(0,page));
  const entries=changes.slice(pageIndex*HISTORY_IMAGE_PAGE_SIZE,(pageIndex+1)*HISTORY_IMAGE_PAGE_SIZE);
- const W=1180,header=335,rowHeight=120,rowGap=10;
+ const W=1180,header=335,rowHeight=108,rowGap=10;
  const cardArea=entries.length?entries.length*(rowHeight+rowGap)-rowGap:138;
  const H=header+cardArea+75;
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
@@ -190,20 +192,26 @@ export async function renderUpdateHistoryImage(history,page=0){
   round(ctx,48,y,W-96,rowHeight,17,i%2===0?'#ffffff':'#fbfcff',P.line);
   // A single horizontal song row, matching the site's score/PSR cards.
   // No decorative left-side stripe or separate box around changes.
-  drawBanner(ctx,await bitmap(row.banner_url),68,y+14,244,92);
+  // Match the 16px horizontal/vertical card inset, and avoid needless
+  // letterboxing by using the original banner's wide aspect ratio.
+  drawBanner(ctx,await bitmap(row.banner_url),64,y+16,244,76);
   const color=chartColors[row.chart]||'#8995b3';
-  pill(ctx,334,y+17,60,32,color);
-  centerText(ctx,chartLabels[row.chart]||row.chart,334,y+33,60,18,true,'#15233f');
-  pill(ctx,334,y+71,60,32,'#eef2fb','#d6def2');
-  centerText(ctx,String(row.level||'－'),334,y+87,60,19,true,P.navy);
+  // Compact, vertically centered chart/level stack with 6px separation.
+  pill(ctx,334,y+21,60,30,color);
+  centerText(ctx,chartLabels[row.chart]||row.chart,334,y+38,60,18,true,'#15233f');
+  pill(ctx,334,y+57,60,30,'#eef2fb','#d6def2');
+  centerText(ctx,String(row.level||'－'),334,y+74,60,19,true,P.navy);
   const titleLines=maxTextLines(ctx,row.title||'－',315,2,23);
-  const titleBlockHeight=24+titleLines.length*26;
-  const titleStart=y+(rowHeight-titleBlockHeight)/2+12;
-  fit(ctx,row.genre||'－',415,titleStart,315,16,false,P.muted);
-  for(let j=0;j<titleLines.length;j++)fit(ctx,titleLines[j],415,titleStart+26+j*26,315,23,true,P.navy);
+  // Leave a clearer gap between the genre and title without pushing
+  // the text above the card's visual center.
+  const genreY=titleLines.length===1?y+39:y+25;
+  const titleY=titleLines.length===1?y+74:y+58;
+  fit(ctx,row.genre||'－',415,genreY,315,16,false,P.muted);
+  for(let j=0;j<titleLines.length;j++)fit(ctx,titleLines[j],415,titleY+j*26,315,23,true,P.navy);
   // Columns stay centered vertically for one, two or three updated fields.
   const fields=row.fields||[];
-  const positions=fields.length===1?[y+60]:fields.length===2?[y+42,y+78]:[y+29,y+60,y+91];
+  // Three 26px labels on 30px centers leave a visible 4px gutter.
+  const positions=fields.length===1?[y+54]:fields.length===2?[y+39,y+69]:[y+24,y+54,y+84];
   for(let j=0;j<fields.length;j++)await drawCurrentField(ctx,fields[j],positions[j]??(y+82));
  }
  setText(ctx,16,true,'#8190b0');ctx.textAlign='right';ctx.fillText('Popn Score Manager',W-52,H-36);ctx.textAlign='left';

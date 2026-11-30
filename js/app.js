@@ -13,7 +13,7 @@ import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAd
 import{loadWikiDifficulty,syncWikiDifficultyRange}from"./wiki-sync.js?v=3.2.49";
 import{shareLevelMedalImage,shareMedalDistributionImage,sharePopClassImage}from"./share.js?v=3.3.92";
 import{listPsrSnapshots,savePsrSnapshot,deletePsrSnapshot,comparePsrSnapshot}from"./psr-history.js?v=3.3.81";
-import{listUpdateHistory,getUpdateHistory,saveUpdateHistory,deleteUpdateHistory,currentChanges,renderUpdateHistoryImage,downloadHistoryImage,shareHistoryImage,HISTORY_IMAGE_PAGE_SIZE}from"./update-history.js?v=3.4.1";
+import{listUpdateHistory,getUpdateHistory,saveUpdateHistory,deleteUpdateHistory,currentChanges,renderUpdateHistoryImage,downloadHistoryImage,shareHistoryImage,HISTORY_IMAGE_PAGE_SIZE}from"./update-history.js?v=3.4.2";
 
 let scores=[],scorePage=1,userRows=[],userPage=1,userRequest=0,rivals=[],myUserId=null,authMode="login",selectedSong=null,editingScoreId=null,admin=false,adminEdit=null,preferenceUserId=null,officialPopnClass=null,gameVersions=[],selectedGameVersion=null,scoreLoadKey="",scoreDataDirty=true,adminCheckedUserId=null,rivalsLoadedUserId=null,refreshAuthPromise=null; 
 const $=selector=>document.querySelector(selector);
