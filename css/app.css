@@ -129,7 +129,7 @@ body.auth-user #authMount{display:none}
 
 .score-overview{
   display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
+  grid-template-columns:repeat(7,minmax(0,1fr)) minmax(64px,1.2fr);
   gap:0;
   overflow:hidden;
   margin-bottom:9px;
@@ -165,8 +165,8 @@ body.auth-user #authMount{display:none}
   
   color:var(--text);
   }
-.clear-rate-summary small{font-size:.52rem;font-weight:900;color:var(--muted);white-space:nowrap;line-height:1.05;text-align:center;}
-.clear-rate-summary strong{font-size:clamp(.70rem,2.1vw,.78rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;text-align:center;max-width:100%;}
+.clear-rate-summary small{font-size:.48rem;font-weight:900;color:var(--muted);white-space:nowrap;line-height:1.05;text-align:center;max-width:100%;}
+.clear-rate-summary strong{font-size:clamp(.62rem,1.75vw,.74rem);line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap;text-align:center;max-width:100%;}
 
 
 
@@ -736,10 +736,8 @@ textarea,
 @media(max-width:560px){.sync-failure-dialog{width:calc(100vw - 14px)}.sync-failure-modal{max-height:86vh;padding:18px 14px;border-radius:20px}.sync-failure-meta{grid-template-columns:70px minmax(0,1fr)}}
 
 
-/* v3.3.2: reorganized menu sections and spacing. */
+/* Menu settings that are interactive retain the shared setting-row style. */
 #menuDialog .setting-row{margin:0;box-sizing:border-box;}
-#menuDialog .menu-info-row{cursor:default;}
-#menuDialog .menu-info-row:hover{background:var(--surface);}
 
 
 /* Menu navigation: compact two-column tiles, one consistent layout at all widths. */
@@ -756,7 +754,7 @@ textarea,
 #menuDialog #adminMenuMount:empty{display:none}
 #menuDialog #adminMenuMount:not(:empty){display:grid;gap:8px}
 #menuDialog #adminMenuMount .menu-section-title{margin:3px 2px 0}
-#menuDialog .menu-info-row{min-height:56px;padding:10px 12px}
+#menuDialog .menu-version-footer{margin:18px 2px 2px;padding:0;text-align:right;color:var(--muted);font-size:.72rem;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#menuDialog .menu-tile{transition:none}}
 
 /* v3.3.47: canonical score-card layout for the score list and PSR target lists.
