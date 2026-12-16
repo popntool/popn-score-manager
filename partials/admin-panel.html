@@ -16,6 +16,12 @@
         <label class="sub-button admin-banner-bulk-picker">対応表を選択<input id="adminBannerManifest" type="file" accept=".json,application/json" hidden></label>
         <small id="adminBannerBulkStatus" role="status" aria-live="polite"></small>
       </div>
+      <div id="adminSupabaseBannerMigration" class="admin-banner-bulk" hidden>
+        <div><strong>Supabase画像のGitHub移行</strong><small>現在もSupabaseの <code>song-banners</code> を参照する曲のみ抽出します。申請中の非公開画像は含めません。画像をGitHubへ配置・公開後、同じZIPの <code>supabase_banner_manifest.json</code> を選択してください。元の画像は削除しません。</small></div>
+        <button id="adminSupabaseBannerExport" class="sub-button" type="button">残存画像をZIP出力</button>
+        <label class="sub-button admin-banner-bulk-picker">移行対応表を選択<input id="adminSupabaseBannerManifest" type="file" accept=".json,application/json" hidden></label>
+        <small id="adminSupabaseBannerStatus" role="status" aria-live="polite"></small>
+      </div>
       <div id="adminMasterFilters" class="admin-master-filters"><select id="adminLevelFilter" aria-label="レベル"><option value="ALL">全レベル</option></select><select id="adminVersionFilter" aria-label="カテゴリ"><option value="ALL">全カテゴリ</option><option value="UNSET">未設定</option></select><select id="adminChartFilter" aria-label="譜面"><option value="ALL">全譜面</option><option>LIGHT</option><option>NORMAL</option><option>HYPER</option><option>EX</option></select></div>
       <div id="adminCorrectionControls" class="admin-correction-controls" hidden><button type="button" data-correction-select="all">全選択</button><button type="button" data-correction-select="none">全解除</button><button type="button" data-correction-batch="approved">一括承認</button><button type="button" data-correction-batch="rejected">一括却下</button></div>
       <div id="adminContent" class="admin-content"><div class="empty">管理データを読み込みます。</div></div>
