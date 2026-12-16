@@ -9,7 +9,7 @@ import{saveMyPsrSummary}from"./psr-summary.js?v=3.3.81";
 import{loadRivals,toggleRival,saveVisibility,rivalSongScores}from"./rivals.js?v=3.2.49";
 import{filterScores,MEDALS,medalInfo,medalInfo as rivalMedalInfo,renderPopClass,renderScores,renderStats,renderUsers,setTheme,showTab}from"./ui.js?v=3.3.92";
 import{loadBannerRequestSongs,loadFeedbackHistory,submitBannerRequest,submitFeedback,submitSongRequest}from"./requests.js?v=3.2.49";
-import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAdminTab,deleteFeedback,deleteUser,deleteVersion,exportUserScoresCsv,importGithubBanners,isAdmin,loadAdminNotices,loadVersions,rejectBannerRequest,renderAdmin,saveSong,saveVersion,setAdminMasterFilters,setAdminPage,setAdminSearch,setAdminTab,updateStatus,uploadSongBanner}from"./admin.js?v=3.6.0";
+import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAdminTab,deleteFeedback,deleteUser,deleteVersion,exportUserScoresCsv,importGithubBanners,isAdmin,loadAdminNotices,loadVersions,rejectBannerRequest,renderAdmin,saveSong,saveVersion,setAdminMasterFilters,setAdminPage,setAdminSearch,setAdminTab,updateStatus,uploadSongBanner}from"./admin.js?v=3.6.1";
 import{loadWikiDifficulty,syncWikiDifficultyRange}from"./wiki-sync.js?v=3.2.49";
 import{shareLevelMedalImage,shareMedalDistributionImage,sharePopClassImage}from"./share.js?v=3.4.6";
 import{listPsrSnapshots,savePsrSnapshot,deletePsrSnapshot,comparePsrSnapshot}from"./psr-history.js?v=3.3.81";
@@ -517,7 +517,7 @@ document.querySelector('#adminBannerManifest').addEventListener('change',async e
  const picker=document.querySelector('.admin-banner-bulk-picker'),status=document.querySelector('#adminBannerBulkStatus');
  picker.style.pointerEvents='none';status.textContent='曲マスターとGitHub画像を確認中…';
  try{
-  const result=await importGithubBanners(file,{onProgress:(done,total,phase)=>{status.textContent=`${phase==='verify'?'公開画像を検証中':'画像URLを更新中'}… ${done}/${total}`;}});
+  const result=await importGithubBanners(file,{onProgress:(done,total,phase)=>{status.textContent=`${phase==='verify'?'GitHub収録画像を照合中':'画像URLを更新中'}… ${done}/${total}`;}});
   status.textContent=result.cancelled?'キャンセルしました。':`${result.updated}曲の画像URLを更新しました。`;
   if(!result.cancelled){
     invalidateUserCache();scoreDataDirty=true;await renderAdmin();

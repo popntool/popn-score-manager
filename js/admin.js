@@ -81,21 +81,31 @@ export async function importGithubBanners(file,{onProgress}={}){
   }
   const summary=`対応表 ${manifest.songs.length}曲 / 更新対象 ${matches.length}曲 / 変更なし ${unchanged.length}曲 / 未照合 ${unmatched.length}曲 / 重複候補 ${ambiguous.length}曲 / 不正 ${invalid.length}曲`;
   if(!matches.length)return{updated:0,summary,unmatched,ambiguous,invalid};
-  // Verify every image before any DB update; one successful sample does not guarantee all images exist.
-  const uniquePaths=[...new Set(matches.map(row=>row.banner_url))];
-  let cursorCheck=0,checked=0;
-  const missing=[];
-  await Promise.all(Array.from({length:Math.min(8,uniquePaths.length)},async()=>{
-    while(cursorCheck<uniquePaths.length){
-      const path=uniquePaths[cursorCheck++];
-      try{
-        const response=await fetch(path,{method:'HEAD',cache:'no-store'});
-        if(!response.ok||!/^image\//i.test(response.headers.get('content-type')||''))missing.push(`${path} (HTTP ${response.status})`);
-      }catch(error){missing.push(`${path} (${error.message||error})`);}
-      checked++;onProgress?.(checked,uniquePaths.length,'verify');
-    }
-  }));
-  if(missing.length)throw new Error(`GitHub Pagesに未公開の画像が${missing.length}件あります。DBは変更していません。\n${missing.slice(0,3).join('\n')}`);
+  // Verify all matched banner paths against the public GitHub repository tree in
+  // a single request. Checking ~2,000 assets individually with concurrent HEAD
+  // requests triggers transient 503 responses from the GitHub Pages CDN.
+  // A temporary CDN error does not mean the image is absent from the repository.
+  const repositoryTreeUrl='https://api.github.com/repos/popntool/popn-score-manager/git/trees/main?recursive=1';
+  let treeResponse;
+  try{
+    treeResponse=await fetch(repositoryTreeUrl,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  }catch(error){
+    throw new Error(`GitHubの画像ファイル一覧を取得できませんでした。通信状態を確認して再試行してください（${error.message||error}）。DBは変更していません。`);
+  }
+  if(!treeResponse.ok){
+    throw new Error(`GitHubの画像ファイル一覧を取得できませんでした（HTTP ${treeResponse.status}）。DBは変更していません。${treeResponse.status===403?' GitHub APIのアクセス制限の可能性があります。':''}`);
+  }
+  let tree;
+  try{tree=await treeResponse.json();}catch{throw new Error('GitHubのファイル一覧を読み取れませんでした。DBは変更していません。');}
+  if(!Array.isArray(tree?.tree)||tree.truncated===true){
+    throw new Error('GitHubから完全な画像ファイル一覧を取得できませんでした。DBは変更していません。');
+  }
+  const publishedFiles=new Set(tree.tree.filter(entry=>entry.type==='blob'&&typeof entry.path==='string').map(entry=>entry.path));
+  const missing=uniquePaths.filter(path=>!publishedFiles.has(path.slice(2)));
+  onProgress?.(uniquePaths.length,uniquePaths.length,'verify');
+  if(missing.length){
+    throw new Error(`GitHubのmainブランチに存在しない画像が${missing.length}件あります。DBは変更していません。\n${missing.slice(0,3).join('\n')}`);
+  }
   const firstFailures=[...unmatched.slice(0,5),...ambiguous.slice(0,5)].map(x=>`・${x.genre} / ${x.title}`).join('\n');
   if(!confirm(`GitHubに assets/song-banners/ の画像ファイルをアップロードし、公開済みですか？\n\n${summary}${firstFailures?`\n\n未照合・重複候補（抜粋）\n${firstFailures}`:''}\n\n曲マスターのバナーURLだけを一括更新します。続行しますか？`))return{updated:0,cancelled:true,summary};
   let updated=0;const errors=[];
