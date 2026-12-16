@@ -28,7 +28,22 @@ export function currentChanges(history){
 }
 const psr=rows=>popClassSelection(rows||[]).total;
 export async function listUpdateHistory(versionId=null){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');let query=db.from('update_histories').select('id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,psr_before,psr_after,changed_count,changes').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);if(versionId)query=query.eq('game_version_id',versionId);const{data,error}=await query;if(error)throw error;return (data||[]).map(row=>({...row,changed_count:currentChanges(row).length,changes:undefined}));}
-export async function getUpdateHistory(id){const db=requireDb();const{data:{user}}=await db.auth.getUser();if(!user)throw new Error('ログインしてください');const{data,error}=await db.from('update_histories').select('*').eq('id',id).eq('user_id',user.id).single();if(error)throw error;return data;}
+// v3.7.3: before-snapshot references always point into the same immutable
+// after_snapshot array. Old histories (null/missing delta) retain their original form.
+export function decodeHistoryBefore(history){
+ const delta=history?.before_snapshot_delta;
+ if(delta==null)return history?.before_snapshot;
+ const after=history.after_snapshot;
+ if(!Array.isArray(after))throw new Error('更新履歴の保存後データが不正です。');
+ if(delta===true)return after;
+ if(!Array.isArray(delta))throw new Error('更新履歴の圧縮形式が不正です。');
+ return delta.map(item=>{
+  if(Number.isInteger(item)&&item>=0&&item<after.length)return after[item];
+  if(item&&typeof item==='object'&&!Array.isArray(item))return item;
+  throw new Error('更新履歴の保存前データを復元できませんでした。');
+ });
+}
+export async function getUpdateHistory(id){const db=requireDb();const{data:{user}}=await db.auth.getUser();if(!user)throw new Error('ログインしてください');const{data,error}=await db.from('update_histories').select('*').eq('id',id).eq('user_id',user.id).single();if(error)throw error;return {...data,before_snapshot:decodeHistoryBefore(data)};}
 export async function deleteUpdateHistory(id){const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');const{data,error}=await db.from('update_histories').delete().eq('id',id).eq('user_id',user.id).select('id');if(error)throw error;if(!Array.isArray(data)||!data.some(row=>row.id===id))throw new Error('履歴を削除できませんでした。アクセス権限とSQLの適用を確認してください。');return true;}
 export async function saveUpdateHistory({rows,version,official,source='manual',fallbackBefore=null,fallbackOfficial=null}){
  if(!version?.id)throw new Error('ゲームバージョンが選択されていません');const db=requireDb();const{data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw authError||new Error('ログインしてください');
