@@ -23,8 +23,8 @@ async function loadBannerPreviews(list,sequence){
   }));
 }
 
-export async function renderAdmin(){const sequence=++adminRenderSequence,requestedTab=tab,el=document.querySelector("#adminContent");el.innerHTML='<div class="empty">読み込み中…</div>';try{const list=await rows();if(sequence!==adminRenderSequence||requestedTab!==tab)return;el.innerHTML=view(list)||'<div class="empty">データがありません。</div>';const controls=document.querySelector("#adminCorrectionControls");if(controls)controls.hidden=requestedTab!=="corrections";if(requestedTab==="banners")await loadBannerPreviews(list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE),sequence);}catch(e){if(sequence!==adminRenderSequence||requestedTab!==tab)return;el.innerHTML=`<p class="error">${esc(e.message||e)}</p>`;}}
-export function setAdminTab(v){tab=v;page=1;document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===v));document.querySelector("#adminAddButton").hidden=!["master","versions"].includes(v);const wikiButton=document.querySelector("#adminWikiSyncButton");if(wikiButton)wikiButton.hidden=v!=="master";document.querySelector("#adminMasterFilters").hidden=v!=="master";return renderAdmin();}export function setAdminSearch(v){search=v.trim();page=1;return renderAdmin();}export function setAdminMasterFilters({level,version,chart}){masterLevel=level;masterVersion=version;masterChart=chart;page=1;return renderAdmin();}function scrollAdminUsersTop(){if(tab!=="users")return;const target=document.querySelector("#adminContent");if(!target)return;const scroll=()=>{const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-12);window.scrollTo({top,behavior:"auto"});document.documentElement.scrollTop=top;document.body.scrollTop=top;};scroll();requestAnimationFrame(()=>requestAnimationFrame(scroll));}
+export async function renderAdmin(){const sequence=++adminRenderSequence,requestedTab=tab,el=document.querySelector("#adminContent");const bannerBulk=document.querySelector("#adminBannerBulk");if(bannerBulk)bannerBulk.hidden=requestedTab!=="master";el.innerHTML='<div class="empty">読み込み中…</div>';try{const list=await rows();if(sequence!==adminRenderSequence||requestedTab!==tab)return;el.innerHTML=view(list)||'<div class="empty">データがありません。</div>';const controls=document.querySelector("#adminCorrectionControls");if(controls)controls.hidden=requestedTab!=="corrections";if(requestedTab==="banners")await loadBannerPreviews(list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE),sequence);}catch(e){if(sequence!==adminRenderSequence||requestedTab!==tab)return;el.innerHTML=`<p class="error">${esc(e.message||e)}</p>`;}}
+export function setAdminTab(v){tab=v;page=1;document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===v));document.querySelector("#adminAddButton").hidden=!["master","versions"].includes(v);const wikiButton=document.querySelector("#adminWikiSyncButton");if(wikiButton)wikiButton.hidden=v!=="master";document.querySelector("#adminMasterFilters").hidden=v!=="master";const bannerBulk=document.querySelector("#adminBannerBulk");if(bannerBulk)bannerBulk.hidden=v!=="master";return renderAdmin();}export function setAdminSearch(v){search=v.trim();page=1;return renderAdmin();}export function setAdminMasterFilters({level,version,chart}){masterLevel=level;masterVersion=version;masterChart=chart;page=1;return renderAdmin();}function scrollAdminUsersTop(){if(tab!=="users")return;const target=document.querySelector("#adminContent");if(!target)return;const scroll=()=>{const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-12);window.scrollTo({top,behavior:"auto"});document.documentElement.scrollTop=top;document.body.scrollTop=top;};scroll();requestAnimationFrame(()=>requestAnimationFrame(scroll));}
 export async function setAdminPage(v){page=Math.max(1,Number(v)||1);await renderAdmin();scrollAdminUsersTop();}export function currentAdminTab(){return tab;}
 export async function updateStatus(table,id,status,adminReply){const data={status};if(adminReply!==undefined)data.admin_reply=adminReply;const{error}=await requireDb().from(table).update(data).eq("id",id);if(error)throw error;}
 export async function deleteFeedback(id){const{error}=await requireDb().from("feedback_reports").delete().eq("id",id);if(error)throw error;}
@@ -46,6 +46,72 @@ export async function approveBannerRequest(id,imagePath){
 export async function rejectBannerRequest(id){const{error}=await requireDb().from("banner_requests").update({status:"rejected"}).eq("id",id);if(error)throw error;}
 export async function saveVersion(v,id){const data={name:v.name.trim(),slug:v.slug.trim(),sort_order:Number(v.sort_order),is_current:v.is_current,is_active:v.is_active,sync_path:v.sync_path||null},db=requireDb(),r=id?await db.from("game_versions").update(data).eq("id",id):await db.from("game_versions").insert(data);if(r.error)throw r.error;versionNameCache=null;}
 export async function deleteVersion(id){const{error}=await requireDb().from("game_versions").delete().eq("id",id);if(error)throw error;versionNameCache=null;}
+
+// GitHubバナー一括反映: 画像はGitHub Pagesで配信、DBは照合済みURLだけを変更する。
+const bannerIdentity=value=>String(value??'').replace(/\u00a0/g,' ').replace(/[\t\r\n ]+/g,' ').trim().normalize('NFKC').replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g,'').toLocaleLowerCase('ja-JP');
+const bannerIdentityKey=row=>[row.genre,row.title,row.artist].map(bannerIdentity).join('\u001f');
+const localBannerPath=/^\.\/assets\/song-banners\/[a-f0-9]{64}\.(?:png|jpg|webp|gif)$/i;
+export async function importGithubBanners(file,{onProgress}={}){
+  if(!await isAdmin())throw new Error('管理者アカウントのみ実行できます。');
+  if(!file||file.size>5*1024*1024)throw new Error('5MB以下のbanner_manifest.jsonを選んでください。');
+  let manifest;
+  try{manifest=JSON.parse(await file.text());}catch{throw new Error('JSON形式が正しくありません。banner_manifest.jsonを指定してください。');}
+  if(manifest?.format!=='psm-github-banners-v1'||!Array.isArray(manifest.songs))throw new Error('対応していない対応表です。抽出ZIP内のbanner_manifest.jsonを指定してください。');
+  if(!manifest.songs.length||manifest.songs.length>20000)throw new Error('画像の対応表が空、または件数が多すぎます。');
+  const db=requireDb(),songs=[];
+  for(let offset=0;;offset+=1000){
+    const {data,error}=await db.from('songs').select('id,genre,title,artist,banner_url').order('id').range(offset,offset+999);
+    if(error)throw error;
+    songs.push(...(data||[]));if(!data||data.length<1000)break;
+  }
+  const byIdentity=new Map();
+  for(const row of songs){const key=bannerIdentityKey(row);if(!byIdentity.has(key))byIdentity.set(key,[]);byIdentity.get(key).push(row);}
+  const matches=[],unmatched=[],ambiguous=[],invalid=[],unchanged=[];
+  const counts=new Map();
+  for(const row of manifest.songs){const key=bannerIdentityKey(row);counts.set(key,(counts.get(key)||0)+1);}
+  for(const row of manifest.songs){
+    const key=bannerIdentityKey(row),path=String(row?.banner_url||'');
+    if(!localBannerPath.test(path)||!row.genre||!row.title||!row.artist){invalid.push(row);continue;}
+    if(counts.get(key)!==1){ambiguous.push(row);continue;}
+    const candidates=byIdentity.get(key)||[];
+    if(candidates.length===0){unmatched.push(row);continue;}
+    if(candidates.length!==1){ambiguous.push(row);continue;}
+    if(candidates[0].banner_url===path){unchanged.push(row);continue;}
+    matches.push({id:candidates[0].id,genre:row.genre,title:row.title,banner_url:path});
+  }
+  const summary=`対応表 ${manifest.songs.length}曲 / 更新対象 ${matches.length}曲 / 変更なし ${unchanged.length}曲 / 未照合 ${unmatched.length}曲 / 重複候補 ${ambiguous.length}曲 / 不正 ${invalid.length}曲`;
+  if(!matches.length)return{updated:0,summary,unmatched,ambiguous,invalid};
+  // Verify every image before any DB update; one successful sample does not guarantee all images exist.
+  const uniquePaths=[...new Set(matches.map(row=>row.banner_url))];
+  let cursorCheck=0,checked=0;
+  const missing=[];
+  await Promise.all(Array.from({length:Math.min(8,uniquePaths.length)},async()=>{
+    while(cursorCheck<uniquePaths.length){
+      const path=uniquePaths[cursorCheck++];
+      try{
+        const response=await fetch(path,{method:'HEAD',cache:'no-store'});
+        if(!response.ok||!/^image\//i.test(response.headers.get('content-type')||''))missing.push(`${path} (HTTP ${response.status})`);
+      }catch(error){missing.push(`${path} (${error.message||error})`);}
+      checked++;onProgress?.(checked,uniquePaths.length,'verify');
+    }
+  }));
+  if(missing.length)throw new Error(`GitHub Pagesに未公開の画像が${missing.length}件あります。DBは変更していません。\n${missing.slice(0,3).join('\n')}`);
+  const firstFailures=[...unmatched.slice(0,5),...ambiguous.slice(0,5)].map(x=>`・${x.genre} / ${x.title}`).join('\n');
+  if(!confirm(`GitHubに assets/song-banners/ の画像ファイルをアップロードし、公開済みですか？\n\n${summary}${firstFailures?`\n\n未照合・重複候補（抜粋）\n${firstFailures}`:''}\n\n曲マスターのバナーURLだけを一括更新します。続行しますか？`))return{updated:0,cancelled:true,summary};
+  let updated=0;const errors=[];
+  // 1曲ずつID指定で更新。既存の譜面・曲ID・ジャンル等は一切更新しない。
+  const limit=5;let cursor=0;
+  await Promise.all(Array.from({length:Math.min(limit,matches.length)},async()=>{
+    while(cursor<matches.length){
+      const item=matches[cursor++];
+      const {error}=await db.from('songs').update({banner_url:item.banner_url}).eq('id',item.id);
+      if(error)errors.push(`${item.title}: ${error.message}`);else updated++;
+      onProgress?.(updated+errors.length,matches.length,'update');
+    }
+  }));
+  return{updated,summary,unmatched,ambiguous,invalid,errors};
+}
+
 export async function saveSong(v,id){const n=x=>x?Number(x):null,text=x=>String(x??"").replaceAll("　"," ").trim(),data={master_key:text(v.master_key),genre:text(v.genre),title:text(v.title),artist:text(v.artist),banner_url:text(v.banner_url),light_level:n(v.light_level),normal_level:n(v.normal_level),hyper_level:n(v.hyper_level),ex_level:n(v.ex_level),version_id:v.version_id||null},db=requireDb(),r=id?await db.from("songs").update(data).eq("id",id):await db.from("songs").insert(data);if(r.error)throw r.error;}
 export async function uploadSongBanner(file){if(!file?.size)return"";if(!["image/png","image/jpeg","image/webp","image/gif"].includes(file.type))throw new Error("PNG・JPEG・WebP・GIF画像を選択してください。");if(file.size>2*1024*1024)throw new Error("バナー画像は2MB以下にしてください。");const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"}[file.type],path=`songs/${crypto.randomUUID()}.${ext}`,db=requireDb(),{error}=await db.storage.from("song-banners").upload(path,file,{cacheControl:"31536000",contentType:file.type,upsert:false});if(error)throw error;return db.storage.from("song-banners").getPublicUrl(path).data.publicUrl;}
 export async function loadVersions(){const{data,error}=await requireDb().from("game_versions").select("id,name,slug,sort_order,is_current,sync_path").eq("is_active",true).order("sort_order");if(error)throw error;return data||[];}

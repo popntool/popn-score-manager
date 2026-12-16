@@ -1,13 +1,14 @@
-/* pop'n music 曲マスター抽出 v2.0.0
- * pop'n music UniLabの「収録楽曲」ページでConsoleから実行してください。
+/* pop'n music 曲マスター抽出 v3.6.0
+ * e-amusementの「収録楽曲」ページでConsoleから実行してください。
  * 出力ZIP:
  *   - popn_song_catalog_YYYY-MM-DD.txt（曲単位・バナー・4譜面難易度）
- *   - popn_song_master_YYYY-MM-DD.txt（Supabase投入用・曲単位）
- *   - banners/（バナー実画像）
+ *   - popn_song_master_YYYY-MM-DD.txt（Supabase投入用・GitHub相対バナーURL）
+ *   - banner_manifest.json（管理者 > 曲マスター > バナー一括反映用）
+ *   - assets/song-banners/（GitHubへアップロードするバナー実画像）
  */
 (async()=>{
   'use strict';
-  const CONCURRENCY=10,MAX_PAGES=500;
+  const CONCURRENCY=6,MAX_PAGES=500,MIN_EXPECTED_PAGES=80;
   const LIST_PATH='/game/popn/popn29/music/list.html';
   if(location.hostname!=='p.eagate.573.jp'){alert('e-amusementの「収録楽曲」ページで実行してください。');return;}
   if(window.__POPN_CATALOG_RUNNING__){alert('抽出処理は実行中です。');return;}
@@ -39,6 +40,13 @@
     const text=await r.text();
     const doc=new DOMParser().parseFromString(text,'text/html');
     if(!doc.querySelector('ul.mu_list_table:not(.mu_head)'))throw new Error(`page=${page}: 楽曲一覧を取得できませんでした。`);
+    // On the official site, the selected version is set by inline jQuery rather than <option selected>.
+    // DOMParser does not execute scripts, so parse that assignment directly.
+    const scripts=[...doc.scripts].map(el=>el.textContent||'').join('\n');
+    const versionMatch=scripts.match(/\$\(['"]#s_version['"]\)\.val\(\s*(-?\d+)\s*\)/);
+    if(versionMatch&&Number(versionMatch[1])!==-1){
+      throw new Error(`page=${page}: 公式サイトが全曲ではなくバージョン ${versionMatch[1]} の一覧を返しました。公式のバージョンをALLにした全曲一覧から再実行してください。`);
+    }
     return doc;
   }
   function parse(doc,page){
@@ -94,14 +102,19 @@
     status.textContent='ページ数を確認中…';
     const first=await getDoc(0),options=[...first.querySelectorAll('#s_page option')].map(o=>Number(o.value)).filter(Number.isFinite);
     const totalPages=Math.max(0,...options)+1;
+    if(totalPages<MIN_EXPECTED_PAGES)throw new Error(`全曲ではなく${totalPages}ページしか取得できていません（想定80ページ以上）。バージョンをALLに設定して再実行してください。部分データは保存しません。`);
     if(totalPages>MAX_PAGES)throw new Error(`ページ数が上限(${MAX_PAGES})を超えました。`);
-    progress.max=totalPages;progress.value=1;state.pages=1;state.songs.push(...parse(first,0));
+    progress.max=totalPages;progress.value=1;state.pages=1;const firstRows=parse(first,0);
+    if(!firstRows.length)throw new Error('1ページ目の曲データを解析できませんでした。');
+    state.songs.push(...firstRows);
     const rest=Array.from({length:totalPages-1},(_,i)=>i+1);
     const docs=await mapLimit(rest,CONCURRENCY,getDoc,(done,total)=>{progress.value=done+1;status.textContent=`楽曲ページ ${done+1}/${total+1}`;});
     if(state.cancelled)throw new Error('中止しました。');
-    docs.forEach((doc,i)=>{state.songs.push(...parse(doc,i+1));});
+    docs.forEach((doc,i)=>{const rows=parse(doc,i+1);if(!rows.length)throw new Error(`page=${i+1}: 0曲のため処理を中止しました。部分データは保存しません。`);state.songs.push(...rows);});
     const songs=await Promise.all(state.songs.map(addIds));
     const unique=[...new Map(songs.map(s=>[s.song_id,s])).values()].sort((a,b)=>a.title.localeCompare(b.title,'ja'));
+    const uniqueByPage=new Set(state.songs.map(x=>x.page));
+    if(uniqueByPage.size!==totalPages)throw new Error(`ページ取得数が不足しています (${uniqueByPage.size}/${totalPages})。部分データは保存しません。`);
     if(!unique.length)throw new Error('楽曲を1件も解析できませんでした。');
     progress.max=unique.length;progress.value=0;status.textContent=`${unique.length}曲のバナーを取得中…`;
     const bannerFiles=new Map(),failed=[];
@@ -109,16 +122,18 @@
       if(bannerFiles.has(song.banner_url)){song.banner_file=bannerFiles.get(song.banner_url).name;return;}
       try{
         const r=await fetch(song.banner_url,{credentials:'include',cache:'force-cache'});if(!r.ok)throw new Error(`HTTP ${r.status}`);
-        const type=r.headers.get('content-type')||'';if(!/^image\//i.test(type))throw new Error(type||'画像ではありません');
-        const file={name:`banners/${song.song_id.slice(0,16)}.${extension(type)}`,data:new Uint8Array(await r.arrayBuffer())};bannerFiles.set(song.banner_url,file);song.banner_file=file.name;
+        const type=r.headers.get('content-type')||'';if(!/^image\/(png|jpeg|gif|webp)(;|$)/i.test(type))throw new Error(type||'対応する画像形式ではありません');
+        const file={name:`assets/song-banners/${song.song_id}.${extension(type)}`,data:new Uint8Array(await r.arrayBuffer())};bannerFiles.set(song.banner_url,file);song.banner_file=file.name;
       }catch(e){song.banner_file='';failed.push(`${song.title}: ${e?.message||e}`);}
     },(done,total)=>{progress.value=done;status.textContent=`バナー ${done}/${total}・失敗 ${failed.length}`;});
     if(state.cancelled)throw new Error('中止しました。');
     for(const song of unique)if(!song.banner_file&&bannerFiles.has(song.banner_url))song.banner_file=bannerFiles.get(song.banner_url).name;
     const date=new Date().toISOString().slice(0,10),encoder=new TextEncoder();
     const catalog=['曲ID|バナー画像|バナーURL|ジャンル名|曲名|アーティスト|LIGHT|NORMAL|HYPER|EX',...unique.map(s=>[s.song_id,s.banner_file,s.banner_url,s.genre,s.title,s.artist,...charts.map(c=>s.levels[c]??'-')].map(esc).join('|'))].join('\r\n');
-    const master=['曲ID|バナーURL|ジャンル名|曲名|アーティスト|LIGHT|NORMAL|HYPER|EX',...unique.map(s=>[s.song_id,s.banner_url,s.genre,s.title,s.artist,...charts.map(c=>s.levels[c]??'-')].map(esc).join('|'))].join('\r\n');
-    const files=[{name:`popn_song_catalog_${date}.txt`,data:encoder.encode('\ufeff'+catalog)},{name:`popn_song_master_${date}.txt`,data:encoder.encode('\ufeff'+master)},...bannerFiles.values()];
+    const githubUrl=s=>s.banner_file?`./${s.banner_file}`:'';
+    const master=['曲ID|バナーURL|ジャンル名|曲名|アーティスト|LIGHT|NORMAL|HYPER|EX',...unique.map(s=>[s.song_id,githubUrl(s),s.genre,s.title,s.artist,...charts.map(c=>s.levels[c]??'-')].map(esc).join('|'))].join('\r\n');
+    const manifest={format:'psm-github-banners-v1',generated_at:new Date().toISOString(),base_path:'assets/song-banners/',songs:unique.filter(s=>s.banner_file).map(s=>({genre:s.genre,title:s.title,artist:s.artist,banner_url:githubUrl(s),song_id:s.song_id}))};
+    const files=[{name:`popn_song_catalog_${date}.txt`,data:encoder.encode('\ufeff'+catalog)},{name:`popn_song_master_${date}.txt`,data:encoder.encode('\ufeff'+master)},{name:'banner_manifest.json',data:encoder.encode(JSON.stringify(manifest,null,2))},...bannerFiles.values()];
     if(failed.length)files.push({name:`banner_errors_${date}.txt`,data:encoder.encode('\ufeff'+failed.join('\r\n'))});
     status.textContent='ZIPを作成中…';const blob=zip(files),objectUrl=URL.createObjectURL(blob),filename=`popn_song_catalog_${date}.zip`;
     const save=()=>{const a=document.createElement('a');a.href=objectUrl;a.download=filename;document.body.appendChild(a);a.click();a.remove();};
