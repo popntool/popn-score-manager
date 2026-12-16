@@ -57,7 +57,7 @@ const ADMIN_MEDAL_LABELS={none:"未プレー",a:"PERFECT",perfect:"PERFECT",b:"F
 export async function exportUserScoresCsv(userId,username="user"){
  const db=requireDb(),all=[];
  for(let from=0;;from+=1000){
-  const{data,error}=await db.from("user_scores").select("chart,version_score,current_clear_status,songs!inner(title,version_id,light_level,normal_level,hyper_level,ex_level)").eq("user_id",userId).order("updated_at",{ascending:false}).range(from,from+999);
+  const{data,error}=await db.from("user_scores").select("chart,version_score,current_clear_status,songs!inner(title,version_id,light_level,normal_level,hyper_level,ex_level)").eq("user_id",userId).or("source.neq.sync,score.neq.0,official_score.neq.0,manual_history_score.neq.0,version_score.neq.0,medal_code.neq.none,rank_code.neq.none,current_clear_status.neq.unplayed,current_medal_code.neq.none,current_medal_manual.eq.true").order("updated_at",{ascending:false}).order("id",{ascending:true}).range(from,from+999);
   if(error)throw error;all.push(...(data||[]));if(!data||data.length<1000)break;
  }
  const {data:versions,error:versionsError}=await db.from("game_versions").select("id,name");if(versionsError)throw versionsError;const versionNames=new Map((versions||[]).map(v=>[v.id,v.name]));
