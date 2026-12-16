@@ -9,8 +9,7 @@ import{saveMyPsrSummary}from"./psr-summary.js?v=3.3.81";
 import{loadRivals,toggleRival,saveVisibility,rivalSongScores}from"./rivals.js?v=3.2.49";
 import{filterScores,MEDALS,medalInfo,medalInfo as rivalMedalInfo,renderPopClass,renderScores,renderStats,renderUsers,setTheme,showTab}from"./ui.js?v=3.3.92";
 import{loadBannerRequestSongs,loadFeedbackHistory,submitBannerRequest,submitFeedback,submitSongRequest}from"./requests.js?v=3.2.49";
-import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAdminTab,deleteFeedback,deleteUser,deleteVersion,exportUserScoresCsv,importGithubBanners,isAdmin,loadAdminNotices,loadVersions,rejectBannerRequest,renderAdmin,saveSong,saveVersion,setAdminMasterFilters,setAdminPage,setAdminSearch,setAdminTab,updateStatus,uploadSongBanner}from"./admin.js?v=3.7.0";
-import{exportRemainingSupabaseBanners,importMigratedSupabaseBanners}from"./supabase-banner-migration.js?v=3.7.0";
+import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAdminTab,deleteFeedback,deleteUser,deleteVersion,exportUserScoresCsv,isAdmin,loadAdminNotices,loadVersions,rejectBannerRequest,renderAdmin,saveSong,saveVersion,setAdminMasterFilters,setAdminPage,setAdminSearch,setAdminTab,updateStatus,uploadSongBanner}from"./admin.js?v=3.7.1";
 import{loadWikiDifficulty,syncWikiDifficultyRange}from"./wiki-sync.js?v=3.2.49";
 import{shareLevelMedalImage,shareMedalDistributionImage,sharePopClassImage}from"./share.js?v=3.4.6";
 import{listPsrSnapshots,savePsrSnapshot,deletePsrSnapshot,comparePsrSnapshot}from"./psr-history.js?v=3.3.81";
@@ -513,44 +512,6 @@ $("#usernameForm").addEventListener("submit",async event=>{event.preventDefault(
 $("#passwordForm").addEventListener("submit",async event=>{event.preventDefault();const form=new FormData(event.currentTarget),password=String(form.get("password")||""),confirm=String(form.get("password_confirm")||""),errorBox=event.currentTarget.querySelector(".error");if(password!==confirm){errorBox.textContent="確認用パスワードが一致しません。";return;}try{await changePassword(password);event.currentTarget.reset();errorBox.textContent="";alert("パスワードを変更しました。");}catch(error){errorBox.textContent=error.message||error;}});
 document.querySelector('[data-copy-tool="master"]').addEventListener("click",()=>copyTool("popn-master-extractor.txt").then(alert).catch(error=>alert(error.message||error)));
 $("#adminClearMyScoresButton").addEventListener("click",async()=>{if(!await askConfirm("管理者アカウントに登録されている全スコアデータを削除しますか？\nこの操作は取り消せません。"))return;try{await clearMyRegisteredScores();invalidateUserCache();scoreDataDirty=true;await refreshAuth();alert("管理者アカウントの登録データをすべて削除しました。");}catch(error){alert(`一括削除に失敗しました：${error.message||error}`);}});
-document.querySelector('#adminBannerManifest').addEventListener('change',async event=>{
- const file=event.target.files?.[0];if(!file)return;
- const picker=document.querySelector('.admin-banner-bulk-picker'),status=document.querySelector('#adminBannerBulkStatus');
- picker.style.pointerEvents='none';status.textContent='曲マスターとGitHub画像を確認中…';
- try{
-  const result=await importGithubBanners(file,{onProgress:(done,total,phase)=>{status.textContent=`${phase==='verify'?'GitHub収録画像を照合中':'画像URLを更新中'}… ${done}/${total}`;}});
-  status.textContent=result.cancelled?'キャンセルしました。':`${result.updated}曲の画像URLを更新しました。`;
-  if(!result.cancelled){
-    invalidateUserCache();scoreDataDirty=true;await renderAdmin();
-    const details=[...(result.unmatched||[]).slice(0,8).map(x=>`未照合：${x.genre} / ${x.title}`),...(result.ambiguous||[]).slice(0,8).map(x=>`重複候補：${x.genre} / ${x.title}`),...(result.errors||[]).slice(0,8)];
-    alert(`${result.summary}\n\n反映成功 ${result.updated}曲${result.errors?.length?` / 失敗 ${result.errors.length}曲`:''}${details.length?'\n\n'+details.join('\n'):''}`);
-  }
- }catch(error){status.textContent=`取込失敗：${error.message||error}`;}
- finally{picker.style.pointerEvents='';event.target.value='';}
-});
-document.querySelector('#adminSupabaseBannerExport').addEventListener('click',async()=>{
- const button=document.querySelector('#adminSupabaseBannerExport'),status=document.querySelector('#adminSupabaseBannerStatus');
- button.disabled=true;status.textContent='Supabaseの参照画像を確認中…';
- try{
-  const result=await exportRemainingSupabaseBanners({onProgress:(done,total)=>{status.textContent=`画像を取得中… ${done}/${total}`;}});
-  status.textContent=result.summary;
-  if(result.count)alert(`${result.summary}\n\n画像をGitHubの assets/song-banners/ に追加し、Pages公開を確認してから対応表を取り込んでください。`);
- }catch(error){status.textContent=`画像出力失敗：${error.message||error}`;}
- finally{button.disabled=false;}
-});
-document.querySelector('#adminSupabaseBannerManifest').addEventListener('change',async event=>{
- const file=event.target.files?.[0];if(!file)return;
- const status=document.querySelector('#adminSupabaseBannerStatus'),picker=event.target.closest('label');
- picker.style.pointerEvents='none';status.textContent='GitHub画像と曲マスターを照合中…';
- try{
-  const result=await importMigratedSupabaseBanners(file,{onProgress:(done,total)=>{status.textContent=`画像URLを変更中… ${done}/${total}`;}});
-  if(result.cancelled){status.textContent='キャンセルしました。';return;}
-  status.textContent=result.summary;
-  if(result.updated){invalidateUserCache();scoreDataDirty=true;await renderAdmin();}
-  alert(result.summary+(result.errors?.length?'\n'+result.errors.slice(0,5).join('\n'):''));
- }catch(error){status.textContent=`移行失敗：${error.message||error}`;}
- finally{picker.style.pointerEvents='';event.target.value='';}
-});
 for(const button of document.querySelectorAll("[data-admin-tab]"))button.addEventListener("click",()=>setAdminTab(button.dataset.adminTab));$("#adminNoticeList").addEventListener("click",async event=>{const button=event.target.closest("[data-admin-notice-tab]");if(!button)return;await setAdminTab(button.dataset.adminNoticeTab);});
 $("#adminSearch").addEventListener("input",wait(event=>setAdminSearch(event.target.value),300));
 $("#adminWikiSyncButton").addEventListener("click",async()=>{
@@ -564,7 +525,7 @@ $("#adminWikiSyncButton").addEventListener("click",async()=>{
     alert(`wiki同期が完了しました。\n対象 Lv29〜50 / 取得 ${result.parsed}件 / 統合 ${result.matched}件 / 未照合 ${result.unmatched_count}件 / 失敗 ${result.failed_count}レベル${unmatched?`\n\n未照合（最大12件）\n${unmatched}`:""}${failed?`\n\n取得失敗\n${failed}`:""}`);
   }catch(error){alert(`wiki同期に失敗しました：${error.message||error}`);}finally{button.disabled=false;button.textContent=original;}
 });
-for(const selector of["#adminLevelFilter","#adminVersionFilter","#adminChartFilter"])$(selector).addEventListener("change",()=>setAdminMasterFilters({level:$("#adminLevelFilter").value,version:$("#adminVersionFilter").value,chart:$("#adminChartFilter").value}));
+for(const selector of["#adminLevelFilter","#adminVersionFilter","#adminChartFilter","#adminBannerFilter"])$(selector).addEventListener("change",()=>setAdminMasterFilters({level:$("#adminLevelFilter").value,version:$("#adminVersionFilter").value,chart:$("#adminChartFilter").value,banner:$("#adminBannerFilter").value}));
 function versionSlug(name){const normalized=String(name||"").normalize("NFKD").toLowerCase().replace(/[’'`]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");if(normalized)return normalized;let hash=2166136261;for(const char of String(name||"")){hash^=char.codePointAt(0);hash=Math.imul(hash,16777619);}return`version-${(hash>>>0).toString(16).padStart(8,"0")}`;}
 async function openAdminEditor(kind,item={}){adminEdit={kind,item};const fields=$("#adminEditFields");if(kind==="version"){
  if(!item.id){const existing=await loadVersions();const next=Math.max(29,...existing.filter(v=>Number(v.sort_order)<100).map(v=>Number(v.sort_order)||0))+1;item.sort_order=next;}
