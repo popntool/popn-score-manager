@@ -81,6 +81,7 @@ export async function importGithubBanners(file,{onProgress}={}){
   }
   const summary=`対応表 ${manifest.songs.length}曲 / 更新対象 ${matches.length}曲 / 変更なし ${unchanged.length}曲 / 未照合 ${unmatched.length}曲 / 重複候補 ${ambiguous.length}曲 / 不正 ${invalid.length}曲`;
   if(!matches.length)return{updated:0,summary,unmatched,ambiguous,invalid};
+  const uniquePaths=[...new Set(matches.map(row=>row.banner_url))];
   // Verify all matched banner paths against the public GitHub repository tree in
   // a single request. Checking ~2,000 assets individually with concurrent HEAD
   // requests triggers transient 503 responses from the GitHub Pages CDN.
