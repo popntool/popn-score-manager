@@ -4,7 +4,8 @@ const CURRENT_VERSION = document.querySelector('meta[name="psm-app-version"]')?.
 const RELEASE_FILE = "./version.json";
 const URL_MARKER = "psm_version";
 const MIN_CHECK_GAP_MS = 60_000; // Rate-limit navigation checks; this is not a timer.
-const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
+// YYYYMMDD (Japan time) + three-digit release number of that day, e.g. 20261231001.
+const VERSION_PATTERN = /^\d{11}$/;
 let lastCheck = 0;
 let checking = null;
 let availableVersion = null;
@@ -12,12 +13,7 @@ let dismissedVersion = null;
 
 function compareVersions(a, b) {
   if (!VERSION_PATTERN.test(a || "") || !VERSION_PATTERN.test(b || "")) return null;
-  const left = a.split(".").map(Number);
-  const right = b.split(".").map(Number);
-  for (let i = 0; i < 3; i++) {
-    if (left[i] !== right[i]) return left[i] > right[i] ? 1 : -1;
-  }
-  return 0;
+  return Math.sign(Number(a) - Number(b));
 }
 
 function isNewer(version) {
@@ -67,11 +63,11 @@ function displayUpdate(version) {
   const menu = document.getElementById("appUpdateMenu");
   if (menu) {
     menu.hidden = false;
-    menu.querySelector("small").textContent = `最新版 v${version} に更新できます`;
+    menu.querySelector("small").textContent = `最新版 ${version} に更新できます`;
   }
   if (notice && dismissedVersion !== version) {
     notice.hidden = false;
-    notice.querySelector("small").textContent = `最新版 v${version} が公開されました。操作が終わったら更新してください。`;
+    notice.querySelector("small").textContent = `最新版 ${version} が公開されました。操作が終わったら更新してください。`;
   }
 }
 

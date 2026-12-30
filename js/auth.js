@@ -16,13 +16,25 @@ function registrationError(error){
   return new Error('新規登録に失敗しました。入力内容を確認して、もう一度お試しください。');
 }
 
+function loginError(error){
+  const code=String(error?.code||'').toLowerCase();
+  const message=String(error?.message||'').toLowerCase();
+  if(code==='invalid_credentials'||/invalid login credentials/.test(message))
+    return new Error('ユーザー名またはパスワードが違います。');
+  if(code==='over_request_rate_limit'||/rate limit|too many requests/.test(message))
+    return new Error('短時間にログイン操作が集中しています。しばらくしてからもう一度お試しください。');
+  if(error?.name==='AuthRetryableFetchError'||/failed to fetch|load failed|network/.test(message))
+    return new Error('通信できませんでした。通信状況を確認して、もう一度お試しください。');
+  return new Error('ログインできませんでした。時間をおいて、もう一度お試しください。');
+}
+
 export async function register(username,password){const client=requireDb(),name=clean(username);if(!name||Array.from(name).length>32)throw new Error("ユーザー名は1～32文字で入力してください。");if(String(password||"").length<8)throw new Error("パスワードは8文字以上で入力してください。");const{data,error}=await client.auth.signUp({email:await usernameToEmail(name),password,options:{data:{username:name}}});if(error)throw registrationError(error);return data;}
-export async function login(username,password){const client=requireDb();const{data,error}=await client.auth.signInWithPassword({email:await usernameToEmail(username),password});if(error)throw error;return data;}
+export async function login(username,password){const client=requireDb();const{data,error}=await client.auth.signInWithPassword({email:await usernameToEmail(username),password});if(error)throw loginError(error);return data;}
 export async function logout(){if(!db)return;const{error}=await db.auth.signOut();if(error)throw error;}
 export async function currentUser(){if(!db)return null;const{data}=await db.auth.getUser();return data.user||null;}
 export async function currentUsername(user){if(!db||!user)return"";const{data}=await db.from("profiles").select("username").eq("id",user.id).maybeSingle();return String(data?.username||user.user_metadata?.username||"PLAYER");}
 export async function changeUsername(username){const client=requireDb(),name=clean(username);if(!name||Array.from(name).length>32)throw new Error("ユーザー名は1～32文字で入力してください。");const{error}=await client.rpc("change_my_username",{p_username:name,p_login_email:await usernameToEmail(name)});if(error)throw error;return name;}
-export async function changePassword(password){if(String(password||"").length<6)throw new Error("パスワードは6文字以上で入力してください。");const{error}=await requireDb().auth.updateUser({password});if(error)throw error;}
+export async function changePassword(password){if(String(password||"").length<8)throw new Error("パスワードは8文字以上で入力してください。");const{error}=await requireDb().auth.updateUser({password});if(error)throw error;}
 export async function loadMyProfile(userId=null){const id=userId||((await currentUser())?.id);if(!id)return null;const client=requireDb(),full=await client.from("profiles").select("username,poptomo_id,poptomo_public,theme,default_level,official_popn_class,highest_clear_public,popn_class_public,psr_public,rival_scores_public,rival_medals_public").eq("id",id).single();if(!full.error)return full.data;if(!["42703","PGRST204"].includes(full.error.code))throw full.error;const fallback=await client.from("profiles").select("username,poptomo_id,poptomo_public,theme,default_level").eq("id",id).single();if(!fallback.error)return{...fallback.data,official_popn_class:null};if(!["42703","PGRST204"].includes(fallback.error.code))throw fallback.error;const legacy=await client.from("profiles").select("username,poptomo_id,poptomo_public,theme").eq("id",id).single();if(legacy.error)throw legacy.error;return{...legacy.data,default_level:null,official_popn_class:null};}
 export async function savePoptomo(id,isPublic){const value=String(id||"").trim();if(value&&!/^\d{12}$/.test(value))throw new Error("ポプともIDは12桁の数字で入力してください。");const{error}=await requireDb().rpc("update_my_poptomo",{p_poptomo_id:value||null,p_is_public:Boolean(isPublic)});if(error)throw error;}
 export async function saveOfficialPopnClass(value){const n=Number(value);if(!Number.isFinite(n)||n<0)throw new Error("ポップンクラスの値が不正です。");const user=await currentUser();if(!user)throw new Error("ログインが必要です。");const{error}=await requireDb().from("profiles").update({official_popn_class:n}).eq("id",user.id);if(error)throw error;return n;}
