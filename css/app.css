@@ -1322,3 +1322,101 @@ html[data-theme="dark"] #userList .user-row-v3095{
 
 .update-history-pagination[hidden]{display:none}
 .update-history-pagination{display:flex;align-items:center;gap:14px;justify-content:center;padding:10px}.update-history-pagination button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 14px}.update-history-pagination button:disabled{opacity:.35}
+
+/* 20261231002: score list controls. */
+#scoresPanel .score-quick-toggle-count{background:var(--navy);color:var(--surface);}
+#scoresPanel .score-level-select{min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-size:1rem;font-weight:900;}
+#scoresPanel .score-result-count{color:var(--text);font-size:.95rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#scoresPanel button.score-active-chip{min-height:34px;gap:7px;cursor:pointer;}
+#scoresPanel button.score-active-chip b{font-size:1.05rem;line-height:1;}
+.score-start-guide{display:grid;gap:8px;margin:4px 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);}
+.score-start-guide p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.6;}
+#scoresPanel.is-score-loading .score-start-guide{display:none;}
+@media(max-width:430px){
+  #scoresPanel .score-quick-buttons{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:6px;}
+  #scoresPanel .score-quick-toggle{min-height:44px;gap:6px;padding:0 6px;}
+  #scoresPanel .score-quick-toggle-label{white-space:nowrap;}
+  #scoresPanel .score-quick-toggle:has(.score-quick-toggle-count:not([hidden])){gap:4px;padding:0 4px;}
+  #scoresPanel .score-quick-toggle-count{min-width:20px;height:20px;padding:0 5px;}
+  #scoresPanel .score-level-select{padding:0 6px;}
+  #scoresPanel .score-active-conditions{align-items:center;}
+  #scoresPanel .score-active-chip{font-size:.75rem;}
+}
+
+/* 20261231002: phone score card. Same information and order as the wide card,
+   but laid out on a grid so text is at least 10px and scores are 13px. */
+@media(max-width:600px){
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312{display:grid!important;aspect-ratio:auto!important;grid-template-columns:30px 23px 23px 21px 25px minmax(0,1fr) 23px 21px 25px minmax(0,1fr) 47px;grid-template-rows:19px 25px 31px;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312::after{top:44px;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .song-banner,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .banner-empty,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-genre,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-title,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-edit,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-chart,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-level,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-psr-label,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-popclass{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-label,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-medal,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-rank,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-score,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-unplayed,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-label,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-medal,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-rank,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-score,
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-unplayed{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;grid-row:3;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .song-banner{grid-area:1/1/3/6;width:100%!important;height:100%!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .banner-empty{grid-area:1/1/3/6;font-size:10px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-genre{grid-area:1/6/2/11;font-size:10px!important;display:block!important;line-height:19px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-title{grid-area:2/6/3/11;font-size:13px!important;display:block!important;line-height:24px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-edit{grid-area:1/11/3/12;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-edit::before{width:32px!important;height:32px!important;font-size:18px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-chart{grid-area:3/1;font-size:11px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-level{grid-area:3/2;font-size:13px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-psr-label{grid-area:3/11;z-index:1;place-items:start center!important;padding-top:3px!important;border:0!important;background:transparent!important;font-size:10px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .card-popclass{grid-area:3/11;place-items:end center!important;padding-bottom:4px!important;font-size:12px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record .score-record-label{font-size:10px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record .score-record-label::before{width:100%!important;border-radius:5px;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record .score-record-score{font-size:13px!important;letter-spacing:-.03em!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record .score-record-unplayed{font-size:11px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record .score-record-medal img{width:20px!important;height:20px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record .score-record-rank img{width:24px!important;height:20px!important;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-label{grid-column:3;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-medal{grid-column:4;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-rank{grid-column:5;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-score{grid-column:6;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(1) .score-record-unplayed{grid-column:4/7;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-label{grid-column:7;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-medal{grid-column:8;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-rank{grid-column:9;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-score{grid-column:10;}
+  body.score-card-responsive :is(#scoreList,#popclassContent) .score-card-v300.score-card-v312 .score-record:nth-child(2) .score-record-unplayed{grid-column:8/11;}
+}
+
+/* 20261231002: admin screens. */
+#adminPanel .admin-tabs{display:flex;gap:6px;margin:0 -14px 12px;padding:2px 14px 6px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+#adminPanel .admin-tabs button{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;min-height:44px;padding:0 14px;white-space:nowrap;}
+.admin-tab-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#c62840;color:#fff;font-size:.75rem;font-weight:900;line-height:1;}
+#adminPanel .admin-card p,#adminPanel .admin-card strong,#adminPanel .admin-card small{overflow-wrap:anywhere;}
+#adminPanel .admin-actions button{min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:10px;white-space:nowrap;}
+#adminPanel .admin-actions button:disabled{opacity:.4;cursor:not-allowed;}
+#adminPanel .admin-actions .admin-reject{border-color:var(--line);background:var(--surface);color:var(--text);}
+#adminPanel .admin-actions .danger-button{border-color:#c62828;background:#fff0f0;color:#a51414;}
+html[data-theme="dark"] #adminPanel .admin-actions .danger-button{border-color:#d9667a;background:#4a2030;color:#ffc2cc;}
+#adminPanel .feedback-card-title{justify-content:flex-start;}
+#adminPanel .feedback-card-title .status{white-space:nowrap;}
+#menuDialog #adminMenuMount .setting-row>b{flex:none;white-space:nowrap;}
+@media(max-width:650px){
+  #adminPanel .admin-card:not(.master-song-card):not(.correction-card){flex-direction:column;align-items:stretch;gap:10px;}
+  #adminPanel .admin-card:not(.master-song-card)>div:first-child{width:100%;}
+  #adminPanel .correction-card>.correction-main{width:auto;}
+  #adminPanel .request-card>.request-card-content{align-items:center;}
+  #adminPanel .admin-actions{width:100%;justify-content:flex-end;gap:8px;}
+  #adminPanel .banner-request-admin-main{grid-template-columns:minmax(0,1fr);}
+  #adminPanel .admin-master-filters{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #adminPanel .master-song-copy strong{white-space:normal;}
+  #adminPanel .master-song-copy small{font-size:.7rem;white-space:normal;}
+  #adminPanel .admin-correction-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+}
