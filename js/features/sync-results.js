@@ -1,4 +1,4 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231007";
+import { bannerHtml, chartTag } from "./song-card.js?v=20261231007";
 import { $, escapeHtml } from "../lib/dom.js?v=20261231007";
 import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231007";
 
@@ -82,18 +82,18 @@ function syncMedalHtml(code, score) {
   return `<span class="sync-update-medal">${info.url ? `<img src="${escapeHtml(info.url)}" alt="${escapeHtml(info.label)}" title="${escapeHtml(info.label)}">` : '<span class="sync-update-medal-empty">－</span>'}</span>`;
 }
 
-function syncUpdateBlock(row, kind) {
+// One line per kind of record: medal and score, before and after.
+function syncUpdateLine(row, kind) {
   const current = kind === "current",
     scoreChanged = current ? row.currentScoreChanged : row.historyScoreChanged,
     medalChanged = current ? row.currentMedalChanged : row.historyMedalChanged;
   if (!scoreChanged && !medalChanged) return "";
-  const scoreLabel = current ? "今作スコア" : "歴代スコア",
-    medalLabel = current ? "今作メダル" : "歴代メダル",
-    oldScore = current ? row.oldVersionScore : row.oldHistoryScore,
+  const oldScore = current ? row.oldVersionScore : row.oldHistoryScore,
     newScore = current ? row.newVersionScore : row.newHistoryScore,
     oldMedal = current ? row.oldCurrentMedal : row.oldHistoryMedal,
-    newMedal = current ? row.newCurrentMedal : row.newHistoryMedal;
-  return `<div class="sync-update-change-block"><div class="sync-update-heading-grid"><div class="sync-update-heading-cell">${scoreChanged ? `<span>${scoreLabel}</span>` : ""}</div><div class="sync-update-heading-cell">${medalChanged ? `<span>${medalLabel}</span>` : ""}</div></div><div class="sync-update-value-grid"><div class="sync-update-value-cell sync-update-score-value">${scoreChanged ? `<b>${Number(oldScore).toLocaleString("ja-JP")}</b><span>→</span><b class="is-new">${Number(newScore).toLocaleString("ja-JP")}</b>` : ""}</div><div class="sync-update-value-cell sync-update-medal-value">${medalChanged ? `${syncMedalHtml(oldMedal, oldScore)}<span class="sync-update-arrow">→</span>${syncMedalHtml(newMedal, newScore)}` : ""}</div></div></div>`;
+    newMedal = current ? row.newCurrentMedal : row.newHistoryMedal,
+    arrow = '<span class="sync-update-arrow">→</span>';
+  return `<div class="sync-update-line"><span class="sync-update-kind">${current ? "今作" : "歴代"}</span><span class="sync-update-medals">${medalChanged ? `${syncMedalHtml(oldMedal, oldScore)}${arrow}${syncMedalHtml(newMedal, newScore)}` : ""}</span><span class="sync-update-scores">${scoreChanged ? `<b>${Number(oldScore)}</b>${arrow}<strong>${Number(newScore)}</strong>` : ""}</span></div>`;
 }
 
 export function showSyncUpdates(updates) {
@@ -106,7 +106,7 @@ export function showSyncUpdates(updates) {
   list.innerHTML = updates
     .map(
       (row) =>
-        `<article class="sync-update-item"><div class="sync-update-top"><div class="sync-update-thumb">${row.banner_url ? `<img class="sync-update-banner" src="${escapeHtml(row.banner_url)}" alt="${escapeHtml(row.title || "")}" loading="lazy">` : '<div class="sync-update-banner sync-update-no-banner">♪</div>'}</div><div class="sync-update-chart-level"><span class="sync-update-chart ${escapeHtml(String(row.chart || "").toLowerCase())}">${escapeHtml(CHART_LABELS[row.chart] || row.chart || "")}</span><span class="sync-update-level">${escapeHtml(row.level || "-")}</span></div><strong class="sync-update-song-title">${escapeHtml(row.title || "")}</strong></div><div class="sync-update-changes">${syncUpdateBlock(row, "current")}${syncUpdateBlock(row, "history")}</div></article>`,
+        `<article class="sync-update-item"><div class="song-hero is-compact">${bannerHtml(row)}<div class="song-hero-names">${chartTag(row)}<strong class="card-title">${escapeHtml(row.title || "")}</strong></div></div>${syncUpdateLine(row, "history")}${syncUpdateLine(row, "current")}</article>`,
     )
     .join("");
   dialog.hidden = false;

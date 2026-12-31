@@ -6,7 +6,13 @@ import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261
 import { state } from "../state.js?v=20261231007";
 
 async function openSongDetail(row) {
-  $("#songDetailHero").innerHTML = songHero(row) + songRecords(row);
+  $("#songDetailHero").innerHTML =
+    songHero(row) +
+    `<p class="song-meta">${[row.artist, row.version_name, `Wiki難易度 ${row.wiki_difficulty_text || "未設定"}`]
+      .filter(Boolean)
+      .map((text) => `<span>${escapeHtml(text)}</span>`)
+      .join("")}</p>` +
+    songRecords(row);
   $("#songDetailEdit").dataset.editScore = row.id;
   const box = $("#songDetailContent"),
     dialog = $("#songDetailDialog"),
@@ -37,7 +43,7 @@ async function openSongDetail(row) {
     });
     let previousScore = null,
       rank = 0;
-    const header = `<div class="rival-comparison-labels" aria-hidden="true" style="display:grid;grid-template-columns:minmax(42px,auto) minmax(0,1fr) minmax(88px,auto) 44px;align-items:center;gap:10px;padding:0 12px 2px;color:var(--muted);font-size:.76rem;font-weight:700;"><span>順位</span><span>ユーザー</span><span style="text-align:right;">歴代スコア</span><span style="text-align:center;line-height:1.2;">歴代<br>メダル</span></div>`;
+    const header = `<div class="rival-comparison-labels" aria-hidden="true"><span>順位</span><span>ユーザー</span><span>歴代スコア</span><span>メダル</span></div>`;
     const items = comparison
       .map((r, index) => {
         const ranked = validScore(r);
@@ -45,7 +51,7 @@ async function openSongDetail(row) {
           rank = index + 1;
           previousScore = Number(r.score);
         }
-        const score = r.score == null ? "非公開" : ranked ? Number(r.score).toLocaleString("ja-JP") : "－";
+        const score = r.score == null ? '<span class="rival-medal-private">非公開</span>' : ranked ? Number(r.score).toLocaleString("ja-JP") : "－";
         const info = r.medal_code == null ? null : medalInfo(r.medal_code);
         const medal =
           info == null
@@ -57,7 +63,7 @@ async function openSongDetail(row) {
                 : info.url
                   ? `<img src="${escapeHtml(info.url)}" alt="${escapeHtml(info.label)}" title="${escapeHtml(info.label)}">`
                   : `<span class="rival-medal-private">${escapeHtml(info.label)}</span>`;
-        return `<div class="rival-comparison"><span class="rival-position" aria-label="${ranked ? `${rank}位` : "順位なし"}">${ranked ? `${rank}.` : "－"}</span><strong>${escapeHtml(r.username)}</strong><span class="rival-history-score" aria-label="歴代スコア ${escapeHtml(score)}">${score}</span><span class="rival-medal">${medal}</span></div>`;
+        return `<div class="rival-comparison${r.originalIndex === 0 ? " is-me" : ""}"><span class="rival-position" aria-label="${ranked ? `${rank}位` : "順位なし"}">${ranked ? rank : "－"}</span><strong>${escapeHtml(r.username)}</strong><span class="rival-history-score" aria-label="歴代スコア ${r.score == null ? "非公開" : score}">${score}</span><span class="rival-medal">${medal}</span></div>`;
       })
       .join("");
     box.innerHTML = header + items;

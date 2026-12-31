@@ -78,48 +78,17 @@
 .rival-star.is-active {
   color: var(--clear-perfect);
 }
-.rival-entry,
-.rival-comparison {
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.rival-comparison strong {
-  width: 100%;
-}
-
-/* The song detail dialog has its own frame instead of the shared menu one. */
-#songDetailDialog {
-  width: min(520px, calc(100% - 18px));
-  max-width: calc(100% - 18px);
-  max-height: calc(100dvh - 18px);
-  overflow: auto;
-  padding: 14px;
-  box-sizing: border-box;
-  position: relative;
-  background: var(--surface);
-  border-color: var(--line);
-}
-#songDetailDialog > h2 {
-  margin: 0 0 12px;
-  color: var(--text);
-  font-size: 1.12rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  padding-right: 0;
-  letter-spacing: -0.025em;
-}
 #rivalListDialog .rival-list {
   display: grid;
-  gap: 8px;
   min-width: 0;
 }
 #rivalListDialog .rival-entry {
   display: flex;
-  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   min-width: 0;
-  padding: 11px 12px;
+  padding: 9px 0;
 }
 #rivalListDialog .rival-entry strong {
   min-width: 0;
@@ -129,88 +98,77 @@
   flex: none;
   min-height: 40px;
 }
-#songDetailDialog > .dialog-close {
-  position: sticky;
-  top: 0;
-  float: right;
-  margin: 0 0 4px 8px;
-  z-index: 3;
-}
-#songDetailHero {
-  clear: both;
-}
+/* Song detail: comparison with rivals, one line each. */
 #songDetailEdit {
   width: 100%;
-  min-height: 44px;
-  margin: 12px 0 18px;
+  margin: 12px 0 24px;
 }
 .song-detail-heading {
-  margin: 0 0 8px;
-  font-size: 0.95rem;
+  margin: 0 0 4px;
+  font-size: 1rem;
 }
-#songDetailContent {
+.rival-comparison-labels,
+.rival-comparison {
   display: grid;
-  min-width: 0;
-}
-
-/* One-line rival score comparison. */
-#songDetailContent .rival-comparison {
-  font-size: 0.86rem;
-  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 84px 44px;
+  align-items: center;
   gap: 10px;
-  padding: 6px 0;
-  min-height: 48px;
-  align-items: center;
-  grid-template-columns: 2.3rem minmax(0, 1fr) minmax(88px, auto) 44px;
+  margin: 0 calc(var(--inset) * -1);
+  padding: 0 var(--inset);
+  border-bottom: 1px solid var(--line);
 }
-#songDetailContent .rival-comparison span {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.rival-comparison-labels {
+  min-height: 28px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
-#songDetailContent .rival-comparison strong {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: 0.95rem;
-  grid-column: auto;
-  padding: 0;
-  border: 0;
-}
-#songDetailContent .rival-history-score {
+.rival-comparison-labels span:nth-child(3) {
   text-align: right;
-  font-variant-numeric: tabular-nums;
+}
+.rival-comparison-labels span:nth-child(4) {
+  text-align: center;
+}
+.rival-comparison {
+  min-height: 52px;
+}
+.rival-comparison.is-me {
+  background: var(--surface-2);
+}
+.rival-comparison strong {
+  min-width: 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.rival-position,
+.rival-history-score {
   font-family: var(--number-font);
-  font-size: 1.15rem;
-  white-space: nowrap;
   font-weight: 700;
+  white-space: nowrap;
 }
-#songDetailContent .rival-medal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 38px;
+.rival-position {
+  font-size: 18px;
+  text-align: center;
 }
-#songDetailContent .rival-medal img {
-  display: block;
+.rival-history-score {
+  font-size: 22px;
+  text-align: right;
+}
+.rival-medal {
+  display: grid;
+  place-items: center;
+}
+.rival-medal img {
   width: 36px;
   height: 36px;
   object-fit: contain;
 }
-#songDetailContent .rival-medal-private {
+.rival-medal-private {
+  color: var(--muted);
   font-size: 0.72rem;
   white-space: nowrap;
 }
-#rivalListDialog .rival-entry,
-#songDetailContent .rival-comparison {
+#rivalListDialog .rival-entry {
   border-bottom: 1px solid var(--line);
-}
-#songDetailContent .rival-position {
-  display: block;
-  text-align: center;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  white-space: nowrap;
 }
 #usersPanel .search input {
   border: 0 !important;
@@ -243,19 +201,3 @@
 #visibilityDialog .mypage-section input[type="text"] {
   width: 100%;
 }
-
-@media (max-width: 380px) {
-  #songDetailContent .rival-comparison {
-    grid-template-columns: 1.8rem minmax(0, 1fr) minmax(72px, auto) 36px;
-    gap: 6px;
-    padding: 9px 7px;
-  }
-  #songDetailContent .rival-medal {
-    width: 36px;
-  }
-  #songDetailContent .rival-medal img {
-    width: 32px;
-    height: 32px;
-  }
-}
-

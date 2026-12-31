@@ -21,16 +21,16 @@ function rankHtml({ score, code }) {
 }
 
 // The banner, and the same banner enlarged behind the row under a veil.
-function bannerHtml(row) {
+export function bannerHtml(row) {
   if (!row.banner_url) return '<div class="card-banner is-empty">NO IMAGE</div>';
   const url = escapeHtml(row.banner_url);
   return `<img class="card-backdrop" src="${url}" alt="" aria-hidden="true" loading="lazy"><img class="card-banner" src="${url}" alt="" loading="lazy">`;
 }
 
-const chartTag = (row) =>
+export const chartTag = (row) =>
   `<span class="chart-tag ${escapeHtml(String(row.chart || "").toLowerCase())}">${CHART_LABELS[row.chart] || escapeHtml(row.chart)} ${Number(row.level) || "－"}</span>`;
 
-function gaugeHtml(record) {
+export function gaugeHtml(record) {
   if (isUnplayed(record))
     return '<div class="card-gauge"><span class="gauge-line"><b></b><i></i><b></b></span><span class="gauge-note">今作は未プレー</span></div>';
   const { from, to, percent, remaining, needsClear } = rankProgress(record.score, record.code);
@@ -60,12 +60,12 @@ export function songCard(row) {
 </article>`;
 }
 
-// Heading of the song detail and score editor dialogs: the same look, with room for the full names.
+// Heading of the song detail and score editor screens: the same look, with room for the full names.
 export const songHero = (row) =>
   `<div class="song-hero">${bannerHtml(row)}<div class="song-hero-names">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><strong class="card-title">${escapeHtml(row.title)}</strong></div></div></div>`;
 
 export function songRecords(row) {
-  const line = (label, record) =>
-    `<div class="song-record"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
-  return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row))}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
+  const line = (label, record, className = "") =>
+    `<div class="song-record${className}"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
+  return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row), " is-current")}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
 }

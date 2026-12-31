@@ -29,7 +29,7 @@ export function bindDialog(dialog) {
     button.addEventListener("click", () => {
       const direct = dialog.dataset.openedFrom === "page";
       if (dialog.open) dialog.close();
-      if (!direct) queueMicrotask(() => $("#menuDialog").showModal());
+      if (!direct) queueMicrotask(openMenu);
     }),
   );
 }
@@ -62,6 +62,27 @@ export function askText(message) {
   });
 }
 
+// The top of the menu: the player's ratings over a wall of the banners from their list.
+function openMenu() {
+  $("#menuPlayerName").textContent = $("#playerName").textContent;
+  $("#menuPlayerPsr").textContent = $("#totalPopClass").textContent;
+  $("#menuPlayerClass").textContent = $("#officialPopnClass").textContent;
+  const wall = $("#menuPlayerWall");
+  if (!wall.childElementCount) {
+    let banners = [];
+    try {
+      banners = JSON.parse(localStorage.getItem("psm-loading-banners")) || [];
+    } catch {}
+    for (const url of banners.slice(0, 12)) {
+      const image = new Image(244, 58);
+      image.alt = "";
+      image.src = url;
+      wall.append(image);
+    }
+  }
+  $("#menuDialog").showModal();
+}
+
 export function openMenuChild(id) {
   $("#menuDialog").close();
   $(id).showModal();
@@ -70,7 +91,7 @@ export function openMenuChild(id) {
 export function initDialogs() {
   document.querySelectorAll("dialog").forEach(bindDialog);
   window.alert = showNotice;
-  $("#menuButton").addEventListener("click", () => $("#menuDialog").showModal());
+  $("#menuButton").addEventListener("click", openMenu);
   $("#adminOpenButton").addEventListener("click", () => {
     $("#menuDialog").close();
     $("#adminTabButton").click();

@@ -2,7 +2,7 @@ import { currentUser } from "../api/auth.js?v=20261231007";
 import { saveScore } from "../api/scores.js?v=20261231007";
 import { invalidateUserCache } from "../api/users.js?v=20261231007";
 import { applyFilters } from "./score-filters.js?v=20261231007";
-import { songHero } from "./song-card.js?v=20261231007";
+import { gaugeHtml, songHero } from "./song-card.js?v=20261231007";
 import { $ } from "../lib/dom.js?v=20261231007";
 import {
   COOL_PERFECT,
@@ -67,7 +67,7 @@ function renderManualRank(targetSelector, score, medalCode, labelPrefix) {
     numericScore = Math.max(0, Number(score) || 0),
     code = String(medalCode || "none").toLowerCase();
   if (numericScore <= 0 && code === "none") {
-    el.className = "rank-text rank-badge is-empty";
+    el.className = "rank-badge is-empty";
     el.replaceChildren(document.createTextNode("－"));
     el.setAttribute("aria-label", `${labelPrefix} －`);
     el.title = `${labelPrefix} －`;
@@ -78,7 +78,7 @@ function renderManualRank(targetSelector, score, medalCode, labelPrefix) {
   img.src = rankImageUrl(value);
   img.alt = "";
   img.decoding = "async";
-  el.className = "rank-text rank-badge";
+  el.className = "rank-badge";
   el.replaceChildren(img);
   el.setAttribute("aria-label", `${labelPrefix} ${value}`);
   el.title = `${labelPrefix} ${value}`;
@@ -96,6 +96,7 @@ function updateRankPreview() {
     });
   renderManualRank("#manualHistoryRank", historyScore, historyMedal, "歴代ランク");
   renderManualRank("#manualRank", currentScore, currentMedal, "今作ランク");
+  $("#manualGauge").innerHTML = gaugeHtml({ score: currentScore, code: currentMedal });
   updateCoolPerfectPreview();
   const output = $("#manualPopClass");
   if (!selectedSong) {
@@ -103,6 +104,20 @@ function updateRankPreview() {
     return;
   }
   output.textContent = songPopClass(selectedSong, currentScore, status).toFixed(2);
+}
+
+// The 今作 medals start open because they change most often; the 歴代 ones open on demand.
+function showPicker(selector, open) {
+  $(selector).hidden = !open;
+  $(selector === "#medalPicker" ? "#medalPickerButton" : "#currentMedalPickerButton").setAttribute(
+    "aria-expanded",
+    String(open),
+  );
+}
+
+function markPicked(selector, code) {
+  for (const button of $(selector).children)
+    button.setAttribute("aria-pressed", String((button.dataset.medal || button.dataset.currentMedal) === code));
 }
 
 async function openScoreEditor(button) {
@@ -114,15 +129,6 @@ async function openScoreEditor(button) {
   if (!row) return;
   selectedSong = row;
   $("#manualHero").innerHTML = songHero(row);
-  $("#manualArtist").textContent = row.artist || "－";
-  $("#manualArtist").title = row.artist || "";
-  $("#manualArtist").hidden = false;
-  $("#manualVersion").textContent = row.version_name || "未設定";
-  $("#manualVersion").title = row.version_name || "未設定";
-  $("#manualVersion").hidden = false;
-  $("#manualWikiDifficulty").textContent = row.wiki_difficulty_text || "未設定";
-  $("#manualWikiDifficulty").title = row.wiki_difficulty_text || "未設定";
-  $("#manualWikiDifficulty").hidden = false;
   setHistoryInput(row);
   $("#historyScoreGuide").textContent = "選択中のゲームバージョンのスコアが上回る場合は同じ値を表示します";
   $("#manualScoreInput").value = row.version_score || 0;
@@ -131,7 +137,8 @@ async function openScoreEditor(button) {
   chooseCurrentMedal(displayRow.current_medal_code || "none", displayRow.current_clear_status, false);
   updateRankPreview();
   $("#manualError").textContent = "";
-  $("#manualDialog h2").textContent = "登録スコアを編集";
+  showPicker("#medalPicker", false);
+  showPicker("#currentMedalPicker", true);
   $("#manualDialog").showModal();
 }
 
@@ -148,7 +155,8 @@ function chooseMedal(code, mirror = true) {
   label.hidden = Boolean(info.url);
   button.title = info.label;
   button.setAttribute("aria-label", info.label);
-  $("#medalPicker").hidden = true;
+  markPicked("#medalPicker", code);
+  showPicker("#medalPicker", false);
   if (mirror && selectedSong?.version_is_current && state.selectedGameVersion?.is_current)
     chooseCurrentMedal(code, "unplayed", false);
   updateRankPreview();
@@ -170,8 +178,7 @@ function chooseCurrentMedal(code, status = "unplayed", mirror = true) {
   label.hidden = Boolean(info.url);
   button.title = info.label;
   button.setAttribute("aria-label", info.label);
-  button.setAttribute("aria-expanded", "false");
-  $("#currentMedalPicker").hidden = true;
+  markPicked("#currentMedalPicker", selected);
   if (mirror && selectedSong?.version_is_current && state.selectedGameVersion?.is_current) chooseMedal(selected, false);
   updateRankPreview();
 }
@@ -253,10 +260,8 @@ export function initScoreEditor() {
   });
   $("#currentMedalPicker").innerHTML = medalPickerHtml("current-medal");
   $("#currentMedalPickerButton").addEventListener("click", () => {
-    const picker = $("#currentMedalPicker");
-    picker.hidden = !picker.hidden;
-    $("#currentMedalPickerButton").setAttribute("aria-expanded", String(!picker.hidden));
-    $("#medalPicker").hidden = true;
+    showPicker("#currentMedalPicker", $("#currentMedalPicker").hidden);
+    showPicker("#medalPicker", false);
   });
   $("#currentMedalPicker").addEventListener("click", (event) => {
     const b = event.target.closest("[data-current-medal]");
@@ -265,9 +270,7 @@ export function initScoreEditor() {
   chooseCurrentMedal("none");
   $("#medalPicker").innerHTML = medalPickerHtml("medal");
   $("#medalPickerButton").addEventListener("click", () => {
-    $("#medalPicker").hidden = !$("#medalPicker").hidden;
-    $("#currentMedalPicker").hidden = true;
-    $("#currentMedalPickerButton").setAttribute("aria-expanded", "false");
+    showPicker("#medalPicker", $("#medalPicker").hidden);
   });
   $("#medalPicker").addEventListener("click", (event) => {
     const button = event.target.closest("[data-medal]");

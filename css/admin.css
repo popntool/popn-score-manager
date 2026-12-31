@@ -487,9 +487,6 @@ html[data-theme="dark"] #adminPanel .admin-actions .danger-button {
 }
 
 @media (max-width: 560px) {
-  #adminEditDialog form {
-    padding: 16px;
-  }
   #adminEditFields .master-levels {
     gap: 5px;
   }

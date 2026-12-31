@@ -1,39 +1,24 @@
-  <dialog id="manualDialog">
+  <dialog id="manualDialog" class="psm-child-dialog">
 <form id="manualForm" method="dialog">
-<button class="dialog-close" type="button" data-dialog-close aria-label="閉じる">×</button>
-<h2>登録スコアを編集</h2>
+<div class="account-dialog-header"><h2>スコアを編集</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div>
 <div id="manualHero"></div>
-<div class="manual-meta" aria-label="曲情報">
-  <div class="manual-meta-row"><strong>アーティスト</strong><span id="manualArtist" class="manual-meta-value" hidden></span></div>
-  <div class="manual-meta-row"><strong>カテゴリ</strong><span id="manualVersion" class="manual-meta-value" hidden></span></div>
-  <div class="manual-meta-row"><strong>Wiki難易度</strong><span id="manualWikiDifficulty" class="manual-meta-value" hidden></span></div>
-</div>
 <input name="song_id" type="hidden">
-<div class="manual-score-sections">
-<section class="manual-score-section">
-<h3>歴代</h3>
-<div class="manual-score-grid">
-<label class="score-row-medal"><input name="medal_code" type="hidden" value="none" required><button id="medalPickerButton" class="medal-picker-button" type="button" aria-label="歴代メダルを選択"><img alt=""><span>－</span></button></label>
-<label class="auto-field score-row-history-rank"><i id="manualHistoryRank" class="rank-text rank-badge" role="img" aria-label="歴代ランク －">－</i></label>
-<label class="history-score-input score-row-history"><input id="manualHistoryScore" name="history_score" aria-label="歴代スコア" type="number" min="0" max="100000" placeholder="未入力"><small id="historyScoreGuide">今作が上回る場合は同じ値を表示</small></label>
+<div class="song-records">
+<div class="song-record"><span>歴代</span>
+<input name="medal_code" type="hidden" value="none" required><button id="medalPickerButton" class="medal-picker-button" type="button" aria-label="歴代メダルを選択" aria-expanded="false" aria-controls="medalPicker"><img alt=""><span>－</span></button>
+<i id="manualHistoryRank" class="rank-badge" role="img" aria-label="歴代ランク －">－</i>
+<input id="manualHistoryScore" name="history_score" aria-label="歴代スコア" aria-describedby="historyScoreGuide" type="number" inputmode="numeric" min="0" max="100000" placeholder="0"><small id="historyScoreGuide" class="visually-hidden"></small>
 </div>
-<div id="medalPicker" class="medal-picker" hidden></div>
-</section>
-<section class="manual-score-section">
-<h3>今作</h3>
-<div class="manual-score-grid">
-<label class="current-clear-status score-row-clear"><input id="manualCurrentClearStatus" name="current_clear_status" type="hidden" value="unplayed"><input id="manualCurrentMedal" name="current_medal_code" type="hidden" value="none"><button id="currentMedalPickerButton" class="medal-picker-button" type="button" aria-label="今作メダルを選択" aria-expanded="false"><img alt="" hidden><span>－</span></button></label>
-<label class="auto-field score-row-rank"><i id="manualRank" class="rank-text rank-badge" role="img" aria-label="今作ランク E"><img src="./assets/ranks/e.png" alt=""></i></label>
-<label class="score-row-current"><input id="manualScoreInput" name="version_score" aria-label="今作スコア" type="number" min="0" max="100000" required></label>
+<div id="medalPicker" class="medal-picker" role="group" aria-label="歴代メダル" hidden></div>
+<div class="song-record is-current"><span>今作</span>
+<input id="manualCurrentClearStatus" name="current_clear_status" type="hidden" value="unplayed"><input id="manualCurrentMedal" name="current_medal_code" type="hidden" value="none"><button id="currentMedalPickerButton" class="medal-picker-button" type="button" aria-label="今作メダルを選択" aria-expanded="true" aria-controls="currentMedalPicker"><img alt="" hidden><span>－</span></button>
+<i id="manualRank" class="rank-badge" role="img" aria-label="今作ランク －">－</i>
+<input id="manualScoreInput" name="version_score" aria-label="今作スコア" type="number" inputmode="numeric" min="0" max="100000" required>
 </div>
-<div id="currentMedalPicker" class="medal-picker" hidden></div>
-</section>
+<div class="song-record-foot"><span class="card-psr">PSR <b id="manualPopClass">0.00</b></span><div id="manualGauge"></div></div>
 </div>
-<div class="manual-summary-grid">
-<label class="auto-field score-row-popclass">PSR<output id="manualPopClass" class="manual-popclass">0.00</output></label>
-</div>
-<p id="manualError" class="error">
-</p>
+<div id="currentMedalPicker" class="medal-picker" role="group" aria-label="今作メダル"></div>
+<p id="manualError" class="error"></p>
 <div class="dialog-actions">
 <button class="sub-button" type="button" data-dialog-close>キャンセル</button>
 <button class="main-button" type="submit">保存</button>
@@ -68,8 +53,8 @@
   </dialog>
   <dialog id="rivalListDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>ライバル一覧 <small id="rivalCount">0/10人</small></h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div id="rivalListContent" class="rival-list"></div></dialog>
 <dialog id="visibilityDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>公開情報</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><form id="visibilityForm"><section class="mypage-section"><h3>ポプともID</h3><label>ポプともID（12桁）<input id="poptomoIdInput" name="poptomo_id" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="123456789012"></label><label class="check-row"><input id="poptomoPublicInput" name="poptomo_public" type="checkbox">ポプともIDを公開する</label></section><section class="mypage-section"><h3>公開する項目</h3><label class="check-row"><input type="checkbox" name="highest_clear_public">最高クリア難度</label><label class="check-row"><input type="checkbox" name="popn_class_public">ポップンクラス</label><label class="check-row"><input type="checkbox" name="psr_public">PSR</label><h3>ライバル向け公開</h3><p>自分をライバル登録したユーザーにのみ表示します。</p><label class="check-row"><input type="checkbox" name="rival_scores_public">スコアを公開</label><label class="check-row"><input type="checkbox" name="rival_medals_public">メダルを公開</label></section><button class="main-button" type="submit">公開設定を保存</button><p class="error" aria-live="polite"></p></form></dialog>
-<dialog id="songDetailDialog" class="menu-dialog"><button class="dialog-close" type="button" data-dialog-close>×</button><h2 id="songDetailTitle">曲の詳細</h2><div id="songDetailHero"></div><button id="songDetailEdit" class="main-button" type="button">スコアを編集</button><h3 class="song-detail-heading">ライバルとの比較</h3><div id="songDetailContent"></div></dialog>
-<dialog id="songRequestDialog"><form id="songRequestForm" method="dialog"><button class="dialog-close" type="button" data-dialog-close>×</button><h2>曲の登録依頼</h2><div class="form-grid"><label>ジャンル名<input name="genre" required maxlength="100"></label><label>曲名<input name="title" required maxlength="200"></label></div><label>アーティスト<input name="artist" required maxlength="200"></label><fieldset class="request-levels"><legend>譜面・レベル（1つ以上入力）</legend><label class="light">LIGHT<input name="light_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="normal">NORMAL<input name="normal_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="hyper">HYPER<input name="hyper_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="ex">EX<input name="ex_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label></fieldset><label>補足<textarea name="note" maxlength="1000"></textarea></label><p class="error"></p><div class="dialog-actions"><button class="sub-button" type="button" data-dialog-close>キャンセル</button><button class="main-button" type="submit">送信</button></div></form></dialog>
+<dialog id="songDetailDialog" class="psm-child-dialog"><div class="account-dialog-header"><h2 id="songDetailTitle">曲の詳細</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div><div id="songDetailHero"></div><button id="songDetailEdit" class="main-button" type="button">スコアを編集</button><h3 class="song-detail-heading">ライバルとの比較</h3><div id="songDetailContent"></div></dialog>
+<dialog id="songRequestDialog" class="psm-child-dialog"><form id="songRequestForm" method="dialog"><div class="account-dialog-header"><h2>曲の登録依頼</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div><div class="form-grid"><label>ジャンル名<input name="genre" required maxlength="100"></label><label>曲名<input name="title" required maxlength="200"></label></div><label>アーティスト<input name="artist" required maxlength="200"></label><fieldset class="request-levels"><legend>譜面・レベル（1つ以上入力）</legend><label class="light">LIGHT<input name="light_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="normal">NORMAL<input name="normal_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="hyper">HYPER<input name="hyper_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label><label class="ex">EX<input name="ex_level" type="number" min="1" max="50" inputmode="numeric" placeholder="任意"></label></fieldset><label>補足<textarea name="note" maxlength="1000"></textarea></label><p class="error"></p><div class="dialog-actions"><button class="sub-button" type="button" data-dialog-close>キャンセル</button><button class="main-button" type="submit">送信</button></div></form></dialog>
   <dialog id="averageScoreDialog" class="menu-dialog average-score-dialog psm-child-dialog" aria-labelledby="averageScoreTitle">
     <div class="account-dialog-header"><h2 id="averageScoreTitle">レベル別平均スコア</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
     <div class="average-score-body">
@@ -139,27 +124,19 @@
 </form></dialog>
   <dialog id="feedbackDialog" class="psm-child-dialog"><form id="feedbackForm" method="dialog"><div class="account-dialog-header"><h2>要望・不具合</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><label>種類<select name="category"><option value="request">要望</option><option value="bug">不具合</option></select></label><div class="form-grid"><label>機種名（任意）<input name="device_name" maxlength="100" placeholder="例：iPhone 16"></label><label>ブラウザ名（任意）<input name="browser_name" maxlength="100" placeholder="例：Safari"></label></div><label>内容<textarea name="message" required maxlength="3000"></textarea></label><p class="error"></p><div class="dialog-actions"><button class="sub-button" type="button" data-dialog-close>閉じる</button><button class="main-button" type="submit">送信</button></div><section class="feedback-history"><h3>送信履歴</h3><div id="feedbackHistory"></div></section></form></dialog>
   <div id="adminDialogMount"></div>
-  <dialog id="syncUpdateDialog" class="sync-update-dialog" hidden aria-labelledby="syncUpdateTitle">
-    <div class="sync-update-modal">
-      <button class="dialog-close sync-update-close" type="button" data-dialog-close aria-label="閉じる">×</button>
-      <header class="sync-update-head">
-        <div class="sync-update-title-row"><h2 id="syncUpdateTitle">同期完了</h2><span id="syncUpdateCount" class="sync-update-count">0件更新</span></div>
-        <p>登録済みの譜面で更新された情報です。</p>
-      </header>
-      <div id="syncUpdateList" class="sync-update-list"></div>
-      <div class="sync-update-actions"><button id="syncUpdateCloseButton" class="main-button" type="button">閉じる</button></div>
-    </div>
+  <dialog id="syncUpdateDialog" class="sync-update-dialog psm-child-dialog" hidden aria-labelledby="syncUpdateTitle">
+    <div class="account-dialog-header"><h2 id="syncUpdateTitle">同期完了</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div>
+    <p class="sync-update-lead"><strong id="syncUpdateCount" class="sync-update-count">0件更新</strong>登録済みの譜面で更新された情報です。</p>
+    <div id="syncUpdateList" class="sync-update-list"></div>
+    <div class="dialog-actions"><button id="syncUpdateCloseButton" class="main-button" type="button">閉じる</button></div>
   </dialog>
-  <dialog id="syncFailureDialog" class="sync-failure-dialog" aria-labelledby="syncFailureTitle">
-    <div class="sync-failure-modal">
-      <button class="dialog-close" type="button" data-dialog-close aria-label="閉じる">×</button>
-      <h2 id="syncFailureTitle">保存できなかった譜面</h2>
-      <p id="syncFailureSummary" class="sync-failure-summary"></p>
-      <p class="sync-failure-help">下の譜面だけ保存に失敗しています。内容を確認したあと、時間をおいて再同期してください。</p>
-      <div id="syncFailureList" class="sync-failure-list"></div>
-      <div class="dialog-actions"><button class="main-button" type="button" data-dialog-close>閉じる</button></div>
-    </div>
+  <dialog id="syncFailureDialog" class="sync-failure-dialog psm-child-dialog" aria-labelledby="syncFailureTitle">
+    <div class="account-dialog-header"><h2 id="syncFailureTitle">保存できなかった譜面</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div>
+    <p id="syncFailureSummary" class="sync-failure-summary"></p>
+    <p class="sync-failure-help">下の譜面だけ保存に失敗しています。内容を確認したあと、時間をおいて再同期してください。</p>
+    <div id="syncFailureList" class="sync-failure-list"></div>
+    <div class="dialog-actions"><button class="main-button" type="button" data-dialog-close>閉じる</button></div>
   </dialog>
-  <dialog id="noticeDialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="閉じる">×</button><h2>お知らせ</h2><p id="noticeMessage"></p><div class="dialog-actions"><button class="main-button" value="ok">閉じる</button></div></form></dialog>
-  <dialog id="confirmDialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="閉じる">×</button><h2>確認</h2><p id="confirmMessage"></p><div class="dialog-actions"><button class="sub-button" value="cancel">キャンセル</button><button class="main-button" value="ok">実行</button></div></form></dialog>
-  <dialog id="promptDialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="閉じる">×</button><h2 id="promptTitle">入力</h2><label><span id="promptLabel"></span><input id="promptInput" type="text"></label><div class="dialog-actions"><button class="sub-button" value="cancel">キャンセル</button><button class="main-button" value="ok">決定</button></div></form></dialog>
+  <dialog id="noticeDialog" class="message-dialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="閉じる">×</button><h2>お知らせ</h2><p id="noticeMessage"></p><div class="dialog-actions"><button class="main-button" value="ok">閉じる</button></div></form></dialog>
+  <dialog id="confirmDialog" class="message-dialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="閉じる">×</button><h2>確認</h2><p id="confirmMessage"></p><div class="dialog-actions"><button class="sub-button" value="cancel">キャンセル</button><button class="main-button" value="ok">実行</button></div></form></dialog>
+  <dialog id="promptDialog" class="message-dialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="閉じる">×</button><h2 id="promptTitle">入力</h2><label><span id="promptLabel"></span><input id="promptInput" type="text"></label><div class="dialog-actions"><button class="sub-button" value="cancel">キャンセル</button><button class="main-button" value="ok">決定</button></div></form></dialog>

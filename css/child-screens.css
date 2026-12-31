@@ -31,51 +31,8 @@
   font-size: 0.7rem;
 }
 
-/* Song request: keep every descendant inside the dialog's inner width. */
-#songRequestDialog {
-  box-sizing: border-box;
-  width: min(520px, calc(100% - 24px));
-  max-width: calc(100% - 24px);
-  max-height: calc(100dvh - 24px);
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-#songRequestDialog #songRequestForm {
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+#songRequestForm input {
   width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  gap: 12px;
-  padding: 20px;
-}
-#songRequestForm > *,
-#songRequestForm .form-grid > label,
-#songRequestForm .request-levels > label {
-  box-sizing: border-box;
-  min-width: 0;
-  max-width: 100%;
-}
-#songRequestForm .form-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-width: 0;
-  gap: 10px;
-}
-#songRequestForm :is(input, textarea) {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-#songRequestForm .dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  min-width: 0;
-}
-#songRequestForm .dialog-actions > button {
-  min-width: 0;
 }
 .request-levels {
   display: grid;
@@ -188,10 +145,9 @@
 }
 .guide-map a {
   display: block;
-  padding: 11px 12px;
-  border: 1px solid var(--line);
+  padding: 12px;
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   font-weight: 700;
   font-size: 0.88rem;
@@ -202,14 +158,11 @@
 }
 .guide-sections {
   display: grid;
-  gap: 12px;
 }
 .guide-sections section {
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  scroll-margin-top: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--header-height);
 }
 .guide-sections h3 {
   margin: 0 0 9px;
@@ -258,33 +211,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: sticky;
-  top: -18px;
-  z-index: 4;
-  min-height: 42px;
-  margin: 0 0 14px;
-  padding: 0 0 12px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-}
-dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) :is(h1, h2) {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  color: var(--text);
-  font-size: 1.2rem;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
-  font-weight: 800;
-}
 dialog.psm-child-dialog :is(.mypage-section, .image-share-section, .feedback-history, .support-dialog-content) {
   min-width: 0;
   margin: 0;
@@ -308,14 +234,6 @@ dialog.psm-child-dialog :is(.mypage-section h3, .image-share-section h3, .feedba
   font-size: 1rem;
   line-height: 1.4;
   font-weight: 800;
-}
-dialog.psm-child-dialog :is(.mypage-section h3, .image-share-section h3, .feedback-history h3)::before {
-  content: "";
-  flex: none;
-  display: block;
-  width: 4px;
-  height: 18px;
-  background: var(--chart-ex);
 }
 dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   margin: 0;
@@ -379,6 +297,7 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   flex: 1;
 }
 #displaySettingsDialog .setting-row > span > strong {
+  color: var(--text);
   display: block;
   font-size: 0.94rem;
   line-height: 1.35;
@@ -396,10 +315,12 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   min-width: 0;
   min-height: 40px;
 }
-#bannerRequestDialog form,
-#feedbackDialog form {
-  display: grid;
-  gap: 12px;
+/* The sent messages follow the form, so its buttons do not stick to the bottom. */
+dialog #feedbackForm .dialog-actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 #bannerRequestDialog form > label,
 #feedbackDialog form > label {
@@ -453,10 +374,6 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
 }
 
 @media (max-width: 560px) {
-  #songRequestDialog #songRequestForm {
-    padding: 16px;
-    gap: 11px;
-  }
   #songRequestForm .form-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -464,14 +381,5 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   #songRequestForm .request-levels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
-  }
-  #songRequestForm .dialog-actions > button {
-    flex: 1;
-  }
-}
-
-@media (max-width: 420px) {
-  .guide-sections section {
-    padding: 13px;
   }
 }
