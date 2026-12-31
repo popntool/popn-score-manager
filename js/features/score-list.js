@@ -1,19 +1,19 @@
-import { songCard } from "./song-card.js?v=20261231013";
-import { compareCharts } from "../lib/charts.js?v=20261231013";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231013";
+import { songCard } from "./song-card.js?v=20261231014";
+import { compareCharts } from "../lib/charts.js?v=20261231014";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231014";
 import {
   COOL_PERFECT,
   canonicalMedalCode,
   clearCounts,
-  clearStatusFromMedal,
+  clearGroups,
   currentMedalCode,
   isCoolPerfect,
   isNoPlay,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231013";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231013";
-import { state } from "../state.js?v=20261231013";
+} from "../lib/medals.js?v=20261231014";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231014";
+import { state } from "../state.js?v=20261231014";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.
@@ -138,31 +138,9 @@ export function initPsrTabs() {
   });
 }
 
-// The five groups of the folded medal bar.
-// Groups with no charts are left out of the bar.
-const CLEAR_GROUPS = [
-  ["cool-perfect", "COOL", ["cool_perfect"]],
-  ["perfect", "PERFECT", ["perfect"]],
-  ["full-combo", "FC", ["full_combo"]],
-  ["clear", "CLEAR", ["clear"]],
-  ["easy", "EASY", ["easy", "long_off"]],
-  ["failed", "FAILED", ["failed"]],
-];
-
+// The folded medal bar.
 function renderMedalBar(rows) {
-  const counts = {};
-  for (const row of rows) {
-    if (isNoPlay(row)) continue;
-    const code = canonicalMedalCode(row.medal_code);
-    if (code === "none" && !isCoolPerfect(row.score)) continue;
-    const status = isCoolPerfect(row.score) ? "cool_perfect" : clearStatusFromMedal(code);
-    counts[status] = (counts[status] || 0) + 1;
-  }
-  const groups = CLEAR_GROUPS.map(([key, label, statuses]) => ({
-    key,
-    label,
-    count: statuses.reduce((sum, status) => sum + (counts[status] || 0), 0),
-  })).filter(({ count }) => count);
+  const groups = clearGroups(rows);
   document.querySelector("#medalBarButton").innerHTML =
     `<span class="medal-bar-line">${groups.map(({ key, count }) => `<i class="${key}" style="flex-grow:${count}"></i>`).join("")}</span><span class="medal-bar-counts${groups.length < 5 ? " is-few" : ""}">${groups.map(({ key, label, count }) => `<span class="${key}">${label} <b>${count.toLocaleString("ja-JP")}</b></span>`).join("") || "メダルの記録はありません"}</span>`;
 }

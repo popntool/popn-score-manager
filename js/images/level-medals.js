@@ -1,146 +1,118 @@
 import {
-  INK,
-  LINE,
-  MUTED,
-  PANEL,
-  canvas,
-  containTrimmedSharp,
-  drawBanner,
+  FOOTER_H,
+  GAP,
+  HEADER_H,
+  PAD,
+  createCanvas,
+  drawBannerRow,
+  drawClearBar,
+  drawClearLegend,
+  drawFooter,
+  drawHeader,
   drawMedal,
+  drawMedalIcon,
   escFile,
-  footer,
-  header,
+  isUnplayed,
   jpegBlob,
-  loadImage,
   preload,
+  recordUrls,
   shareBlob,
   text,
-} from "./common.js?v=20261231013";
-import { roundedRect } from "../lib/canvas.js?v=20261231013";
-import { compareCharts } from "../lib/charts.js?v=20261231013";
-import { clearCounts, medalStats } from "../lib/medals.js?v=20261231013";
+  theme,
+} from "./common.js?v=20261231014";
+import { CHART_COLORS, compareCharts } from "../lib/charts.js?v=20261231014";
+import { clearCounts, clearGroups, medalStats } from "../lib/medals.js?v=20261231014";
 
-async function drawMedalSummary(ctx, rows, x, y, w, h) {
-  const items = medalStats(rows),
-    cellW = w / items.length;
-  roundedRect(ctx, x, y, w, h, 8, PANEL, LINE, 2);
-  for (let i = 1; i < items.length; i++) {
-    ctx.strokeStyle = "#e6dfc7";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x + i * cellW, y);
-    ctx.lineTo(x + i * cellW, y + h);
-    ctx.stroke();
-  }
-  for (let i = 0; i < items.length; i++) {
-    const item = items[i],
-      center = x + i * cellW + cellW / 2;
-    if (item.type === "dash") text(ctx, "－", center, y + 19, 18, 800, MUTED, "center");
-    else if (item.type === "no-play") {
-      text(ctx, "NO", center, y + 14, 8, 800, MUTED, "center");
-      text(ctx, "PLAY", center, y + 24, 8, 800, MUTED, "center");
-    } else {
-      const img = await loadImage(item.url);
-      if (img) containTrimmedSharp(ctx, img, center - 16, y + 5, 32, 32);
-    }
-    text(ctx, item.count.toLocaleString("ja-JP"), center, y + h - 12, 12, 900, INK, "center");
-  }
-}
+const COLUMNS = 4,
+  LABEL_W = 64,
+  TILE_W = 276,
+  TILE_H = 58,
+  SUMMARY_H = 128,
+  GROUP_GAP = 10;
 
-async function drawLevelTile(ctx, row, x, y, w, h) {
-  roundedRect(ctx, x, y, w, h, 7, PANEL, LINE, 2);
-  const medalSize = Math.min(34, h - 10),
-    medalArea = 52;
-  await drawBanner(ctx, row, x + 5, y + 5, w - medalArea - 10, h - 10);
-  await drawMedal(ctx, row, x + w - medalArea + (medalArea - medalSize) / 2 - 2, y + (h - medalSize) / 2, medalSize);
-}
+const best = (row) => ({ score: Number(row.score) || 0, code: row.medal_code });
+const wikiValue = (row) =>
+  row.wiki_difficulty_value == null || !Number.isFinite(Number(row.wiki_difficulty_value))
+    ? null
+    : Number(row.wiki_difficulty_value);
+const wikiLabel = (value) => `${value < 0 ? "-" : "+"}${(Math.round(Math.abs(value) * 10) / 10).toFixed(1)}`;
 
-function wikiDifficultyValue(row) {
-  const value = Number(row?.wiki_difficulty_value);
-  return Number.isFinite(value) ? value : null;
-}
-
-function wikiDifficultyBand(value) {
-  const sign = value < 0 ? "-" : "+",
-    rounded = Math.round(Math.abs(value) * 10) / 10;
-  return `${sign}${rounded.toFixed(1)}`;
-}
-
-function wikiDifficultyGroups(rows) {
+function wikiGroups(rows) {
   const groups = [];
   for (const row of rows) {
-    const label = wikiDifficultyBand(wikiDifficultyValue(row)),
-      last = groups[groups.length - 1];
-    if (last && last.label === label) last.items.push(row);
+    const label = wikiLabel(wikiValue(row)),
+      last = groups.at(-1);
+    if (last?.label === label) last.items.push(row);
     else groups.push({ label, items: [row] });
   }
   return groups;
 }
 
-function drawWikiDifficultyBand(ctx, label, x, y, w, h) {
-  roundedRect(ctx, x, y, w, h, 8, "#f4f6fb", LINE, 2);
-  text(ctx, label, x + w / 2, y + h / 2, 15, 900, INK, "center");
+// The banner with the chart's colour on its left and the all-time medal on its right.
+async function drawTile(ctx, row, x, y) {
+  await drawBannerRow(ctx, row, x, y, TILE_W, TILE_H, { x: 10, y: 4, w: 210, h: 50 });
+  ctx.fillStyle = CHART_COLORS[row.chart] || theme().line;
+  ctx.fillRect(x, y, 5, TILE_H);
+  const record = best(row);
+  if (isUnplayed(record)) await drawMedalIcon(ctx, { type: "no-play" }, x + 248, y + TILE_H / 2, 36);
+  else await drawMedal(ctx, record, x + 230, y + TILE_H / 2 - 18, 36);
 }
 
 export async function shareLevelMedalImage(rows, level, username) {
   const target = rows
-    .filter((row) => Number(row.level) === Number(level) && wikiDifficultyValue(row) !== null)
+    .filter((row) => Number(row.level) === Number(level) && wikiValue(row) !== null)
     .sort(
       (a, b) =>
-        wikiDifficultyValue(b) - wikiDifficultyValue(a) ||
+        wikiValue(b) - wikiValue(a) ||
         String(a.title || "").localeCompare(String(b.title || ""), "ja") ||
         compareCharts(a, b),
     );
   if (!target.length) throw new Error(`Lv.${level} にWiki難易度が登録された譜面がありません。`);
-  const groups = wikiDifficultyGroups(target),
-    stats = medalStats(target),
-    legendUrls = stats.filter((item) => item.url).map((item) => item.url);
-  await preload(target, legendUrls);
-  const width = 900,
-    pad = 18,
-    gap = 6,
-    cols = 4,
-    labelW = 58,
-    labelGap = 7,
-    contentW = width - pad * 2 - labelW - labelGap,
-    tileW = (contentW - gap * (cols - 1)) / cols,
-    tileH = 50,
-    groupGap = 7;
-  const { played, cleared } = clearCounts(target),
+  const groups = wikiGroups(target),
+    stats = medalStats(target).filter((item) => item.count);
+  await preload([
+    ...target.flatMap((row) => [row.banner_url, recordUrls(best(row))[0]]),
+    ...stats.map((item) => item.url),
+  ]);
+  const width = LABEL_W + COLUMNS * (TILE_W + GAP) - GAP,
+    groupHeight = ({ items }) => Math.ceil(items.length / COLUMNS) * (TILE_H + GAP) - GAP,
+    height = HEADER_H + SUMMARY_H + groups.reduce((sum, group) => sum + groupHeight(group) + GROUP_GAP, 0) + FOOTER_H,
+    { played, cleared } = clearCounts(target),
     rate = played ? Math.floor((cleared / played) * 10000) / 100 : 0;
-  const summaryY = 91,
-    summaryH = 64,
-    gridY = 163,
-    groupsHeight =
-      groups.reduce((sum, group) => sum + Math.ceil(group.items.length / cols) * (tileH + gap) - gap + groupGap, 0) -
-      groupGap,
-    height = gridY + groupsHeight + 31;
-  const [c, ctx] = canvas(width, height);
-  header(ctx, `Lv.${level} メダル一覧`, `Wiki難易度順　クリア率 ${rate.toFixed(2)}%`, username, width);
-  await drawMedalSummary(ctx, target, pad, summaryY, width - pad * 2, summaryH);
-  let y = gridY;
+  const [canvas, ctx] = await createCanvas(width, height, 1.5);
+  drawHeader(ctx, width, {
+    title: `レベル${level} 歴代メダル`,
+    note: `${username || "PLAYER"}　Wiki難易度順`,
+    figures: [
+      ["譜面数", String(target.length)],
+      ["クリア率", `${rate.toFixed(2)}%`],
+    ],
+  });
+  const medals = clearGroups(target);
+  drawClearBar(ctx, medals, PAD, HEADER_H, width - PAD * 2, 12, target.length);
+  drawClearLegend(ctx, medals, PAD, HEADER_H + 31);
+  const cell = (width - PAD * 2) / Math.max(stats.length, 10);
+  for (let i = 0; i < stats.length; i++) {
+    const center = PAD + cell * (i + 0.5);
+    await drawMedalIcon(ctx, stats[i], center, HEADER_H + 70, 32);
+    text(ctx, stats[i].count, center, HEADER_H + 100, { size: 16, align: "center", number: true });
+  }
+  let y = HEADER_H + SUMMARY_H;
   for (const group of groups) {
-    const groupRows = Math.ceil(group.items.length / cols),
-      groupH = groupRows * (tileH + gap) - gap;
-    drawWikiDifficultyBand(ctx, group.label, pad, y, labelW, groupH);
-    for (let i = 0; i < group.items.length; i++) {
-      const col = i % cols,
-        row = Math.floor(i / cols);
-      await drawLevelTile(
+    text(ctx, group.label, LABEL_W / 2, y + TILE_H / 2, { size: 20, align: "center", number: true });
+    for (let i = 0; i < group.items.length; i++)
+      await drawTile(
         ctx,
         group.items[i],
-        pad + labelW + labelGap + col * (tileW + gap),
-        y + row * (tileH + gap),
-        tileW,
-        tileH,
+        LABEL_W + (i % COLUMNS) * (TILE_W + GAP),
+        y + Math.floor(i / COLUMNS) * (TILE_H + GAP),
       );
-    }
-    y += groupH + groupGap;
+    y += groupHeight(group) + GROUP_GAP;
   }
-  footer(ctx, width, height);
+  drawFooter(ctx, width, height);
   return shareBlob(
-    await jpegBlob(c),
+    await jpegBlob(canvas),
     `popn_level${level}_${escFile(username)}.jpg`,
-    `pop'n Score Manager Lv.${level} メダル一覧`,
+    `Pop'n Score Manager レベル${level} 歴代メダル`,
   );
 }

@@ -1,20 +1,20 @@
-import { currentUser } from "../api/auth.js?v=20261231013";
+import { currentUser } from "../api/auth.js?v=20261231014";
 import {
   currentChanges,
   deleteUpdateHistory,
   getUpdateHistory,
   listUpdateHistory,
   saveUpdateHistory,
-} from "../api/update-history.js?v=20261231013";
+} from "../api/update-history.js?v=20261231014";
 import {
   HISTORY_IMAGE_PAGE_SIZE,
   downloadHistoryImage,
   renderUpdateHistoryImage,
   shareHistoryImage,
-} from "../images/update-history.js?v=20261231013";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231013";
-import { formatDateTime } from "../lib/format.js?v=20261231013";
-import { state } from "../state.js?v=20261231013";
+} from "../images/update-history.js?v=20261231014";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231014";
+import { formatDateTime } from "../lib/format.js?v=20261231014";
+import { state } from "../state.js?v=20261231014";
 
 // The list and the PNG preview are separate dialogs. Only a saved snapshot is shown in the preview.
 let updateHistoryRows = [],
@@ -53,7 +53,7 @@ async function renderSavedHistoryPage() {
   try {
     const canvas = await renderUpdateHistoryImage(currentUpdateHistory, updateHistoryImagePage);
     currentUpdateCanvas = canvas;
-    img.src = canvas.toDataURL("image/png");
+    img.src = canvas.toDataURL("image/jpeg", 0.9);
     img.hidden = false;
     status.textContent = "";
     $("#updateHistoryImagePage").textContent = `${updateHistoryImagePage + 1} / ${pageCount}`;
