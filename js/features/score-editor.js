@@ -1,9 +1,9 @@
-import { currentUser } from "../api/auth.js?v=20261231006";
-import { saveScore } from "../api/scores.js?v=20261231006";
-import { invalidateUserCache } from "../api/users.js?v=20261231006";
-import { applyFilters } from "./score-filters.js?v=20261231006";
-import { songHero } from "./song-card.js?v=20261231006";
-import { $ } from "../lib/dom.js?v=20261231006";
+import { currentUser } from "../api/auth.js?v=20261231007";
+import { saveScore } from "../api/scores.js?v=20261231007";
+import { invalidateUserCache } from "../api/users.js?v=20261231007";
+import { applyFilters } from "./score-filters.js?v=20261231007";
+import { songHero } from "./song-card.js?v=20261231007";
+import { $ } from "../lib/dom.js?v=20261231007";
 import {
   COOL_PERFECT,
   MEDALS,
@@ -13,10 +13,10 @@ import {
   isCoolPerfect,
   medalFromClearStatus,
   medalInfo,
-} from "../lib/medals.js?v=20261231006";
-import { rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231006";
-import { refreshAuth } from "../session.js?v=20261231006";
-import { state } from "../state.js?v=20261231006";
+} from "../lib/medals.js?v=20261231007";
+import { rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231007";
+import { refreshAuth } from "../session.js?v=20261231007";
+import { state } from "../state.js?v=20261231007";
 
 let selectedSong = null;
 function setHistoryInput(row) {

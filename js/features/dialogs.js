@@ -1,4 +1,4 @@
-import { $ } from "../lib/dom.js?v=20261231006";
+import { $ } from "../lib/dom.js?v=20261231007";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {

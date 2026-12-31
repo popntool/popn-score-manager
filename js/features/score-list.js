@@ -1,6 +1,6 @@
-import { songCard } from "./song-card.js?v=20261231006";
-import { compareCharts } from "../lib/charts.js?v=20261231006";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231006";
+import { songCard } from "./song-card.js?v=20261231007";
+import { compareCharts } from "../lib/charts.js?v=20261231007";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231007";
 import {
   COOL_PERFECT,
   canonicalMedalCode,
@@ -11,8 +11,8 @@ import {
   isNoPlay,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231006";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231006";
+} from "../lib/medals.js?v=20261231007";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231007";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.

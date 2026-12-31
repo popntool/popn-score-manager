@@ -1,7 +1,7 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231006";
-import { escapeHtml } from "../lib/dom.js?v=20261231006";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231006";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231006";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231007";
+import { escapeHtml } from "../lib/dom.js?v=20261231007";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231007";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231007";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
@@ -67,5 +67,5 @@ export const songHero = (row) =>
 export function songRecords(row) {
   const line = (label, record) =>
     `<div class="song-record"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
-  return `<div class="song-records">${line("今作", currentRecord(row))}${line("歴代", historyRecord(row))}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
+  return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row))}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
 }
