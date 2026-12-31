@@ -1,10 +1,10 @@
-import { loadVersions, saveSong, saveVersion, uploadSongBanner } from "../../api/admin.js?v=20261231015";
-import { invalidateUserCache } from "../../api/users.js?v=20261231015";
-import { currentAdminTab, renderAdmin } from "./list.js?v=20261231015";
-import { CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231015";
-import { $, escapeHtml } from "../../lib/dom.js?v=20261231015";
-import { refreshGameVersions } from "../../session.js?v=20261231015";
-import { state } from "../../state.js?v=20261231015";
+import { loadVersions, saveSong, saveVersion, uploadSongBanner } from "../../api/admin.js?v=20261231016";
+import { invalidateUserCache } from "../../api/users.js?v=20261231016";
+import { currentAdminTab, renderAdmin } from "./list.js?v=20261231016";
+import { CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231016";
+import { $, escapeHtml } from "../../lib/dom.js?v=20261231016";
+import { refreshGameVersions } from "../../session.js?v=20261231016";
+import { state } from "../../state.js?v=20261231016";
 
 let adminEdit = null;
 function versionSlug(name) {

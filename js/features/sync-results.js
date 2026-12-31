@@ -1,6 +1,6 @@
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231015";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231015";
-import { currentMedalCode } from "../lib/medals.js?v=20261231015";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231016";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231016";
+import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231016";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";
@@ -44,8 +44,8 @@ export function collectSyncUpdates(before, afterRows) {
       newHistoryMedal = String(row.medal_code || "none");
     const currentScoreChanged = newVersionScore > old.version_score,
       historyScoreChanged = newHistoryScore > old.score,
-      currentMedalChanged = old.current_medal_code !== newCurrentMedal && newCurrentMedal !== "none",
-      historyMedalChanged = old.medal_code !== newHistoryMedal && newHistoryMedal !== "none";
+      currentMedalChanged = !isSameMedal(old.current_medal_code, newCurrentMedal) && newCurrentMedal !== "none",
+      historyMedalChanged = !isSameMedal(old.medal_code, newHistoryMedal) && newHistoryMedal !== "none";
     if (!currentScoreChanged && !historyScoreChanged && !currentMedalChanged && !historyMedalChanged) continue;
     const sortScore = Math.max(
       currentScoreChanged ? newVersionScore : 0,
@@ -89,7 +89,7 @@ function syncUpdateCard(row) {
     historyChanged = row.historyScoreChanged || row.historyMedalChanged;
   const top = !changed
     ? ""
-    : `<span class="card-history">前回 ${isUnplayed(before) ? "<b>－</b>" : `${medalHtml(before)}<b>${before.score}</b>`}</span><b class="sync-update-gain">${row.currentScoreChanged ? `+${gain.toLocaleString("ja-JP")}` : ""}</b>`;
+    : `<span class="card-history">前回 ${isUnplayed(before) ? "<b>－</b>" : `${medalHtml(before)}<b>${before.score}</b>`}</span><b class="sync-update-gain">${row.currentScoreChanged ? `+${gain.toLocaleString("ja-JP")}` : "<small>メダル更新</small>"}</b>`;
   const history = !historyChanged
     ? ""
     : `<div class="sync-update-best"><span>歴代更新</span><span class="card-history">${medalHtml({ score: row.oldHistoryScore, code: row.oldHistoryMedal })}<b>${row.oldHistoryScore}</b>${ARROW}${medalHtml({ score: row.newHistoryScore, code: row.newHistoryMedal })}<b>${row.newHistoryScore}</b></span></div>`;

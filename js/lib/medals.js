@@ -54,6 +54,9 @@ export function canonicalMedalCode(code) {
   return MEDAL_ALIASES[raw] || raw;
 }
 
+// The same medal can be stored under an old and a new code.
+export const isSameMedal = (a, b) => canonicalMedalCode(a) === canonicalMedalCode(b);
+
 export function medalInfo(code) {
   const key = canonicalMedalCode(code),
     medal = MEDALS.find(([value]) => value === key);

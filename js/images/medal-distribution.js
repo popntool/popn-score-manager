@@ -3,8 +3,6 @@ import {
   HEADER_H,
   PAD,
   createCanvas,
-  drawClearBar,
-  drawClearLegend,
   drawFooter,
   drawHeader,
   drawMedalIcon,
@@ -13,16 +11,14 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231015";
-import { canvasToBlob } from "../lib/canvas.js?v=20261231015";
-import { clearGroups, medalStats } from "../lib/medals.js?v=20261231015";
+} from "./common.js?v=20261231016";
+import { canvasToBlob } from "../lib/canvas.js?v=20261231016";
+import { medalStats } from "../lib/medals.js?v=20261231016";
 
 const LEVEL_W = 72,
-  BAR_W = 420,
   TOTAL_W = 76,
-  MEDAL_W = 54,
+  MEDAL_W = 64,
   ROW_H = 38,
-  LEGEND_H = 40,
   HEAD_H = 50;
 
 export async function shareMedalDistributionImage(rows, startLevel, endLevel, username) {
@@ -34,7 +30,7 @@ export async function shareMedalDistributionImage(rows, startLevel, endLevel, us
   const levels = [];
   for (let level = end; level >= start; level--) {
     const items = target.filter((row) => Number(row.level) === level);
-    levels.push({ level, count: items.length, groups: clearGroups(items, true), stats: medalStats(items) });
+    levels.push({ level, count: items.length, stats: medalStats(items) });
   }
   // Medals that nobody holds in this range get no column.
   const columns = medalStats(target)
@@ -43,9 +39,9 @@ export async function shareMedalDistributionImage(rows, startLevel, endLevel, us
   await preload(columns.map((item) => item.url));
 
   const colors = theme(),
-    tableX = LEVEL_W + BAR_W + TOTAL_W,
-    width = tableX + Math.max(columns.length, 6) * MEDAL_W + PAD,
-    top = HEADER_H + LEGEND_H + HEAD_H,
+    tableX = LEVEL_W + TOTAL_W,
+    width = tableX + Math.max(columns.length, 8) * MEDAL_W + PAD,
+    top = HEADER_H + HEAD_H,
     height = top + levels.length * ROW_H + FOOTER_H,
     range = start === end ? `レベル${start}` : `レベル${start}～${end}`;
   const [canvas, ctx] = await createCanvas(width, height, 1.5);
@@ -54,18 +50,16 @@ export async function shareMedalDistributionImage(rows, startLevel, endLevel, us
     note: username || "PLAYER",
     figures: [["譜面数", target.length.toLocaleString("ja-JP")]],
   });
-  drawClearLegend(ctx, clearGroups(target, true), PAD, HEADER_H + LEGEND_H / 2);
-  const headY = HEADER_H + LEGEND_H + HEAD_H / 2;
+  const headY = HEADER_H + HEAD_H / 2;
   text(ctx, "譜面数", tableX - 12, headY, { size: 12, weight: 500, align: "right", color: colors.muted });
   for (let i = 0; i < columns.length; i++)
     await drawMedalIcon(ctx, columns[i], tableX + (i + 0.5) * MEDAL_W, headY, 32);
-  levels.forEach(({ level, count, groups, stats }, rowIndex) => {
+  levels.forEach(({ level, count, stats }, rowIndex) => {
     const y = top + rowIndex * ROW_H,
       middle = y + ROW_H / 2;
     ctx.fillStyle = colors.line;
     ctx.fillRect(0, y, width, 1);
     text(ctx, level, LEVEL_W / 2, middle, { size: 20, align: "center", number: true });
-    if (count) drawClearBar(ctx, groups, LEVEL_W, middle - 8, BAR_W, 16, count);
     text(ctx, count, tableX - 12, middle, { size: 16, align: "right", number: true, color: colors.muted });
     columns.forEach((item, i) => {
       const value = stats[item.index].count;
