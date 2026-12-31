@@ -1,5 +1,6 @@
-import { requireDb } from "./supabase.js?v=20261231018";
-import { bannerExtension } from "../lib/files.js?v=20261231018";
+import { currentUser } from "./auth.js?v=20261231019";
+import { requireDb } from "./supabase.js?v=20261231019";
+import { bannerExtension } from "../lib/files.js?v=20261231019";
 
 export async function submitSongRequest(values) {
   const client = requireDb(),
@@ -35,10 +36,14 @@ export async function submitFeedback(values) {
   if (error) throw error;
 }
 
+// The sender's own reports. The filter is needed because admins may read everyone's rows.
 export async function loadFeedbackHistory() {
+  const user = await currentUser();
+  if (!user) return [];
   const { data, error } = await requireDb()
     .from("feedback_reports")
     .select("id,category,message,device_name,browser_name,status,admin_reply,created_at,updated_at")
+    .eq("user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) throw error;

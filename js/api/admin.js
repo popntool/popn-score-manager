@@ -1,5 +1,5 @@
-import { fetchAllRows, requireDb } from "./supabase.js?v=20261231018";
-import { bannerExtension, downloadBlob } from "../lib/files.js?v=20261231018";
+import { fetchAllRows, requireDb } from "./supabase.js?v=20261231019";
+import { bannerExtension, downloadBlob } from "../lib/files.js?v=20261231019";
 
 let versionNameCache = null;
 export async function versionNames(db) {

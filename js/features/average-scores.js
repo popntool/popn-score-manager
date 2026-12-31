@@ -1,5 +1,5 @@
-import { $ } from "../lib/dom.js?v=20261231018";
-import { state } from "../state.js?v=20261231018";
+import { $ } from "../lib/dom.js?v=20261231019";
+import { state } from "../state.js?v=20261231019";
 
 function fillLevels(select, lowest) {
   select.length = 1;

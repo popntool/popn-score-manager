@@ -1,10 +1,10 @@
-import { loadMyProfile } from "../api/auth.js?v=20261231018";
-import { saveVisibility } from "../api/rivals.js?v=20261231018";
-import { invalidateUserCache } from "../api/users.js?v=20261231018";
-import { openMenuChild } from "./dialogs.js?v=20261231018";
-import { refreshUsers } from "./users.js?v=20261231018";
-import { $ } from "../lib/dom.js?v=20261231018";
-import { state } from "../state.js?v=20261231018";
+import { loadMyProfile } from "../api/auth.js?v=20261231019";
+import { saveVisibility } from "../api/rivals.js?v=20261231019";
+import { invalidateUserCache } from "../api/users.js?v=20261231019";
+import { openMenuChild } from "./dialogs.js?v=20261231019";
+import { refreshUsers } from "./users.js?v=20261231019";
+import { $ } from "../lib/dom.js?v=20261231019";
+import { state } from "../state.js?v=20261231019";
 
 export function initVisibility() {
   $("#visibilityButton").addEventListener("click", async () => {
