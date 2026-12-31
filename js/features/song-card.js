@@ -1,7 +1,7 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231010";
-import { escapeHtml } from "../lib/dom.js?v=20261231010";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231010";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231010";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231011";
+import { escapeHtml } from "../lib/dom.js?v=20261231011";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231011";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231011";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
@@ -42,8 +42,9 @@ export function gaugeHtml(record) {
   return `<div class="card-gauge${to ? "" : " is-top"}"><span class="gauge-line"><b>${from}</b><i><span style="width:${percent}%"></span></i><b>${to || ""}</b></span><span class="gauge-note">${note}</span></div>`;
 }
 
-export const cardFoot = (row) =>
-  `<div class="card-foot">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><h2 class="card-title">${escapeHtml(row.title)}</h2></div>${gaugeHtml(currentRecord(row))}</div>`;
+// `side` is what stands to the right of the names.
+export const cardFoot = (row, side = gaugeHtml(currentRecord(row))) =>
+  `<div class="card-foot">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><h2 class="card-title">${escapeHtml(row.title)}</h2></div>${side}</div>`;
 
 export function songCard(row) {
   const history = historyRecord(row),

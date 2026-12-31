@@ -1,16 +1,17 @@
-import { currentUser } from "../api/auth.js?v=20261231010";
+import { currentUser } from "../api/auth.js?v=20261231011";
 import {
   comparePsrSnapshot,
   deletePsrSnapshot,
   listPsrSnapshots,
   savePsrSnapshot,
-} from "../api/psr-history.js?v=20261231010";
-import { askConfirm } from "./dialogs.js?v=20261231010";
-import { runImageShare } from "./image-share.js?v=20261231010";
-import { sharePopClassImage } from "../images/psr.js?v=20261231010";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231010";
-import { formatDateTime } from "../lib/format.js?v=20261231010";
-import { state } from "../state.js?v=20261231010";
+} from "../api/psr-history.js?v=20261231011";
+import { askConfirm } from "./dialogs.js?v=20261231011";
+import { runImageShare } from "./image-share.js?v=20261231011";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231011";
+import { sharePopClassImage } from "../images/psr.js?v=20261231011";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231011";
+import { formatDateTime } from "../lib/format.js?v=20261231011";
+import { state } from "../state.js?v=20261231011";
 
 let psrHistoryRows = [];
 async function renderPsrHistory() {
@@ -31,7 +32,94 @@ async function renderPsrHistory() {
   }
 }
 
+const signed = (value, text) => (value > 0 ? `+${text}` : text);
+const isSameChart = (a, b) => (a.song_id || a.master_key) === (b.song_id || b.master_key) && a.chart === b.chart;
+
+// The same row as in the score list: rank on top, and the saved score with its difference in place of the gauge.
+function compareCard(row, rank, before, difference) {
+  const current = currentRecord(row);
+  return `<article class="score-card">
+ ${bannerHtml(row)}
+ <div class="card-record"><div class="card-record-top">${rank}</div>
+ <div class="card-current">${isUnplayed(current) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(current)}${rankHtml(current)}<strong class="card-score">${current.score}</strong>`}</div></div>
+ ${cardFoot(row, `<div class="psr-compare-change"><span>${before}</span>${difference}</div>`)}
+</article>`;
+}
+
+function comparedRow(row, index, oldRows) {
+  const oldIndex = oldRows.findIndex((old) => isSameChart(old, row)),
+    isNew = oldIndex < 0,
+    moved = oldIndex - index;
+  const move = isNew
+    ? '<b class="is-up">NEW</b>'
+    : moved > 0
+      ? `<b class="is-up">↑${moved}</b>`
+      : moved < 0
+        ? `<b class="is-down">↓${-moved}</b>`
+        : "<span>変動なし</span>";
+  const difference =
+    isNew || !row.delta
+      ? `<b>${isNew ? "－" : "±0"}</b>`
+      : `<b class="${row.delta > 0 ? "is-up" : "is-down"}">${signed(row.delta, row.delta.toLocaleString("ja-JP"))}</b>`;
+  return compareCard(
+    row,
+    `<span><b>${index + 1}</b>位</span>${move}`,
+    isNew ? "保存時は対象外" : `保存時 <b>${Number(row.previous.version_score) || 0}</b>`,
+    difference,
+  );
+}
+
+let compareGroup = "current";
+function showCompareGroup(group) {
+  compareGroup = group;
+  for (const tab of document.querySelectorAll("[data-psr-compare-group]")) {
+    const selected = tab.dataset.psrCompareGroup === group;
+    tab.setAttribute("aria-selected", String(selected));
+    $(`#psrCompareGroup-${tab.dataset.psrCompareGroup}`).hidden = !selected;
+  }
+}
+
+function renderComparison(snapshot) {
+  const { current, items, removed } = comparePsrSnapshot(snapshot, state.scores),
+    saved = Number(snapshot.total) || 0,
+    difference = Number((current.total - saved).toFixed(2)),
+    figure = (label, value) => `<span class="player-rating"><small>${label}</small><strong>${value}</strong></span>`;
+  const groups = [
+    ["current", "新曲枠", true],
+    ["other", "旧曲枠", false],
+  ].map(([key, title, isCurrent]) => {
+    const inGroup = (row) => Boolean(row.version_is_current) === isCurrent,
+      oldRows = (snapshot.rows || []).filter(inGroup),
+      rows = items.filter(inGroup),
+      gone = removed.filter(inGroup);
+    const html =
+      (rows.map((row, index) => comparedRow(row, index, oldRows)).join("") ||
+        '<div class="empty">対象曲がありません。</div>') +
+      (gone.length
+        ? `<h3>対象外になった曲</h3>${gone.map((row) => compareCard(row, `<span>保存時 <b>${oldRows.indexOf(row) + 1}</b>位</span>`, "保存時のスコア", "")).join("")}`
+        : "");
+    return { key, title, count: rows.length, html };
+  });
+  $("#psrCompareTitle").textContent = `${formatDateTime(snapshot.created_at)} と比較`;
+  $("#psrCompareContent").innerHTML =
+    `<div class="player-ratings psr-compare-summary">${figure("保存時 PSR", saved.toFixed(2))}${figure("現在 PSR", current.total.toFixed(2))}${figure("差", signed(difference, difference.toFixed(2)))}</div>` +
+    `<div class="psr-tabs" role="tablist" aria-label="対象曲の枠">${groups.map(({ key, title, count }) => `<button type="button" role="tab" id="psrCompareTab-${key}" aria-controls="psrCompareGroup-${key}" data-psr-compare-group="${key}">${title}<span>${count}曲</span></button>`).join("")}</div>` +
+    groups
+      .map(
+        ({ key, html }) =>
+          `<div class="psr-compare-list" role="tabpanel" id="psrCompareGroup-${key}" aria-labelledby="psrCompareTab-${key}">${html}</div>`,
+      )
+      .join("");
+  showCompareGroup("current");
+}
+
 export function initPsrHistory() {
+  $("#psrCompareContent").addEventListener("click", (event) => {
+    const group = event.target.closest("[data-psr-compare-group]")?.dataset.psrCompareGroup;
+    if (!group || group === compareGroup) return;
+    showCompareGroup(group);
+    $("#psrCompareDialog").scrollTop = 0;
+  });
   $("#psrHistoryButton").addEventListener("click", async () => {
     if (!(await currentUser())) {
       alert("ログインしてください。");
@@ -82,35 +170,7 @@ export function initPsrHistory() {
       }
       return;
     }
-    const comparison = comparePsrSnapshot(snapshot, state.scores);
-    $("#psrCompareTitle").textContent = `${formatDateTime(snapshot.created_at)} と現在を比較`;
-    const sign = (n) => (n > 0 ? `+${n.toLocaleString("ja-JP")}` : n.toLocaleString("ja-JP"));
-    $("#psrCompareContent").innerHTML =
-      `<p class="psr-compare-total">保存時 PSR ${Number(snapshot.total).toFixed(2)} → 現在 ${comparison.current.total.toFixed(2)}</p><p class="psr-history-help">↑ 順位上昇　↓ 順位下降　new 新規対象曲。順位は新曲枠・旧曲枠をそれぞれ比較します。</p>` +
-      comparison.items
-        .map((r) => {
-          const isCurrent = r.version_is_current;
-          const oldGroup = (snapshot.rows || []).filter((x) => Boolean(x.version_is_current) === Boolean(isCurrent));
-          const newGroup = comparison.current.rows.filter((x) => Boolean(x.version_is_current) === Boolean(isCurrent));
-          const oldPos = oldGroup.findIndex(
-            (x) => (x.song_id || x.master_key) === (r.song_id || r.master_key) && x.chart === r.chart,
-          );
-          const newPos = newGroup.findIndex(
-            (x) => (x.song_id || x.master_key) === (r.song_id || r.master_key) && x.chart === r.chart,
-          );
-          const movement = oldPos < 0 ? "new" : oldPos > newPos ? "↑" : oldPos < newPos ? "↓" : "→";
-          return `<article class="psr-compare-row"><span class="psr-compare-rank">${isCurrent ? "新" : "旧"} ${newPos + 1}位 <b>${movement}</b></span><span class="psr-compare-name">${escapeHtml(r.title)} <small>${escapeHtml(r.chart)} Lv.${Number(r.level)}</small></span><span class="psr-compare-score">${r.previous ? `${Number(r.previous.version_score || 0).toLocaleString("ja-JP")} → ` : "new → "}${Number(r.version_score || 0).toLocaleString("ja-JP")}<small>${r.delta === null ? "新規" : sign(r.delta)}</small></span></article>`;
-        })
-        .join("") +
-      (comparison.removed.length
-        ? `<h3>対象外になった曲</h3>` +
-          comparison.removed
-            .map(
-              (r) =>
-                `<p>${escapeHtml(r.title)} / ${escapeHtml(r.chart)}（保存時 ${Number(r.version_score || 0).toLocaleString("ja-JP")}）</p>`,
-            )
-            .join("")
-        : "");
+    renderComparison(snapshot);
     $("#psrHistoryDialog").close();
     $("#psrCompareDialog").showModal();
   });

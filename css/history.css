@@ -1,8 +1,7 @@
 /* PSR history, update history and average scores. */
 
 /* PSR history. */
-#psrHistoryDialog .psr-history-help,
-#psrCompareDialog .psr-history-help {
+#psrHistoryDialog .psr-history-help {
   margin: 0 0 14px;
   color: var(--muted);
   font-size: 0.86rem;
@@ -82,42 +81,44 @@
 .psr-history-actions [data-psr-delete] {
   color: var(--danger);
 }
-.psr-compare-total {
-  margin: 0 0 12px;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--page);
-  font-size: 1rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+
+/* Saved PSR against the current one: rows of the score list. */
+.psr-compare-summary {
+  gap: 24px;
+  padding: 4px 0 6px;
 }
-.psr-compare-row {
+#psrCompareDialog .psr-tabs {
+  top: var(--header-height);
+  margin: 0 calc(var(--inset) * -1);
+}
+.psr-compare-list:not([hidden]) {
   display: grid;
-  grid-template-columns: 65px minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.82rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin: 0 calc(var(--inset) * -1);
 }
-.psr-compare-rank b {
-  color: var(--danger);
+.psr-compare-list h3 {
+  margin: 18px var(--inset) 6px;
+  font-size: 1rem;
 }
-.psr-compare-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-weight: 700;
+.score-card .is-up {
+  color: var(--card-gold);
 }
-.psr-compare-name small,
-.psr-compare-score small {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--muted);
+.score-card .is-down {
+  color: var(--card-muted);
 }
-.psr-compare-score {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.psr-compare-change {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  padding-right: 4px;
+  color: var(--card-muted);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.psr-compare-change b {
+  font-size: 14px;
 }
 
 /* Update history: the date list and the shareable image are separate screens. */
@@ -381,10 +382,5 @@ dialog#averageScoreDialog.psm-child-dialog .average-score-body {
   }
   .psr-history-actions button {
     flex: 1;
-  }
-  .psr-compare-row {
-    grid-template-columns: 55px minmax(0, 1fr) auto;
-    gap: 5px;
-    font-size: 0.75rem;
   }
 }
