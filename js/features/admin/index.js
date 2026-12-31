@@ -10,14 +10,14 @@ import {
   loadVersions,
   rejectBannerRequest,
   updateStatus,
-} from "../../api/admin.js?v=20261231007";
-import { invalidateUserCache } from "../../api/users.js?v=20261231007";
-import { openAdminEditor } from "./editor.js?v=20261231007";
-import { renderAdmin, setAdminMasterFilters, setAdminPage, setAdminSearch, setAdminTab } from "./list.js?v=20261231007";
-import { askConfirm, askText } from "../dialogs.js?v=20261231007";
-import { $, debounce, escapeHtml } from "../../lib/dom.js?v=20261231007";
-import { refreshGameVersions } from "../../session.js?v=20261231007";
-import { state } from "../../state.js?v=20261231007";
+} from "../../api/admin.js?v=20261231008";
+import { invalidateUserCache } from "../../api/users.js?v=20261231008";
+import { openAdminEditor } from "./editor.js?v=20261231008";
+import { renderAdmin, setAdminMasterFilters, setAdminPage, setAdminSearch, setAdminTab } from "./list.js?v=20261231008";
+import { askConfirm, askText } from "../dialogs.js?v=20261231008";
+import { $, debounce, escapeHtml } from "../../lib/dom.js?v=20261231008";
+import { refreshGameVersions } from "../../session.js?v=20261231008";
+import { state } from "../../state.js?v=20261231008";
 
 export async function populateAdminMasterFilters() {
   const select = $("#adminVersionFilter"),

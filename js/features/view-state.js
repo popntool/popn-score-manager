@@ -1,12 +1,12 @@
 // Keeps the open tab, search conditions and page across reloads of the same browser
 // tab. sessionStorage is deliberate: a newly opened tab starts from the user's
 // default level instead of conditions left over from another day.
-import { setFilterPicker } from "./filter-pickers.js?v=20261231007";
-import { refreshScoreSortLabels } from "./score-filters.js?v=20261231007";
-import { activeTab } from "./tabs.js?v=20261231007";
-import { refreshUserSortLabels } from "./users.js?v=20261231007";
-import { $ } from "../lib/dom.js?v=20261231007";
-import { state } from "../state.js?v=20261231007";
+import { setFilterPicker } from "./filter-pickers.js?v=20261231008";
+import { refreshScoreSortLabels } from "./score-filters.js?v=20261231008";
+import { activeTab } from "./tabs.js?v=20261231008";
+import { refreshUserSortLabels } from "./users.js?v=20261231008";
+import { $ } from "../lib/dom.js?v=20261231008";
+import { state } from "../state.js?v=20261231008";
 
 const KEY = "psm-view-state";
 const TEXTS = ["#searchInput", "#userSearchInput"];
@@ -37,7 +37,13 @@ function save() {
   try {
     sessionStorage.setItem(
       KEY,
-      JSON.stringify({ tab: activeTab(), scorePage: state.scorePage, userPage: state.userPage, values }),
+      JSON.stringify({
+        tab: activeTab(),
+        psrGroup: state.psrGroup,
+        scorePage: state.scorePage,
+        userPage: state.userPage,
+        values,
+      }),
     );
   } catch {
     // Storage unavailable: the page simply starts from the defaults next time.
@@ -58,6 +64,7 @@ export function restoreViewState() {
   for (const id of PICKERS) setFilterPicker(id, saved.values[id]);
   refreshScoreSortLabels();
   refreshUserSortLabels();
+  state.psrGroup = saved.psrGroup === "other" ? "other" : "current";
   state.scorePage = Number(saved.scorePage) || 1;
   state.userPage = Number(saved.userPage) || 1;
   return saved;

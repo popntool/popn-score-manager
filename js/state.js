@@ -3,6 +3,7 @@ export const state = {
   // All charts of the selected game version, including charts without a record.
   scores: [],
   scorePage: 1,
+  psrGroup: "current",
   scoreDataDirty: true,
   // Everyone in the selected version, and the part of it that matches the search.
   allUsers: [],

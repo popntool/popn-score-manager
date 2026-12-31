@@ -1,19 +1,19 @@
-import { saveOfficialPopnClass } from "../api/auth.js?v=20261231007";
-import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231007";
-import { savePsrSnapshot } from "../api/psr-history.js?v=20261231007";
-import { diagnoseSyncMatches, syncScores } from "../api/scores.js?v=20261231007";
-import { requireDb } from "../api/supabase.js?v=20261231007";
-import { saveUpdateHistory } from "../api/update-history.js?v=20261231007";
-import { invalidateUserCache } from "../api/users.js?v=20261231007";
+import { saveOfficialPopnClass } from "../api/auth.js?v=20261231008";
+import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231008";
+import { savePsrSnapshot } from "../api/psr-history.js?v=20261231008";
+import { diagnoseSyncMatches, syncScores } from "../api/scores.js?v=20261231008";
+import { requireDb } from "../api/supabase.js?v=20261231008";
+import { saveUpdateHistory } from "../api/update-history.js?v=20261231008";
+import { invalidateUserCache } from "../api/users.js?v=20261231008";
 import {
   collectSyncUpdates,
   showSyncFailures,
   showSyncUpdates,
   snapshotRegisteredSyncRows,
   storedSyncRow,
-} from "./sync-results.js?v=20261231007";
-import { refreshAuth } from "../session.js?v=20261231007";
-import { state } from "../state.js?v=20261231007";
+} from "./sync-results.js?v=20261231008";
+import { refreshAuth } from "../session.js?v=20261231008";
+import { state } from "../state.js?v=20261231008";
 
 function syncNotice() {
   let box = document.querySelector("#syncSaveNotice");

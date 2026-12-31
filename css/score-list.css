@@ -196,18 +196,39 @@ body > .psm-floating-medal-picker > .compact-medal-option[aria-pressed="true"] {
   font-size: 0.52rem;
   line-height: 0.95;
 }
-.popclass-group {
+/* 新曲枠 / 旧曲枠: stays under the header while the list scrolls. */
+.psr-tabs {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 5;
   display: grid;
-  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--page);
 }
-.popclass-group + .popclass-group {
-  margin-top: 14px;
-}
-.popclass-group-title {
+.psr-tabs button {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 16px 0;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 0 0;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.psr-tabs button[aria-selected="true"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+.psr-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+.psr-tabs span {
+  font-family: var(--number-font);
+  font-size: 0.9rem;
 }
 #scoresPanel.is-score-loading .list-sort-controls,
 #scoresPanel.is-score-loading #scoreList {
@@ -238,21 +259,6 @@ body > .psm-floating-medal-picker > .compact-medal-option[aria-pressed="true"] {
   border-top-color: var(--focus);
   border-radius: 50%;
   animation: loading-spin 0.8s linear infinite;
-}
-.popclass-group-title h2 {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  line-height: 1.4;
-  color: var(--text);
-}
-.popclass-group-title span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 #scoresPanel.is-score-loading .score-filter-shell,
 #scoresPanel.is-score-loading #scoreList {
