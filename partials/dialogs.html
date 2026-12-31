@@ -43,6 +43,19 @@
         <form id="usernameForm"><section class="mypage-section"><h3>ユーザー名変更</h3><label>新しいユーザー名<input id="newUsernameInput" name="username" required maxlength="32" autocomplete="username"></label><button class="main-button" type="submit">ユーザー名を変更</button><p class="error" aria-live="polite"></p></section></form>
     <form id="passwordForm"><section class="mypage-section"><h3>パスワード変更</h3><label>新しいパスワード（8文字以上）<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><label>新しいパスワード（確認）<input name="password_confirm" type="password" required minlength="8" autocomplete="new-password"></label><button class="main-button" type="submit">パスワードを変更</button><p class="error" aria-live="polite"></p></section></form>
     <section class="mypage-section account-logout-section"><h3>ログアウト</h3><button id="logoutButton" type="button" hidden>ログアウト</button></section>
+    <section class="mypage-section"><h3>アカウント削除</h3><p>アカウントと、保存したスコアや履歴をすべて消します。</p><button id="deleteAccountOpen" class="danger-text-button" type="button">アカウント削除へ進む</button></section>
+  </dialog>
+  <dialog id="deleteAccountDialog" class="menu-dialog account-settings-dialog psm-child-dialog" aria-labelledby="deleteAccountTitle">
+    <div class="account-dialog-header"><h2 id="deleteAccountTitle">アカウント削除</h2><button id="deleteAccountBack" class="dialog-back" type="button" data-dialog-back>戻る</button></div>
+    <form id="deleteAccountForm"><section class="mypage-section">
+      <h3>「<span id="deleteAccountName"></span>」を削除します</h3>
+      <p class="delete-account-warning">削除すると元に戻せません。</p>
+      <ul class="delete-account-list"><li>消えるもの：ユーザー名、スコア、メダル、更新履歴、ポップンクラスの保存履歴、ライバル、ポプともID、曲の追加依頼、要望・不具合</li><li>ほかの人のライバル一覧とユーザーリストからも消えます。</li><li>送信したバナー画像や、サイトに登録済みの曲のデータは残ることがあります。</li></ul>
+      <label>現在のパスワード<input name="password" type="password" required autocomplete="current-password"></label>
+      <label class="delete-account-agree"><input name="agree" type="checkbox" required><span>元に戻せないことを確認しました</span></label>
+      <button id="deleteAccountSubmit" class="danger-solid-button" type="submit">アカウントを削除する</button>
+      <p class="error" aria-live="polite"></p>
+    </section></form>
   </dialog>
   <dialog id="rivalListDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>ライバル一覧 <small id="rivalCount">0/10人</small></h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div id="rivalListContent" class="rival-list"></div></dialog>
 <dialog id="visibilityDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>公開情報</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><form id="visibilityForm">

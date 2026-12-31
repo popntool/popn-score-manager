@@ -1,4 +1,4 @@
-import { db, requireDb } from "./supabase.js?v=20261231029";
+import { db, requireDb } from "./supabase.js?v=20261231030";
 
 const USERNAME_DOMAIN = "users.popn-score-manager.local";
 const clean = (value) => String(value || "").trim();
@@ -158,6 +158,18 @@ export async function saveDisplayPreferences(values) {
   const { error } = await requireDb().from("profiles").update(update).eq("id", user.id);
   if (error) throw error;
   return true;
+}
+
+// Deletes the signed-in account and everything linked to it. The database checks the password.
+export async function deleteMyAccount(password) {
+  const { error } = await requireDb().rpc("delete_my_account", { p_password: password });
+  if (error) throw error;
+}
+
+// Signs out on this device only; the server no longer knows a deleted account.
+export async function forgetSession() {
+  const { error } = await requireDb().auth.signOut({ scope: "local" });
+  if (error) throw error;
 }
 
 export function onAuthChange(callback) {

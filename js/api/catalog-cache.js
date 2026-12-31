@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231029";
-import { buildScoreCatalog, loadCatalogBase, loadUserScoreRows } from "./scores.js?v=20261231029";
+import { requireDb } from "./supabase.js?v=20261231030";
+import { buildScoreCatalog, loadCatalogBase, loadUserScoreRows } from "./scores.js?v=20261231030";
 
 const DB_NAME = "popn-score-manager-cache";
 const DB_VERSION = 1;
@@ -71,6 +71,22 @@ export async function loadCatalogRevision() {
   if (!row) throw new Error("キャッシュ更新番号を取得できませんでした。");
   const base = `${row.song_revision || 0}:${row.game_version_revision || 0}`;
   return { base, all: `${base}:${row.user_score_revision || 0}` };
+}
+// Removes one user's saved scores from this device.
+export async function deleteUserCache(userId) {
+  await cacheWrites;
+  const db = await openCacheDb();
+  try {
+    const tx = db.transaction(STORE, "readwrite"),
+      store = tx.objectStore(STORE),
+      request = store.getAllKeys();
+    request.onsuccess = () => {
+      for (const key of request.result) if (String(key).includes(`:${userId}:`)) store.delete(key);
+    };
+    await transactionDone(tx);
+  } finally {
+    db.close();
+  }
 }
 function cacheKey(userId, selectedVersion) {
   return `${CACHE_SCHEMA}:${userId}:${selectedVersion?.id || "default"}`;

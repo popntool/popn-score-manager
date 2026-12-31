@@ -1,6 +1,6 @@
-import { $, escapeHtml } from "../lib/dom.js?v=20261231029";
-import { initLevelRange } from "../lib/level-range.js?v=20261231029";
-import { state } from "../state.js?v=20261231029";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231030";
+import { initLevelRange } from "../lib/level-range.js?v=20261231030";
+import { state } from "../state.js?v=20261231030";
 
 // Compute from the full, unfiltered catalog, not the visible song list or class targets.
 // The backdrop of a level is the banner of its best song.
