@@ -116,11 +116,15 @@ dialog.psm-child-dialog:not(#menuDialog, #songDetailDialog, #manualDialog) .acco
   border-width: 0 0 2.5px 2.5px;
   transform: translateX(3px) rotate(45deg);
 }
+/* Drawn, not typed: the character sits below the middle in the iPhone's font. */
 .dialog-close::before {
-  content: "×";
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1;
+  content: "";
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2.5px 100% no-repeat;
+  transform: rotate(45deg);
 }
 
 /* Short messages rise from the bottom edge, where the main tabs are. */

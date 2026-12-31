@@ -1,9 +1,9 @@
-import { rivalSongScores } from "../api/rivals.js?v=20261231030";
-import { lockPageScroll } from "./dialogs.js?v=20261231030";
-import { rivalComparison } from "./rival-comparison.js?v=20261231030";
-import { songHero, songRecords } from "./song-card.js?v=20261231030";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231030";
-import { state } from "../state.js?v=20261231030";
+import { rivalSongScores } from "../api/rivals.js?v=20270101001";
+import { lockPageScroll } from "./dialogs.js?v=20270101001";
+import { rivalComparison } from "./rival-comparison.js?v=20270101001";
+import { songHero, songRecords } from "./song-card.js?v=20270101001";
+import { $, escapeHtml } from "../lib/dom.js?v=20270101001";
+import { state } from "../state.js?v=20270101001";
 
 async function openSongDetail(row) {
   $("#songDetailHero").innerHTML =

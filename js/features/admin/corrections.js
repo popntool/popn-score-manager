@@ -1,10 +1,10 @@
-import { decideSyncCorrection } from "../../api/admin.js?v=20261231030";
-import { invalidateUserCache } from "../../api/users.js?v=20261231030";
-import { refreshAdminNotices } from "./index.js?v=20261231030";
-import { renderAdmin } from "./list.js?v=20261231030";
-import { askConfirm } from "../dialogs.js?v=20261231030";
-import { $ } from "../../lib/dom.js?v=20261231030";
-import { state } from "../../state.js?v=20261231030";
+import { decideSyncCorrection } from "../../api/admin.js?v=20270101001";
+import { invalidateUserCache } from "../../api/users.js?v=20270101001";
+import { refreshAdminNotices } from "./index.js?v=20270101001";
+import { renderAdmin } from "./list.js?v=20270101001";
+import { askConfirm } from "../dialogs.js?v=20270101001";
+import { $ } from "../../lib/dom.js?v=20270101001";
+import { state } from "../../state.js?v=20270101001";
 
 // Correction requests: approve/reject one, or every checked row.
 function correctionField(attribute, id) {
