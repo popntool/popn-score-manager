@@ -1,18 +1,18 @@
-import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20270101001";
-import { saveClassSnapshot } from "../api/class-history.js?v=20270101001";
-import { loadMyPendingScores, syncScores } from "../api/scores.js?v=20270101001";
-import { requireDb } from "../api/supabase.js?v=20270101001";
-import { saveUpdateHistory } from "../api/update-history.js?v=20270101001";
-import { invalidateUserCache } from "../api/users.js?v=20270101001";
+import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20270101002";
+import { saveClassSnapshot } from "../api/class-history.js?v=20270101002";
+import { loadMyPendingScores, syncScores } from "../api/scores.js?v=20270101002";
+import { requireDb } from "../api/supabase.js?v=20270101002";
+import { saveUpdateHistory } from "../api/update-history.js?v=20270101002";
+import { invalidateUserCache } from "../api/users.js?v=20270101002";
 import {
   collectSyncUpdates,
   showSyncFailures,
   showSyncUpdates,
   snapshotRegisteredSyncRows,
   storedSyncRow,
-} from "./sync-results.js?v=20270101001";
-import { refreshAuth } from "../session.js?v=20270101001";
-import { state } from "../state.js?v=20270101001";
+} from "./sync-results.js?v=20270101002";
+import { refreshAuth } from "../session.js?v=20270101002";
+import { state } from "../state.js?v=20270101002";
 
 function syncNotice() {
   let box = document.querySelector("#syncSaveNotice");

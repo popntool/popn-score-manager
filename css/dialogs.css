@@ -248,14 +248,22 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   color: var(--text);
 }
 
-/* Menu: the player over a wall of song banners, then one line per screen. */
+/* Menu: four whole song banners, the player below them, then one line per screen. */
 .menu-player {
-  position: relative;
   margin: 0 calc(var(--inset) * -1);
-  overflow: hidden;
-  background: var(--surface-2);
-  color: var(--card-text);
 }
+.menu-player > .menu-player-wall {
+  position: static;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: auto;
+  margin: 0;
+}
+.menu-player > .menu-player-wall img {
+  width: 100%;
+  height: auto;
+}
+/* Behind the covers of the share screen: larger than the cover, cut at its edges. */
 .menu-player-wall {
   position: absolute;
   inset: 0;
@@ -270,33 +278,19 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   width: 244px;
   height: 58px;
 }
-.menu-player::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(var(--veil), 0.95) 0 40%,
-    rgba(var(--veil), 0.35) 100%
-  );
-}
 .menu-player-body {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  gap: 8px;
-  min-height: 119px;
-  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px 0;
 }
 .menu-player-name {
+  min-width: 0;
   overflow: hidden;
   font-size: 1.05rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.menu-player .player-rating small {
-  color: var(--card-muted);
 }
 .menu-player .player-rating strong {
   font-size: 36px;

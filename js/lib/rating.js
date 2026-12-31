@@ -1,4 +1,4 @@
-import { canonicalMedalCode, isCoolPerfect, isFailedMedal } from "./medals.js?v=20270101001";
+import { canonicalMedalCode, isCoolPerfect, isFailedMedal } from "./medals.js?v=20270101002";
 
 // The formula ALM4GEST worked out from many players' records: https://alm4gest.com/docs/popn-class.html
 const CLEAR_BONUS = { perfect: 21250, full_combo: 17500, clear: 12500, long_off: 10000, easy: 6250 };

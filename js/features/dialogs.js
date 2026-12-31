@@ -1,5 +1,5 @@
-import { changeHeaderBanners, fillBannerWall, randomBanners } from "./random-banners.js?v=20270101001";
-import { $ } from "../lib/dom.js?v=20270101001";
+import { changeHeaderBanners, fillBannerWall, randomBanners } from "./random-banners.js?v=20270101002";
+import { $ } from "../lib/dom.js?v=20270101002";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {
@@ -65,11 +65,11 @@ export function askText(message) {
   });
 }
 
-// The top of the menu: the player's ratings over song banners that change every time.
+// The top of the menu: song banners that change every time, then the player.
 function openMenu() {
   $("#menuPlayerName").textContent = $("#playerName").textContent;
   $("#menuPlayerClass").textContent = $("#totalPopClass").textContent;
-  fillBannerWall($("#menuPlayerWall"), randomBanners(6));
+  fillBannerWall($("#menuPlayerWall"), randomBanners(4));
   $("#menuDialog").showModal();
 }
 
