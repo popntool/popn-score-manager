@@ -126,7 +126,7 @@ export function renderPopClass(rows) {
 const CLEAR_GROUPS = [
   ["cool-perfect", "COOL", ["cool_perfect"]],
   ["perfect", "PERFECT", ["perfect"]],
-  ["full-combo", "FULL COMBO", ["full_combo"]],
+  ["full-combo", "FC", ["full_combo"]],
   ["clear", "CLEAR", ["clear"]],
   ["easy", "EASY", ["easy", "long_off"]],
   ["failed", "FAILED", ["failed"]],
