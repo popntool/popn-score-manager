@@ -44,6 +44,28 @@
 .history-row .card-title {
   font-size: 14px;
 }
+/* Nothing was updated: a low row without the banner frame. */
+.history-row.is-quiet {
+  height: 52px;
+  background: var(--page);
+}
+.history-row.is-quiet::before {
+  display: none;
+}
+.history-row.is-quiet .card-foot {
+  right: 56px;
+  bottom: 10px;
+}
+.history-row.is-quiet .card-title {
+  font-weight: 400;
+}
+.history-row.is-quiet .history-row-actions {
+  bottom: 5px;
+}
+.history-row-quiet {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
 .history-row-actions {
   position: absolute;
   right: 0;
@@ -141,14 +163,17 @@
 }
 
 /* Average scores by level: the banner of the level's best song lies behind the figures. */
-.average-score-filters {
+/* Lowest and highest level, side by side. */
+.level-range {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
   gap: 10px;
   align-items: end;
+}
+.average-score-body > .level-range {
   padding: 12px 0;
 }
-.average-score-range-separator {
+.level-range > span {
   line-height: 46px;
   text-align: center;
 }

@@ -343,11 +343,6 @@ dialog input::file-selector-button {
   font-size: 0.92rem;
   overflow-wrap: anywhere;
 }
-.image-share-range {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
 #myPageDialog > form {
   margin: 0;
 }

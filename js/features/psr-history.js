@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20261231022";
+import { currentUser } from "../api/auth.js?v=20261231023";
 import {
   comparePsrSnapshot,
   deletePsrSnapshot,
   listPsrSnapshots,
   savePsrSnapshot,
-} from "../api/psr-history.js?v=20261231022";
-import { askConfirm } from "./dialogs.js?v=20261231022";
-import { runImageShare } from "./image-share.js?v=20261231022";
+} from "../api/psr-history.js?v=20261231023";
+import { askConfirm } from "./dialogs.js?v=20261231023";
+import { runImageShare } from "./image-share.js?v=20261231023";
 import {
   bannerHtml,
   cardFoot,
@@ -16,11 +16,12 @@ import {
   isUnplayed,
   medalHtml,
   rankHtml,
-} from "./song-card.js?v=20261231022";
-import { sharePopClassImage } from "../images/psr.js?v=20261231022";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231022";
-import { formatDateTime } from "../lib/format.js?v=20261231022";
-import { state } from "../state.js?v=20261231022";
+} from "./song-card.js?v=20261231023";
+import { sharePopClassImage } from "../images/psr.js?v=20261231023";
+import { withCurrentBanners } from "../lib/banners.js?v=20261231023";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231023";
+import { formatDateTime } from "../lib/format.js?v=20261231023";
+import { state } from "../state.js?v=20261231023";
 
 let psrHistoryRows = [];
 const signed = (value, text) => (value > 0 ? `+${text}` : text);
@@ -48,7 +49,10 @@ async function renderPsrHistory() {
   const box = $("#psrHistoryList");
   box.textContent = "読み込み中…";
   try {
-    psrHistoryRows = await listPsrSnapshots();
+    psrHistoryRows = (await listPsrSnapshots()).map((snapshot) => ({
+      ...snapshot,
+      rows: withCurrentBanners(snapshot.rows, state.scores),
+    }));
     box.innerHTML = psrHistoryRows.length
       ? psrHistoryRows.map(psrHistoryRow).join("")
       : '<p class="empty">保存履歴はありません。</p>';

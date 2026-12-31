@@ -1,23 +1,24 @@
-import { currentUser } from "../api/auth.js?v=20261231022";
+import { currentUser } from "../api/auth.js?v=20261231023";
 import {
   currentChanges,
   deleteUpdateHistory,
   getUpdateHistory,
   listUpdateHistory,
   saveUpdateHistory,
-} from "../api/update-history.js?v=20261231022";
-import { askConfirm } from "./dialogs.js?v=20261231022";
-import { historyRow, icon } from "./song-card.js?v=20261231022";
-import { syncUpdateCard } from "./sync-results.js?v=20261231022";
+} from "../api/update-history.js?v=20261231023";
+import { askConfirm } from "./dialogs.js?v=20261231023";
+import { historyRow, icon } from "./song-card.js?v=20261231023";
+import { syncUpdateCard } from "./sync-results.js?v=20261231023";
 import {
   HISTORY_IMAGE_PAGE_SIZE,
   downloadHistoryImage,
   renderUpdateHistoryImage,
   shareHistoryImage,
-} from "../images/update-history.js?v=20261231022";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231022";
-import { formatDateTime } from "../lib/format.js?v=20261231022";
-import { state } from "../state.js?v=20261231022";
+} from "../images/update-history.js?v=20261231023";
+import { withCurrentBanners } from "../lib/banners.js?v=20261231023";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231023";
+import { formatDateTime } from "../lib/format.js?v=20261231023";
+import { state } from "../state.js?v=20261231023";
 
 // The list and the updated songs of one save are separate dialogs. The image is made from the same save.
 let updateHistoryRows = [],
@@ -38,14 +39,12 @@ function updateHistoryRow(row) {
     id = escapeHtml(row.id),
     time = formatDateTime(row.created_at);
   return historyRow({
-    banner: row.banner_url,
-    noBanner: isFirst ? "初回保存" : undefined,
+    quiet: row.changed_count ? "" : isFirst ? "初回保存" : "今作の更新なし",
+    banner: withCurrentBanners(row.songs, state.scores).find((song) => song.banner_url)?.banner_url,
     topHtml: psrChange
       ? `<span>PSR</span><b class="${psrChange > 0 ? "is-up" : "is-down"}">${signed(psrChange)}</b>`
       : "",
-    figureHtml: isFirst
-      ? '<span class="card-no-play">基準データ</span>'
-      : `<strong class="card-score">${Number(row.changed_count) || 0}</strong><span class="history-row-unit">譜面更新</span>`,
+    figureHtml: `<strong class="card-score">${Number(row.changed_count) || 0}</strong><span class="history-row-unit">譜面更新</span>`,
     note: `${row.source === "sync" ? "公式同期" : "手動保存"}　${row.game_version_name || ""}`,
     title: time,
     openHtml: `<button class="card-open" type="button" data-update-history-id="${id}" aria-label="${escapeHtml(time)} の更新内容を開く"></button>`,
@@ -145,7 +144,8 @@ async function openUpdateHistoryImage(id) {
   $("#updateHistoryDialog").close();
   dialog.showModal();
   try {
-    currentUpdateHistory = await getUpdateHistory(id);
+    const history = await getUpdateHistory(id);
+    currentUpdateHistory = { ...history, changes: withCurrentBanners(history.changes, state.scores) };
     updateHistoryImagePage = 0;
     await renderSavedHistoryPage();
   } catch (error) {

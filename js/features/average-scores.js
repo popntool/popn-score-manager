@@ -1,19 +1,6 @@
-import { $, escapeHtml } from "../lib/dom.js?v=20261231022";
-import { state } from "../state.js?v=20261231022";
-
-function fillLevels(select, lowest) {
-  select.length = 0;
-  for (let level = 50; level >= lowest; level--) select.add(new Option(String(level), String(level)));
-}
-
-// The end level only offers the start level and above, and moves up with it.
-function limitEndLevel() {
-  const start = $("#averageLevelFrom").value,
-    endInput = $("#averageLevelTo"),
-    end = endInput.value;
-  fillLevels(endInput, Number(start));
-  endInput.value = Number(end) < Number(start) ? start : end;
-}
+import { $, escapeHtml } from "../lib/dom.js?v=20261231023";
+import { initLevelRange } from "../lib/level-range.js?v=20261231023";
+import { state } from "../state.js?v=20261231023";
 
 // Compute from the full, unfiltered catalog, not the visible song list or PSR selection.
 // The backdrop of a level is the banner of its best song.
@@ -73,15 +60,7 @@ function levelScoreAverages(rows, start, end) {
 }
 
 export function initAverageScores() {
-  fillLevels($("#averageLevelFrom"), 1);
-  fillLevels($("#averageLevelTo"), 1);
-  $("#averageLevelFrom").value = "1";
-  $("#averageLevelTo").value = "50";
-  $("#averageLevelFrom").addEventListener("change", () => {
-    limitEndLevel();
-    showLevelAverages();
-  });
-  $("#averageLevelTo").addEventListener("change", showLevelAverages);
+  initLevelRange($("#averageLevelFrom"), $("#averageLevelTo"), showLevelAverages);
   $("#averageScoreButton").addEventListener("click", () => {
     $("#menuDialog").close();
     showLevelAverages();
