@@ -1,9 +1,9 @@
-import { versionNames } from "../../api/admin.js?v=20261231010";
-import { requireDb } from "../../api/supabase.js?v=20261231010";
-import { loadWikiDifficultiesForSongs } from "../../api/wiki-sync.js?v=20261231010";
-import { bannerHtml } from "../song-card.js?v=20261231010";
-import { CHARTS, CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231010";
-import { $, escapeHtml, pagerControls, scrollPageTo } from "../../lib/dom.js?v=20261231010";
+import { versionNames } from "../../api/admin.js?v=20261231011";
+import { requireDb } from "../../api/supabase.js?v=20261231011";
+import { loadWikiDifficultiesForSongs } from "../../api/wiki-sync.js?v=20261231011";
+import { bannerHtml } from "../song-card.js?v=20261231011";
+import { CHARTS, CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231011";
+import { $, escapeHtml, pagerControls, scrollPageTo } from "../../lib/dom.js?v=20261231011";
 
 const fmt = (v) => (v ? new Date(v).toLocaleString("ja-JP") : "-"),
   PAGE_SIZE = 50,

@@ -12,9 +12,9 @@ import {
   medalFallback,
   shareBlob,
   text,
-} from "./common.js?v=20261231010";
-import { canvasToBlob, roundedRect } from "../lib/canvas.js?v=20261231010";
-import { medalStats } from "../lib/medals.js?v=20261231010";
+} from "./common.js?v=20261231011";
+import { canvasToBlob, roundedRect } from "../lib/canvas.js?v=20261231011";
+import { medalStats } from "../lib/medals.js?v=20261231011";
 
 // One entry per medal column, each with the count for every level.
 function distributionItems(rowsByLevel, levels) {
