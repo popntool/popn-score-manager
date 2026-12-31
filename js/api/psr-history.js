@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231012";
-import { popClassSelection } from "../lib/rating.js?v=20261231012";
+import { requireDb } from "./supabase.js?v=20261231013";
+import { popClassSelection } from "../lib/rating.js?v=20261231013";
 
 const selectRows = (rows) => {
   const { current, other, total } = popClassSelection(rows);
@@ -36,28 +36,58 @@ export async function listPsrSnapshots() {
   return data || [];
 }
 
+// What makes two saves different; texts and banners may be corrected later without a change of the record.
+const contentKey = (rows) =>
+  JSON.stringify(
+    rows.map((r) => [
+      r.song_id || r.master_key,
+      r.chart,
+      Boolean(r.version_is_current),
+      Number(r.score) || 0,
+      Number(r.version_score) || 0,
+      r.medal_code || "none",
+      r.current_medal_code || "none",
+      r.current_clear_status || "",
+      Number(r.pop_class) || 0,
+    ]),
+  );
+// A sync may not deliver the official class; that alone is no change.
+const isSameClass = (a, b) => a == null || b == null || Number(a) === Number(b);
+
+// Resolves to "saved", "same" when nothing changed since the latest save, or "empty".
 export async function savePsrSnapshot(rows, official = null, { automatic = false } = {}) {
   const selected = selectRows(rows);
-  if (!selected.rows.length) return null;
+  if (!selected.rows.length) return "empty";
   const db = requireDb();
   const {
     data: { user },
     error: authError,
   } = await db.auth.getUser();
   if (authError || !user) throw authError || new Error("ログインが必要です。");
-  const { data, error } = await db
+  const officialClass = Number.isFinite(Number(official)) && official !== null ? Number(official) : null;
+  const { data: latest, error: latestError } = await db
     .from("psr_snapshots")
-    .insert({
-      user_id: user.id,
-      total: selected.total,
-      official_popn_class: Number.isFinite(Number(official)) && official !== null ? Number(official) : null,
-      rows: selected.rows,
-      automatic,
-    })
-    .select("id")
-    .single();
+    .select("official_popn_class,rows")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (latestError) throw latestError;
+  if (
+    latest &&
+    contentKey(latest.rows || []) === contentKey(selected.rows) &&
+    isSameClass(latest.official_popn_class, officialClass)
+  )
+    return "same";
+  const { error } = await db.from("psr_snapshots").insert({
+    user_id: user.id,
+    total: selected.total,
+    official_popn_class: officialClass,
+    rows: selected.rows,
+    automatic,
+  });
   if (error) throw error;
-  return data;
+  return "saved";
 }
 
 export async function deletePsrSnapshot(id) {

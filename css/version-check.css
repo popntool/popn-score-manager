@@ -9,10 +9,6 @@
   border-left: 4px solid var(--chart-ex);
   background: var(--surface-2);
 }
-.app-update-notice[hidden],
-.app-update-menu[hidden] {
-  display: none !important;
-}
 .app-update-notice-copy {
   display: grid;
   gap: 4px;
@@ -37,9 +33,6 @@
   min-height: 36px;
   padding: 7px 11px;
   font-size: 0.85rem;
-}
-.app-update-menu {
-  border-left: 3px solid var(--chart-ex);
 }
 @media (max-width: 540px) {
   .app-update-notice {

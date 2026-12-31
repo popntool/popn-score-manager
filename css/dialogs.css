@@ -309,19 +309,10 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   height: 0;
   overflow: hidden;
 }
-#menuDialog .setting-row {
-  min-height: 60px;
-  padding: 10px 2px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-}
-#menuDialog .setting-row > span {
-  min-width: 0;
-}
-#menuDialog .setting-row small {
-  overflow-wrap: anywhere;
+.app-update-menu:not([hidden]) {
+  width: calc(100% + 2 * var(--inset));
+  margin: 12px calc(var(--inset) * -1) 0;
+  border-top: 1px solid var(--line);
 }
 .menu-version-footer {
   margin-top: 18px;

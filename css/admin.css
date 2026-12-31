@@ -1,19 +1,16 @@
 /* Admin screens: edge-to-edge rows like the rest of the site. */
-.file-row {
+#menuDialog label.menu-row {
   position: relative;
-}
-.file-row input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-#menuDialog #adminMenuMount .setting-row strong {
+  display: flex;
+  gap: 14px;
   color: var(--text);
+  font-size: inherit;
+  font-weight: inherit;
+  cursor: pointer;
 }
-#menuDialog #adminMenuMount .setting-row > b {
-  flex: none;
-  color: var(--text);
-  white-space: nowrap;
+#menuDialog label.menu-row:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
 }
 
 /* Every section stays in view, so pending requests are not hidden off screen. */

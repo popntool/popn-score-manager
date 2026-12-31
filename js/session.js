@@ -1,19 +1,19 @@
-import { isAdmin, loadVersions } from "./api/admin.js?v=20261231012";
-import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231012";
-import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231012";
-import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231012";
-import { loadRivals } from "./api/rivals.js?v=20261231012";
-import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231012";
-import { isConfigured } from "./api/supabase.js?v=20261231012";
-import { invalidateUserCache } from "./api/users.js?v=20261231012";
-import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231012";
-import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231012";
-import { setTheme } from "./features/settings.js?v=20261231012";
-import { activeTab } from "./features/tabs.js?v=20261231012";
-import { refreshUsers } from "./features/users.js?v=20261231012";
-import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231012";
-import { $, escapeHtml } from "./lib/dom.js?v=20261231012";
-import { state } from "./state.js?v=20261231012";
+import { isAdmin, loadVersions } from "./api/admin.js?v=20261231013";
+import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231013";
+import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231013";
+import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231013";
+import { loadRivals } from "./api/rivals.js?v=20261231013";
+import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231013";
+import { isConfigured } from "./api/supabase.js?v=20261231013";
+import { invalidateUserCache } from "./api/users.js?v=20261231013";
+import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231013";
+import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231013";
+import { setTheme } from "./features/settings.js?v=20261231013";
+import { activeTab } from "./features/tabs.js?v=20261231013";
+import { refreshUsers } from "./features/users.js?v=20261231013";
+import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231013";
+import { $, escapeHtml } from "./lib/dom.js?v=20261231013";
+import { state } from "./state.js?v=20261231013";
 
 let preferenceUserId = null,
   scoreLoadKey = "",
@@ -170,31 +170,12 @@ export async function refreshAuth(resetPage = true) {
   return refreshAuthPromise;
 }
 
-// The header button: shows what is saved on the server now, e.g. after a sync on another device.
-async function reloadScores() {
-  const button = $("#reloadScoresButton");
-  if (button.getAttribute("aria-busy") === "true") return;
-  button.classList.remove("is-done");
-  button.setAttribute("aria-busy", "true");
-  try {
-    state.scoreDataDirty = true;
-    // The shortest wait lets the arrow turn once, so a quick reload is still noticed.
-    await Promise.all([refreshAuth(false), new Promise((resolve) => setTimeout(resolve, 800))]);
-    if (activeTab() === "users") {
-      invalidateUserCache();
-      await refreshUsers();
-    }
-    button.classList.add("is-done");
-    setTimeout(() => button.classList.remove("is-done"), 1500);
-  } catch (error) {
-    alert(`スコアを読み込めませんでした。${error.message || error}`);
-  } finally {
-    button.removeAttribute("aria-busy");
-  }
-}
-
 export function initSession() {
-  $("#reloadScoresButton").addEventListener("click", reloadScores);
+  // The open tab and the search conditions come back after a reload (view-state.js).
+  $("#reloadButton").addEventListener("click", (event) => {
+    event.currentTarget.setAttribute("aria-busy", "true");
+    location.reload();
+  });
   $("#gameVersionSelect").addEventListener("change", async (event) => {
     const previous = state.selectedGameVersion,
       found = state.gameVersions.find((v) => v.id === event.target.value);
