@@ -1,6 +1,6 @@
-import { requireDb } from "./supabase.js?v=20261231015";
-import { storedCurrentMedalCode } from "../lib/medals.js?v=20261231015";
-import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231015";
+import { requireDb } from "./supabase.js?v=20261231016";
+import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231016";
+import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231016";
 
 const key = (r) => `${r.song_id || r.master_key || r.id}|${r.chart}`;
 const valid = (r) =>
@@ -62,7 +62,7 @@ function historyDiff(before, after) {
           before: Number(prev[score]) || 0,
           after: Number(next[score]) || 0,
         });
-      if (String(prev[medal] || "none") !== String(next[medal] || "none"))
+      if (!isSameMedal(prev[medal], next[medal]))
         fields.push({
           kind: "medal",
           label: `${label}メダル`,
@@ -94,7 +94,11 @@ export function currentChanges(history) {
   return (history?.changes || [])
     .map((row) => ({
       ...row,
-      fields: (row.fields || []).filter((field) => String(field.label || "").startsWith("今作")),
+      fields: (row.fields || []).filter(
+        (field) =>
+          String(field.label || "").startsWith("今作") &&
+          !(field.kind === "medal" && isSameMedal(field.before, field.after)),
+      ),
     }))
     .filter((row) => row.fields.length);
 }

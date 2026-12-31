@@ -1,4 +1,4 @@
-import { currentChanges } from "../api/update-history.js?v=20261231015";
+import { currentChanges } from "../api/update-history.js?v=20261231016";
 import {
   CARD_H,
   CARD_W,
@@ -18,10 +18,10 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231015";
-import { downloadBlob } from "../lib/files.js?v=20261231015";
-import { formatDateTime } from "../lib/format.js?v=20261231015";
-import { rankFromScore } from "../lib/rating.js?v=20261231015";
+} from "./common.js?v=20261231016";
+import { downloadBlob } from "../lib/files.js?v=20261231016";
+import { formatDateTime } from "../lib/format.js?v=20261231016";
+import { rankFromScore } from "../lib/rating.js?v=20261231016";
 
 export const HISTORY_IMAGE_PAGE_SIZE = 80;
 
@@ -60,6 +60,8 @@ async function drawChangeCard(ctx, row, x, y) {
           number: true,
           color: gain > 0 ? colors.gold : colors.cardMuted,
         });
+      else if (before.code !== after.code)
+        text(ctx, "メダル更新", right, middle, { size: 12, align: "right", color: colors.gold });
     },
     side: (right, top) => {
       if (rankBefore === rankAfter) return;

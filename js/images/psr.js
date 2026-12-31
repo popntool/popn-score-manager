@@ -19,9 +19,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231015";
-import { currentMedalCode } from "../lib/medals.js?v=20261231015";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231015";
+} from "./common.js?v=20261231016";
+import { currentMedalCode } from "../lib/medals.js?v=20261231016";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231016";
 
 const COLUMNS = 4,
   TITLE_H = 40;

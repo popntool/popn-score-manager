@@ -95,6 +95,10 @@
   color: var(--card-gold);
   font-size: 17px;
 }
+.sync-update-gain small {
+  font-family: inherit;
+  font-size: 12px;
+}
 .sync-update-best {
   position: absolute;
   right: 10px;

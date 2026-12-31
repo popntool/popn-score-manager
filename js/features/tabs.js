@@ -1,8 +1,8 @@
-import { isConfigured } from "../api/supabase.js?v=20261231015";
-import { refreshAdminNotices } from "./admin/index.js?v=20261231015";
-import { renderAdmin } from "./admin/list.js?v=20261231015";
-import { refreshUsers } from "./users.js?v=20261231015";
-import { state } from "../state.js?v=20261231015";
+import { isConfigured } from "../api/supabase.js?v=20261231016";
+import { refreshAdminNotices } from "./admin/index.js?v=20261231016";
+import { renderAdmin } from "./admin/list.js?v=20261231016";
+import { refreshUsers } from "./users.js?v=20261231016";
+import { state } from "../state.js?v=20261231016";
 
 export const activeTab = () => document.querySelector(".tabs button.active")?.dataset.tab || "scores";
 
