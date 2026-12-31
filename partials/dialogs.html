@@ -1,28 +1,22 @@
   <dialog id="manualDialog" class="psm-child-dialog">
-<form id="manualForm" method="dialog">
-<div class="account-dialog-header"><h2>スコアを編集</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div>
+<form id="manualForm" method="dialog" novalidate>
+<div class="account-dialog-header"><h2>スコアを編集</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button><button class="main-button manual-save" type="submit">保存</button></div>
 <div id="manualHero"></div>
-<input name="song_id" type="hidden">
-<div class="song-records">
-<div class="song-record"><span>歴代</span>
-<input name="medal_code" type="hidden" value="none" required><button id="medalPickerButton" class="medal-picker-button" type="button" aria-label="歴代メダルを選択" aria-expanded="false" aria-controls="medalPicker"><img alt=""><span>－</span></button>
-<i id="manualHistoryRank" class="rank-badge" role="img" aria-label="歴代ランク －">－</i>
-<input id="manualHistoryScore" name="history_score" aria-label="歴代スコア" aria-describedby="historyScoreGuide" type="number" inputmode="numeric" min="0" max="100000" placeholder="0"><small id="historyScoreGuide" class="visually-hidden"></small>
+<input name="medal_code" type="hidden" value="none">
+<input id="manualCurrentClearStatus" name="current_clear_status" type="hidden" value="unplayed">
+<input id="manualCurrentMedal" name="current_medal_code" type="hidden" value="none">
+<div class="manual-kinds" role="group" aria-label="編集する記録">
+<button class="manual-kind" type="button" data-edit-kind="history"><span>歴代</span><span id="manualHistorySummary" class="manual-kind-record"></span></button>
+<button class="manual-kind" type="button" data-edit-kind="current"><span>今作</span><span id="manualCurrentSummary" class="manual-kind-record"></span></button>
 </div>
-<div id="medalPicker" class="medal-picker" role="group" aria-label="歴代メダル" hidden></div>
-<div class="song-record is-current"><span>今作</span>
-<input id="manualCurrentClearStatus" name="current_clear_status" type="hidden" value="unplayed"><input id="manualCurrentMedal" name="current_medal_code" type="hidden" value="none"><button id="currentMedalPickerButton" class="medal-picker-button" type="button" aria-label="今作メダルを選択" aria-expanded="true" aria-controls="currentMedalPicker"><img alt="" hidden><span>－</span></button>
-<i id="manualRank" class="rank-badge" role="img" aria-label="今作ランク －">－</i>
-<input id="manualScoreInput" name="version_score" aria-label="今作スコア" type="number" inputmode="numeric" min="0" max="100000" required>
-</div>
+<label class="manual-score"><span id="manualScoreLabel">今作のスコア</span>
+<input id="manualHistoryScore" name="history_score" type="number" inputmode="numeric" min="0" max="100000" placeholder="0" hidden>
+<input id="manualScoreInput" name="version_score" type="number" inputmode="numeric" min="0" max="100000" placeholder="0">
+</label>
+<p id="manualError" class="error" aria-live="polite"></p>
 <div class="song-record-foot"><span class="card-psr">PSR <b id="manualPopClass">0.00</b></span><div id="manualGauge"></div></div>
-</div>
-<div id="currentMedalPicker" class="medal-picker" role="group" aria-label="今作メダル"></div>
-<p id="manualError" class="error"></p>
-<div class="dialog-actions">
-<button class="sub-button" type="button" data-dialog-close>キャンセル</button>
-<button class="main-button" type="submit">保存</button>
-</div>
+<h3 class="manual-medal-title"><span id="manualMedalLabel">今作のメダル</span><small id="manualMedalName"></small></h3>
+<div id="manualMedals" class="manual-medals" role="group" aria-labelledby="manualMedalLabel"></div>
 </form>
 </dialog>
   <dialog id="syncDialog" class="sync-dialog psm-child-dialog">
@@ -126,7 +120,7 @@
   <div id="adminDialogMount"></div>
   <dialog id="syncUpdateDialog" class="sync-update-dialog psm-child-dialog" hidden aria-labelledby="syncUpdateTitle">
     <div class="account-dialog-header"><h2 id="syncUpdateTitle">同期完了</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div>
-    <p class="sync-update-lead"><strong id="syncUpdateCount" class="sync-update-count">0件更新</strong>登録済みの譜面で更新された情報です。</p>
+    <div id="syncUpdateSummary" class="player-ratings sync-update-summary"></div>
     <div id="syncUpdateList" class="sync-update-list"></div>
     <div class="dialog-actions"><button id="syncUpdateCloseButton" class="main-button" type="button">閉じる</button></div>
   </dialog>

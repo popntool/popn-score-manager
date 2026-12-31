@@ -213,8 +213,7 @@ textarea {
 .search,
 select,
 input,
-textarea,
-.medal-picker-button {
+textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -252,10 +251,7 @@ textarea {
 }
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
 select,
-textarea,
-#manualDialog .manual-popclass,
-#manualDialog .rank-badge,
-#manualDialog .medal-picker-button {
+textarea {
   background: var(--field-fill);
 }
 

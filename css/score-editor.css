@@ -1,119 +1,119 @@
-/* Score editor: the song detail layout with the medals and scores as fields. */
+/* Score editor: pick 歴代 or 今作, then edit its score and medal below. */
 #manualForm {
   gap: 0;
 }
-#manualForm .song-record {
-  gap: 8px;
+.account-dialog-header .manual-save {
+  min-height: 42px;
+  padding: 6px 14px;
+  min-width: 84px;
+  margin-right: 8px;
 }
-#manualForm .song-record > .medal-picker-button {
-  position: relative;
+.manual-kinds {
   display: grid;
-  flex: none;
-  place-items: center;
-  width: 52px;
-  height: 46px;
-  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 0;
+}
+.manual-kind {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
   border: 0;
   border-radius: 8px;
-  background: var(--field-fill);
+  background: var(--surface-2);
   color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
 }
-#manualForm .medal-picker-button img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-#manualForm .medal-picker-button[aria-expanded="true"] {
+.manual-kind[aria-pressed="true"] {
+  background: transparent;
   box-shadow: inset 0 0 0 2px var(--text);
 }
-#manualForm .rank-badge {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 46px;
-  height: 36px;
-  background: transparent;
-  color: var(--muted);
-  font-style: normal;
+.manual-kind-record {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
 }
-#manualForm .rank-badge img {
-  max-width: 100%;
-  height: 28px;
-  object-fit: contain;
-}
-#manualForm .song-record > input {
-  flex: none;
-  width: 128px;
-  height: 46px;
-  padding: 0 10px;
+.manual-kind-record strong {
+  flex: 1;
   font-family: var(--number-font);
   font-size: 26px;
+  line-height: 1;
+  text-align: right;
+}
+dialog.psm-child-dialog .manual-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.manual-score span {
+  flex: 1;
+}
+#manualForm .manual-score > input {
+  width: 210px;
+  height: 64px;
+  padding: 0 14px;
+  font-family: var(--number-font);
+  font-size: 46px;
   font-weight: 700;
   text-align: right;
   appearance: textfield;
 }
-#manualForm .song-record > input::-webkit-inner-spin-button {
+.manual-score > input::-webkit-inner-spin-button {
   display: none;
 }
-#manualForm .is-current > .medal-picker-button {
-  width: 58px;
-  height: 60px;
+#manualError {
+  margin-top: 8px;
 }
-#manualForm .is-current > .medal-picker-button img {
-  width: 42px;
-  height: 42px;
-}
-#manualForm .is-current > .rank-badge {
-  width: 56px;
-  height: 46px;
-}
-#manualForm .is-current > .rank-badge img {
-  height: 36px;
-}
-#manualForm .is-current > input {
-  width: 160px;
-  height: 60px;
-  font-size: 42px;
-}
-.medal-picker {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  padding: 12px 0;
-}
-#medalPicker {
+#manualForm .song-record-foot {
+  padding-top: 10px;
   border-bottom: 1px solid var(--line);
 }
-.medal-picker button {
+.manual-medal-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0 8px;
+  font-size: 0.95rem;
+}
+.manual-medal-title small {
+  color: var(--muted);
+  font-weight: 400;
+}
+/* Four per row keeps full combos, clears and failures on lines of their own. */
+.manual-medals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.manual-medals button {
   display: grid;
   place-items: center;
-  height: 48px;
+  height: 56px;
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background: transparent;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
 }
-.medal-picker button[aria-pressed="true"] {
-  background: var(--field-fill);
+.manual-medals button:last-child {
+  grid-column: 1 / -1;
+  height: 44px;
+}
+.manual-medals button[aria-pressed="true"] {
+  background: transparent;
   box-shadow: inset 0 0 0 2px var(--text);
 }
-.medal-picker img {
-  width: 34px;
-  height: 34px;
+.manual-medals button:disabled {
+  opacity: 0.4;
+}
+.manual-medals img {
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-}
-.compact-medal-empty {
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-weight: 700;
-}
-#manualError {
-  margin: 8px 0;
-}
-
-@media (hover: hover) {
-  .medal-picker button:hover {
-    background: var(--surface-2);
-  }
 }

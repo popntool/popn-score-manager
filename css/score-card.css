@@ -37,7 +37,8 @@ html[data-theme="dark"] {
   color: var(--card-text);
 }
 .score-card :is(b, strong),
-.song-records :is(b, strong) {
+.song-records :is(b, strong),
+.song-record-foot b {
   font-family: var(--number-font);
   font-weight: 700;
 }

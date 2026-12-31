@@ -1,6 +1,6 @@
-import { bannerHtml, chartTag } from "./song-card.js?v=20261231007";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231007";
 import { $, escapeHtml } from "../lib/dom.js?v=20261231007";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231007";
+import { currentMedalCode } from "../lib/medals.js?v=20261231007";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";
@@ -77,38 +77,46 @@ export function collectSyncUpdates(before, afterRows) {
   );
 }
 
-function syncMedalHtml(code, score) {
-  const info = isCoolPerfect(score) ? COOL_PERFECT : medalInfo(code);
-  return `<span class="sync-update-medal">${info.url ? `<img src="${escapeHtml(info.url)}" alt="${escapeHtml(info.label)}" title="${escapeHtml(info.label)}">` : '<span class="sync-update-medal-empty">－</span>'}</span>`;
-}
+const ARROW = '<span class="sync-update-arrow">→</span>';
 
-// One line per kind of record: medal and score, before and after.
-function syncUpdateLine(row, kind) {
-  const current = kind === "current",
-    scoreChanged = current ? row.currentScoreChanged : row.historyScoreChanged,
-    medalChanged = current ? row.currentMedalChanged : row.historyMedalChanged;
-  if (!scoreChanged && !medalChanged) return "";
-  const oldScore = current ? row.oldVersionScore : row.oldHistoryScore,
-    newScore = current ? row.newVersionScore : row.newHistoryScore,
-    oldMedal = current ? row.oldCurrentMedal : row.oldHistoryMedal,
-    newMedal = current ? row.newCurrentMedal : row.newHistoryMedal,
-    arrow = '<span class="sync-update-arrow">→</span>';
-  return `<div class="sync-update-line"><span class="sync-update-kind">${current ? "今作" : "歴代"}</span><span class="sync-update-medals">${medalChanged ? `${syncMedalHtml(oldMedal, oldScore)}${arrow}${syncMedalHtml(newMedal, newScore)}` : ""}</span><span class="sync-update-scores">${scoreChanged ? `<b>${Number(oldScore)}</b>${arrow}<strong>${Number(newScore)}</strong>` : ""}</span></div>`;
+// The same row as in the score list, with the previous record and the gain above the new one.
+// An updated all-time record gets a line of its own.
+function syncUpdateCard(row) {
+  const current = currentRecord(row),
+    before = { score: row.oldVersionScore, code: row.oldCurrentMedal },
+    gain = row.newVersionScore - row.oldVersionScore,
+    changed = row.currentScoreChanged || row.currentMedalChanged,
+    historyChanged = row.historyScoreChanged || row.historyMedalChanged;
+  const top = !changed
+    ? ""
+    : `<span class="card-history">前回 ${isUnplayed(before) ? "<b>－</b>" : `${medalHtml(before)}<b>${before.score}</b>`}</span><b class="sync-update-gain">${row.currentScoreChanged ? `+${gain.toLocaleString("ja-JP")}` : ""}</b>`;
+  const history = !historyChanged
+    ? ""
+    : `<div class="sync-update-best"><span>歴代更新</span><span class="card-history">${medalHtml({ score: row.oldHistoryScore, code: row.oldHistoryMedal })}<b>${row.oldHistoryScore}</b>${ARROW}${medalHtml({ score: row.newHistoryScore, code: row.newHistoryMedal })}<b>${row.newHistoryScore}</b></span></div>`;
+  return `<article class="score-card${historyChanged ? " has-best" : ""}">
+ ${bannerHtml(row)}
+ <div class="card-record"><div class="card-record-top">${top}</div>
+ <div class="card-current">${isUnplayed(current) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(current)}${rankHtml(current)}<strong class="card-score">${current.score}</strong>`}</div></div>
+ ${cardFoot(row)}${history}
+</article>`;
 }
 
 export function showSyncUpdates(updates) {
   if (!updates.length) return false;
   const dialog = $("#syncUpdateDialog"),
     list = $("#syncUpdateList"),
-    count = $("#syncUpdateCount");
-  if (!dialog || !list || !count) return false;
-  count.textContent = `${updates.length}件更新`;
-  list.innerHTML = updates
-    .map(
-      (row) =>
-        `<article class="sync-update-item"><div class="song-hero is-compact">${bannerHtml(row)}<div class="song-hero-names">${chartTag(row)}<strong class="card-title">${escapeHtml(row.title || "")}</strong></div></div>${syncUpdateLine(row, "history")}${syncUpdateLine(row, "current")}</article>`,
-    )
+    summary = $("#syncUpdateSummary");
+  if (!dialog || !list || !summary) return false;
+  const count = (test) => updates.filter(test).length;
+  summary.innerHTML = [
+    ["更新", updates.length],
+    ["スコア", count((row) => row.currentScoreChanged)],
+    ["メダル", count((row) => row.currentMedalChanged)],
+    ["歴代更新", count((row) => row.historyScoreChanged || row.historyMedalChanged)],
+  ]
+    .map(([label, value]) => `<span class="player-rating"><small>${label}</small><strong>${value}</strong></span>`)
     .join("");
+  list.innerHTML = updates.map(syncUpdateCard).join("");
   dialog.hidden = false;
   dialog.showModal();
   return true;

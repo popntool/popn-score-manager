@@ -5,17 +5,17 @@ import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
-const currentRecord = (row) => ({ score: Number(row.version_score) || 0, code: codeOf(currentMedalCode(row)) });
-const isUnplayed = ({ score, code }) => score <= 0 && code === "none";
+export const currentRecord = (row) => ({ score: Number(row.version_score) || 0, code: codeOf(currentMedalCode(row)) });
+export const isUnplayed = ({ score, code }) => score <= 0 && code === "none";
 
-function medalHtml({ score, code }) {
+export function medalHtml({ score, code }) {
   if (isCoolPerfect(score)) return `<img class="card-medal" src="${COOL_PERFECT.url}" alt="COOL PERFECT">`;
   if (code === "none") return '<span class="card-medal is-empty" aria-label="メダルなし">－</span>';
   const info = medalInfo(code);
   return `<img class="card-medal" src="${escapeHtml(info.url)}" alt="${escapeHtml(info.label)}" loading="lazy">`;
 }
 
-function rankHtml({ score, code }) {
+export function rankHtml({ score, code }) {
   const rank = rankFromScore(score, code);
   return `<img class="card-rank" src="${rankImageUrl(rank)}" alt="ランク${rank}" loading="lazy">`;
 }
@@ -42,6 +42,9 @@ export function gaugeHtml(record) {
   return `<div class="card-gauge${to ? "" : " is-top"}"><span class="gauge-line"><b>${from}</b><i><span style="width:${percent}%"></span></i><b>${to || ""}</b></span><span class="gauge-note">${note}</span></div>`;
 }
 
+export const cardFoot = (row) =>
+  `<div class="card-foot">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><h2 class="card-title">${escapeHtml(row.title)}</h2></div>${gaugeHtml(currentRecord(row))}</div>`;
+
 export function songCard(row) {
   const history = historyRecord(row),
     current = currentRecord(row),
@@ -55,7 +58,7 @@ export function songCard(row) {
  ${bannerHtml(row)}
  <div class="card-record"><div class="card-record-top"><span class="card-psr">${unplayed ? "" : `PSR <b>${songPopClass(row).toFixed(2)}</b>`}</span><span class="card-history">歴代 ${historyValue}</span></div>
  <div class="card-current">${unplayed ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(current)}${rankHtml(current)}<strong class="card-score">${current.score}</strong>`}</div></div>
- <div class="card-foot">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><h2 class="card-title">${escapeHtml(row.title)}</h2></div>${gaugeHtml(current)}</div>
+ ${cardFoot(row)}
  <button class="card-open" type="button" data-open-song="${escapeHtml(row.id)}" aria-label="${escapeHtml(label)}"></button>
 </article>`;
 }

@@ -63,107 +63,62 @@
   color: var(--on-button);
 }
 
-/* Songs updated by a sync. */
-.sync-update-lead {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-bottom: 12px;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.sync-update-count {
-  flex: none;
-  color: var(--text);
-  font-family: var(--number-font);
-  font-size: 1.6rem;
-  line-height: 1.2;
+/* Songs updated by a sync: rows of the score list with the change on top. */
+.sync-update-summary {
+  gap: 24px;
+  padding: 4px 0 12px;
 }
 .sync-update-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-  padding-bottom: 14px;
+  gap: 3px;
+  margin: 0 calc(var(--inset) * -1);
+  padding-bottom: 10px;
 }
-.song-hero.is-compact {
+.sync-update-list .score-card.has-best {
+  height: 128px;
+}
+.sync-update-list .has-best .card-foot {
+  bottom: 31px;
+}
+.sync-update-list .score-card.has-best::before {
+  background:
+    linear-gradient(rgba(var(--veil), var(--veil-foot)) 0 0) bottom / 100% 66px no-repeat,
+    linear-gradient(
+      90deg,
+      rgba(var(--veil), var(--veil-left)) 0,
+      rgba(var(--veil), var(--veil-middle)) 184px,
+      rgba(var(--veil), var(--veil-right)) 228px
+    );
+}
+.score-card .sync-update-gain {
+  color: var(--card-gold);
+  font-size: 17px;
+}
+.sync-update-best {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-.song-hero.is-compact::before {
-  background: linear-gradient(
-    90deg,
-    rgba(var(--veil), var(--veil-left)),
-    rgba(var(--veil), 0.92) 200px
-  );
-}
-.song-hero.is-compact .card-banner {
-  flex: none;
-  width: 168px;
-  height: 40px;
-  margin: 0;
-}
-.song-hero.is-compact .song-hero-names {
-  flex: 1;
-  gap: 8px;
-  min-width: 0;
-}
-.song-hero.is-compact .card-title {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 0.82rem;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-.sync-update-line {
-  display: grid;
-  grid-template-columns: 40px 104px minmax(0, 1fr);
-  align-items: center;
-  min-height: 44px;
-  border-bottom: 1px solid var(--line);
-}
-.sync-update-kind {
-  color: var(--muted);
-  font-size: 0.8rem;
+  justify-content: space-between;
+  height: 28px;
+  border-top: 1px solid var(--card-track);
+  color: var(--card-gold);
+  font-size: 11px;
   font-weight: 700;
 }
-.sync-update-medals,
-.sync-update-scores {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.sync-update-best .card-history {
+  gap: 5px;
+  color: var(--card-muted);
 }
-.sync-update-scores {
-  justify-content: flex-end;
-  font-family: var(--number-font);
+.sync-update-best b {
+  font-size: 15px;
 }
-.sync-update-scores b {
-  color: var(--muted);
-  font-size: 18px;
-  font-weight: 600;
-}
-.sync-update-scores strong {
-  min-width: 82px;
-  font-size: 28px;
-  line-height: 1;
-  text-align: right;
-}
-.sync-update-arrow {
-  color: var(--muted);
-}
-.sync-update-medal {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-}
-.sync-update-medal img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.sync-update-best b:last-child {
+  color: var(--card-gold);
 }
 
 /* Records a sync could not save. */
