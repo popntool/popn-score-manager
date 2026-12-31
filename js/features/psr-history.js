@@ -1,17 +1,17 @@
-import { currentUser } from "../api/auth.js?v=20261231011";
+import { currentUser } from "../api/auth.js?v=20261231012";
 import {
   comparePsrSnapshot,
   deletePsrSnapshot,
   listPsrSnapshots,
   savePsrSnapshot,
-} from "../api/psr-history.js?v=20261231011";
-import { askConfirm } from "./dialogs.js?v=20261231011";
-import { runImageShare } from "./image-share.js?v=20261231011";
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231011";
-import { sharePopClassImage } from "../images/psr.js?v=20261231011";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231011";
-import { formatDateTime } from "../lib/format.js?v=20261231011";
-import { state } from "../state.js?v=20261231011";
+} from "../api/psr-history.js?v=20261231012";
+import { askConfirm } from "./dialogs.js?v=20261231012";
+import { runImageShare } from "./image-share.js?v=20261231012";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231012";
+import { sharePopClassImage } from "../images/psr.js?v=20261231012";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231012";
+import { formatDateTime } from "../lib/format.js?v=20261231012";
+import { state } from "../state.js?v=20261231012";
 
 let psrHistoryRows = [];
 async function renderPsrHistory() {

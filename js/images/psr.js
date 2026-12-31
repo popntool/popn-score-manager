@@ -13,10 +13,10 @@ import {
   preload,
   shareBlob,
   text,
-} from "./common.js?v=20261231011";
-import { roundedRect } from "../lib/canvas.js?v=20261231011";
-import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231011";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231011";
+} from "./common.js?v=20261231012";
+import { roundedRect } from "../lib/canvas.js?v=20261231012";
+import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231012";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231012";
 
 function scoreTileLayout(x, y, w, h) {
   // Banner is followed by exactly five horizontally aligned fields:
