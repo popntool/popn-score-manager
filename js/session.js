@@ -1,19 +1,20 @@
-import { isAdmin, loadVersions } from "./api/admin.js?v=20261231016";
-import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231016";
-import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231016";
-import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231016";
-import { loadRivals } from "./api/rivals.js?v=20261231016";
-import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231016";
-import { isConfigured } from "./api/supabase.js?v=20261231016";
-import { invalidateUserCache } from "./api/users.js?v=20261231016";
-import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231016";
-import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231016";
-import { setTheme } from "./features/settings.js?v=20261231016";
-import { activeTab } from "./features/tabs.js?v=20261231016";
-import { refreshUsers } from "./features/users.js?v=20261231016";
-import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231016";
-import { $, escapeHtml } from "./lib/dom.js?v=20261231016";
-import { state } from "./state.js?v=20261231016";
+import { isAdmin, loadVersions } from "./api/admin.js?v=20261231017";
+import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231017";
+import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231017";
+import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231017";
+import { loadRivals } from "./api/rivals.js?v=20261231017";
+import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231017";
+import { isConfigured } from "./api/supabase.js?v=20261231017";
+import { invalidateUserCache } from "./api/users.js?v=20261231017";
+import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231017";
+import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231017";
+import { renderSiteIntro } from "./features/site-intro.js?v=20261231017";
+import { setTheme } from "./features/settings.js?v=20261231017";
+import { activeTab } from "./features/tabs.js?v=20261231017";
+import { refreshUsers } from "./features/users.js?v=20261231017";
+import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231017";
+import { $, escapeHtml } from "./lib/dom.js?v=20261231017";
+import { state } from "./state.js?v=20261231017";
 
 let preferenceUserId = null,
   scoreLoadKey = "",
@@ -70,6 +71,7 @@ async function performRefreshAuth(resetPage = true) {
     rivalsLoadedUserId = null;
     document.body.classList.remove("auth-pending", "auth-guest", "auth-user");
     document.body.classList.add("auth-guest");
+    renderSiteIntro();
     $("#logoutButton").hidden = true;
     invalidateUserCache();
     state.userRows = [];

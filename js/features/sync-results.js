@@ -1,6 +1,6 @@
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231016";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231016";
-import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231016";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231017";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231017";
+import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231017";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";
@@ -81,7 +81,7 @@ const ARROW = '<span class="sync-update-arrow">→</span>';
 
 // The same row as in the score list, with the previous record and the gain above the new one.
 // An updated all-time record gets a line of its own.
-function syncUpdateCard(row) {
+export function syncUpdateCard(row) {
   const current = currentRecord(row),
     before = { score: row.oldVersionScore, code: row.oldCurrentMedal },
     gain = row.newVersionScore - row.oldVersionScore,
