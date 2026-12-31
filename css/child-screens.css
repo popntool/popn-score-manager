@@ -213,36 +213,6 @@ dialog input::file-selector-button {
 .image-share-section:first-of-type {
   margin-top: 3px !important;
 }
-.share-cover {
-  position: relative;
-  height: 119px;
-  margin: 0 calc(var(--inset) * -1);
-  overflow: hidden;
-  background: var(--surface-2);
-  color: var(--card-text);
-}
-.share-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(var(--veil), 0.93) 0 35%, rgba(var(--veil), 0.2) 100%);
-}
-.share-cover-body {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  gap: 8px;
-  height: 100%;
-  padding: 0 var(--inset);
-}
-.share-cover small {
-  color: var(--card-muted);
-}
-.share-cover strong {
-  font-size: 36px;
-  line-height: 36px;
-}
 .image-share-lead {
   padding-top: 14px;
 }

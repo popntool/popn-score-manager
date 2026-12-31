@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20270101002";
-import { fillBannerWall } from "./random-banners.js?v=20270101002";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20270101002";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20270101002";
-import { sharePopClassImage } from "../images/class-targets.js?v=20270101002";
-import { $ } from "../lib/dom.js?v=20270101002";
-import { initLevelRange } from "../lib/level-range.js?v=20270101002";
-import { popClassSelection } from "../lib/rating.js?v=20270101002";
-import { state } from "../state.js?v=20270101002";
+import { currentUser } from "../api/auth.js?v=20270101003";
+import { fillBannerWall } from "./random-banners.js?v=20270101003";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20270101003";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20270101003";
+import { sharePopClassImage } from "../images/class-targets.js?v=20270101003";
+import { $ } from "../lib/dom.js?v=20270101003";
+import { initLevelRange } from "../lib/level-range.js?v=20270101003";
+import { popClassSelection } from "../lib/rating.js?v=20270101003";
+import { state } from "../state.js?v=20270101003";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),
@@ -41,10 +41,10 @@ export async function runImageShare(button, task) {
 }
 
 // The top of each choice shows the banners that will be on the image.
-// Six cover it; a level with fewer songs repeats them.
+// Four cover it; a level with fewer songs repeats them.
 function bannersOf(rows) {
-  const urls = [...new Set(rows.map((row) => row.banner_url).filter(Boolean))].slice(0, 6);
-  return urls.length ? Array.from({ length: 6 }, (_, index) => urls[index % urls.length]) : [];
+  const urls = [...new Set(rows.map((row) => row.banner_url).filter(Boolean))].slice(0, 4);
+  return urls.length ? Array.from({ length: 4 }, (_, index) => urls[index % urls.length]) : [];
 }
 const songsBetween = (low, high) =>
   state.scores

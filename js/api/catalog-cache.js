@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20270101002";
-import { buildScoreCatalog, loadCatalogBase, loadUserScoreRows } from "./scores.js?v=20270101002";
+import { requireDb } from "./supabase.js?v=20270101003";
+import { buildScoreCatalog, loadCatalogBase, loadUserScoreRows } from "./scores.js?v=20270101003";
 
 const DB_NAME = "popn-score-manager-cache";
 const DB_VERSION = 1;

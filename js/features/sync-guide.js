@@ -1,4 +1,4 @@
-import { $ } from "../lib/dom.js?v=20270101002";
+import { $ } from "../lib/dom.js?v=20270101003";
 
 function openSyncDialog(from) {
   const dialog = $("#syncDialog");
