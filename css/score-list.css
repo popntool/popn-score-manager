@@ -33,7 +33,7 @@
   justify-content: space-between;
   gap: 6px;
   padding-top: 6px;
-  font-size: 11px;
+  font-size: 10.5px;
   line-height: 17px;
   text-align: left;
   white-space: nowrap;
@@ -54,7 +54,7 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  margin-right: 4px;
+  margin-right: 3px;
   background: var(--clear);
 }
 .medal-bar-line .cool-perfect,
