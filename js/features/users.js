@@ -1,9 +1,13 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231004";
-import { loadUsers } from "../api/users.js?v=20261231004";
-import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231004";
-import { state } from "../state.js?v=20261231004";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231005";
+import { loadUsers, searchUsers } from "../api/users.js?v=20261231005";
+import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231005";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231005";
+import { rankUsers } from "../lib/user-ranking.js?v=20261231005";
+import { state } from "../state.js?v=20261231005";
 
 const PAGE_SIZE = 50;
+export const refreshUserSortLabels = () => updateSortDirectionLabels($("#userSortField"), $("#userSortOrder"));
+
 // Renders the loaded rows; loading them is refreshUsers().
 export function renderUserPage(page = state.userPage) {
   state.userPage = renderUsers(state.userRows, page, new Set(state.rivals.map((x) => x.user_id)), state.myUserId);
@@ -14,7 +18,7 @@ export async function refreshUsers(reset = false) {
   const request = ++state.userRequest,
     version = state.selectedGameVersion?.id,
     search = $("#userSearchInput").value;
-  const rows = await loadUsers(search, version);
+  const everyone = await loadUsers(version);
   // An older search/version request must never overwrite a newer result or page.
   if (
     request !== state.userRequest ||
@@ -22,7 +26,8 @@ export async function refreshUsers(reset = false) {
     search !== $("#userSearchInput").value
   )
     return;
-  state.userRows = rows;
+  state.allUsers = everyone;
+  state.userRows = searchUsers(everyone, search);
   renderUserPage();
 }
 
@@ -54,13 +59,16 @@ function renderUsers(rows, page = 1, rivalIds = new Set(), myId = null) {
     }),
     pages = Math.ceil(sorted.length / PAGE_SIZE),
     current = Math.min(Math.max(1, Number(page) || 1), pages),
-    start = (current - 1) * PAGE_SIZE;
+    start = (current - 1) * PAGE_SIZE,
+    ranks = rankUsers(state.allUsers, field),
+    rankLabel = (user) =>
+      ranks.size ? `<span class="user-row-rank">${ranks.has(user.user_id) ? `${ranks.get(user.user_id)}位` : "－"}</span>` : "";
   list.innerHTML =
     sorted
       .slice(start, start + PAGE_SIZE)
       .map(
         (x) =>
-          `<article class="user-row-v3095"><strong class="user-row-name">${escapeHtml(x.username)}</strong>${x.user_id !== myId ? `<button type="button" class="rival-star ${rivalIds.has(x.user_id) ? "is-active" : ""}" data-rival-id="${escapeHtml(x.user_id)}" aria-label="${rivalIds.has(x.user_id) ? "ライバル解除" : "ライバル登録"}" aria-pressed="${rivalIds.has(x.user_id)}">${rivalIds.has(x.user_id) ? "★" : "☆"}</button>` : ""}<div class="user-row-metrics"><span class="user-row-metric"><small>最高クリア</small><strong>${x.highest_clear_level ? `Lv.${x.highest_clear_level}` : "－"}</strong></span><span class="user-row-metric"><small>ポップンクラス</small><strong>${x.official_popn_class == null ? "－" : Number(x.official_popn_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>PSR</small><strong>${x.pop_class == null ? "－" : Number(x.pop_class) < 0 ? "未集計" : Number(x.pop_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>ポプともID</small><strong class="poptomo-id">${x.poptomo_id ? `<button class="poptomo-copy" type="button" data-copy-poptomo="${escapeHtml(x.poptomo_id)}" aria-label="ポプともID ${escapeHtml(x.poptomo_id)} をコピー">${escapeHtml(x.poptomo_id)}</button>` : "－"}</strong></span></div></article>`,
+          `<article class="user-row-v3095"><strong class="user-row-name">${rankLabel(x)}${escapeHtml(x.username)}</strong>${x.user_id !== myId ? `<button type="button" class="rival-star ${rivalIds.has(x.user_id) ? "is-active" : ""}" data-rival-id="${escapeHtml(x.user_id)}" aria-label="${rivalIds.has(x.user_id) ? "ライバル解除" : "ライバル登録"}" aria-pressed="${rivalIds.has(x.user_id)}">${rivalIds.has(x.user_id) ? "★" : "☆"}</button>` : ""}<div class="user-row-metrics"><span class="user-row-metric"><small>最高クリア</small><strong>${x.highest_clear_level ? `Lv.${x.highest_clear_level}` : "－"}</strong></span><span class="user-row-metric"><small>ポップンクラス</small><strong>${x.official_popn_class == null ? "－" : Number(x.official_popn_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>PSR</small><strong>${x.pop_class == null ? "－" : Number(x.pop_class) < 0 ? "未集計" : Number(x.pop_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>ポプともID</small><strong class="poptomo-id">${x.poptomo_id ? `<button class="poptomo-copy" type="button" data-copy-poptomo="${escapeHtml(x.poptomo_id)}" aria-label="ポプともID ${escapeHtml(x.poptomo_id)} をコピー">${escapeHtml(x.poptomo_id)}</button>` : "－"}</strong></span></div></article>`,
       )
       .join("") +
     `<nav class="score-pager"><span>${sorted.length.toLocaleString("ja-JP")}人</span>${pagerControls(current, pages, "user-page")}</nav>`;
@@ -68,6 +76,7 @@ function renderUsers(rows, page = 1, rivalIds = new Set(), myId = null) {
 }
 
 export function initUsers() {
+  refreshUserSortLabels();
   $("#userSearchInput").addEventListener(
     "input",
     debounce(() => refreshUsers(true).catch(console.error), 350),
@@ -107,6 +116,7 @@ export function initUsers() {
     }
   });
   $("#userSortField").addEventListener("change", (event) => {
+    refreshUserSortLabels();
     $("#userSortOrder").value = event.target.value === "username" ? "asc" : "desc";
     renderUserPage(1);
   });

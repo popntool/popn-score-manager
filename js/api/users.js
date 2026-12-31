@@ -1,4 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231004";
+import { createMatcher, foldText } from "../lib/search-text.js?v=20261231005";
+import { requireDb } from "./supabase.js?v=20261231005";
 
 // Public user summaries change far less often than search text. Fetch the version's
 // public list once, cache it briefly, and filter username searches locally. This
@@ -14,13 +15,7 @@ export function invalidateUserCache() {
   entries.clear();
 }
 
-function normalized(value) {
-  return String(value || "")
-    .trim()
-    .toLocaleLowerCase("ja-JP");
-}
-
-async function loadBaseList(gameVersionId) {
+export async function loadUsers(gameVersionId = null) {
   const key = String(gameVersionId || "");
   const cached = entries.get(key);
   if (cached && cached.expires > Date.now()) return cached.promise;
@@ -56,9 +51,7 @@ async function loadBaseList(gameVersionId) {
   }
 }
 
-export async function loadUsers(search = "", gameVersionId = null) {
-  const rows = await loadBaseList(gameVersionId),
-    query = normalized(search);
-  if (!query) return rows;
-  return rows.filter((row) => normalized(row.username).includes(query));
+export function searchUsers(rows, search) {
+  const matches = createMatcher(search);
+  return rows.filter((row) => matches(foldText(row.username)));
 }

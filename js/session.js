@@ -1,17 +1,19 @@
-import { isAdmin, loadVersions } from "./api/admin.js?v=20261231004";
-import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231004";
-import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231004";
-import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231004";
-import { loadRivals } from "./api/rivals.js?v=20261231004";
-import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231004";
-import { isConfigured } from "./api/supabase.js?v=20261231004";
-import { invalidateUserCache } from "./api/users.js?v=20261231004";
-import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231004";
-import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231004";
-import { setTheme } from "./features/settings.js?v=20261231004";
-import { refreshUsers } from "./features/users.js?v=20261231004";
-import { $, escapeHtml } from "./lib/dom.js?v=20261231004";
-import { state } from "./state.js?v=20261231004";
+import { isAdmin, loadVersions } from "./api/admin.js?v=20261231005";
+import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231005";
+import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231005";
+import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231005";
+import { loadRivals } from "./api/rivals.js?v=20261231005";
+import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231005";
+import { isConfigured } from "./api/supabase.js?v=20261231005";
+import { invalidateUserCache } from "./api/users.js?v=20261231005";
+import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231005";
+import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231005";
+import { setTheme } from "./features/settings.js?v=20261231005";
+import { activeTab } from "./features/tabs.js?v=20261231005";
+import { refreshUsers } from "./features/users.js?v=20261231005";
+import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231005";
+import { $, escapeHtml } from "./lib/dom.js?v=20261231005";
+import { state } from "./state.js?v=20261231005";
 
 let preferenceUserId = null,
   scoreLoadKey = "",
@@ -74,6 +76,7 @@ async function performRefreshAuth(resetPage = true) {
     state.userRequest++;
     preferenceUserId = null;
     state.officialPopnClass = null;
+    clearViewState();
     $("#playerName").textContent = "";
     $("#officialPopnClass").textContent = "－";
     state.isAdmin = false;
@@ -145,8 +148,11 @@ async function performRefreshAuth(resetPage = true) {
     }
     populateVersionFilter();
     if (state.isAdmin) populateAdminMasterFilters().catch((error) => console.error(error));
-    applyFilters(resetPage);
-    $("#scoreOverview").hidden = false;
+    // Only the first load of the page restores; later refreshes find nothing to restore.
+    const restored = restoreViewState();
+    applyFilters(restored ? false : resetPage);
+    if (activeTab() === "scores") $("#scoreOverview").hidden = false;
+    if (restored) openRestoredTab(restored.tab);
   } finally {
     if (showLoading) setScoreLoading(false);
   }
@@ -177,7 +183,7 @@ export function initSession() {
     localStorage.setItem("popn-game-version", found.id);
     try {
       await refreshAuth();
-      if ($(".tabs button.active")?.dataset.tab === "users") await refreshUsers(true);
+      if (activeTab() === "users") await refreshUsers(true);
     } catch (error) {
       state.selectedGameVersion = previous;
       event.target.value = previous.id;

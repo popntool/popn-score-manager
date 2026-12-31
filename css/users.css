@@ -7,6 +7,8 @@
 }
 .user-sort-controls {
   margin-top: 8px;
+  /* Room for the four-character direction names on narrow phones. */
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.45fr);
 }
 #userList .user-row-v3095 {
   display: grid !important;
@@ -298,4 +300,13 @@ html[data-theme="dark"] #userList .user-row-v3095 {
     width: 32px;
     height: 32px;
   }
+}
+
+/* Position in the selected ranking. */
+#userList .user-row-rank {
+  display: inline-block;
+  min-width: 2.8em;
+  margin-right: 6px;
+  color: var(--focus);
+  font-variant-numeric: tabular-nums;
 }

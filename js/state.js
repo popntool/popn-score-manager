@@ -4,6 +4,8 @@ export const state = {
   scores: [],
   scorePage: 1,
   scoreDataDirty: true,
+  // Everyone in the selected version, and the part of it that matches the search.
+  allUsers: [],
   userRows: [],
   userPage: 1,
   userRequest: 0,
