@@ -1,182 +1,309 @@
-/* Admin screens. */
+/* Admin screens: edge-to-edge rows like the rest of the site. */
+.file-row {
+  position: relative;
+}
 .file-row input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
-.admin-tabs {
-  grid-template-columns: repeat(5, 1fr);
-}
-.admin-tabs button {
+#menuDialog #adminMenuMount .setting-row strong {
   color: var(--text);
-  font-weight: 900;
 }
-.admin-toolbar {
+#menuDialog #adminMenuMount .setting-row > b {
+  flex: none;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Every section stays in view, so pending requests are not hidden off screen. */
+.admin-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
   margin-bottom: 12px;
 }
+.admin-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.admin-tab-count {
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #c62840;
+  color: #fff;
+  font-family: var(--number-font);
+  font-size: 0.8rem;
+  line-height: 20px;
+}
+.admin-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.admin-toolbar input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: 0;
+}
+.admin-toolbar button {
+  flex: none;
+  min-height: 44px;
+  white-space: nowrap;
+}
+#adminPanel .sub-button {
+  border: 0;
+  background: var(--surface-2);
+}
+#adminPanel .sub-button.danger-button {
+  color: var(--danger);
+}
+#adminPanel button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.admin-master-filters,
+.admin-correction-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.admin-master-filters select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background-color: var(--field-fill);
+}
+.admin-correction-controls button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Rows. */
 .admin-content {
   display: grid;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 -16px;
+}
+.admin-content > .score-pager {
+  padding-top: 14px;
 }
 .admin-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  padding: 12px;
+  padding: 14px 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 .admin-card > div:first-child {
   display: grid;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
+}
+.admin-card :is(p, strong, small, .correction-target div) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-card strong {
+  line-height: 1.45;
 }
 .admin-card small {
   display: block;
   color: var(--muted);
+  line-height: 1.5;
 }
 .admin-card p {
   white-space: pre-wrap;
-  word-break: break-word;
 }
 .admin-actions {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 8px;
 }
 .admin-actions button {
-  background: var(--blue);
-  color: #10234e;
-  font-weight: 800;
+  flex: 1;
+  min-height: 44px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .admin-reply {
-  padding: 8px;
-  background: var(--surface-2);
+  padding: 8px 10px;
   border-radius: 8px;
-}
-#adminEditFields {
-  display: grid;
-  gap: 10px;
-}
-.master-levels {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
-}
-.master-levels input {
-  text-align: center;
-}
-.request-card p {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.request-chart span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  font-weight: 900;
-}
-.banner-upload input {
-  padding: 7px;
   background: var(--surface-2);
-}
-.request-card .admin-actions {
-  align-items: center;
-  width: auto;
-  flex: none;
-  margin: 0;
-  gap: 5px;
-}
-.admin-master-filters select {
-  width: 100%;
-  height: 38px;
-  min-height: 38px;
-  border-width: 2px;
-  border-radius: 10px;
-  background-color: var(--page);
-  color: var(--text);
-  padding-left: 10px;
-}
-.admin-master-filters {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.admin-toolbar input {
-  height: 38px;
-  min-height: 38px;
-}
-.master-song-card {
-  align-items: stretch;
-  gap: 8px;
-  padding: 7px 8px;
-}
-.master-song-card .admin-card-main {
-  flex: 1;
-  display: grid !important;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 8px;
-  align-items: center;
-}
-.master-song-card .admin-card-main img,
-.master-song-card .admin-no-image {
-  display: grid;
-  width: 96px;
-  height: 38px;
-  max-height: none;
-  place-items: center;
-  object-fit: contain;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 900;
-  background: var(--page) !important;
-}
-.master-song-copy {
-  display: grid;
-  gap: 1px;
-  min-width: 0;
-  line-height: 1.2;
-}
-.master-song-copy strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-.master-song-copy small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.65rem;
-}
-.master-song-card > [data-edit-song] {
-  flex: 0 0 auto;
-  align-self: stretch;
-  min-height: 38px;
-  padding: 5px 10px;
-}
-.feedback-admin-card {
-  align-items: stretch;
-}
-.feedback-admin-card > div:first-child {
-  flex: 1;
-}
-.feedback-admin-card .admin-actions {
-  align-content: center;
-}
-.feedback-sender {
-  color: var(--text) !important;
-  font-weight: 800;
 }
 .feedback-history-card .admin-reply {
   display: grid;
   gap: 2px;
+}
+#adminPanel .feedback-card-title {
+  justify-content: flex-start;
+}
+#adminPanel .feedback-card-title .status {
+  white-space: nowrap;
+}
+.request-chart {
+  display: flex;
+}
+.admin-no-image {
+  display: grid;
+  place-items: center;
+  height: 58px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.banner-request-admin-main img {
+  width: 244px;
+  height: 58px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left;
+}
+.banner-request-admin-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Song master: the banner is the row's backdrop, as in the score list. */
+.master-song-card {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 3px;
+  padding: 8px 10px 10px;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--card-text);
+}
+.master-song-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(var(--veil), 0.5) 56px, rgba(var(--veil), 0.92) 74px);
+}
+.master-song-card > :not(.card-backdrop) {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+}
+.master-song-card > .card-backdrop {
+  position: absolute;
+}
+.master-song-card > .main-button {
+  min-width: 72px;
+  min-height: 44px;
+}
+.master-song-copy,
+.master-song-levels {
+  grid-column: 1 / -1;
+}
+.master-song-card > .card-banner.is-empty,
+.master-song-card > .master-song-copy {
+  display: grid;
+}
+.master-song-copy small {
+  color: var(--card-muted);
+  font-size: 0.75rem;
+}
+.master-song-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.master-song-level {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.master-song-level small {
+  color: var(--card-muted);
+  font-size: 0.72rem;
+}
+
+/* Correction requests: the checkbox sits beside the text, the buttons below. */
+.correction-card {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+.correction-check input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 1px 0 0;
+}
+.correction-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.correction-main label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+.correction-main select {
+  width: 100%;
+  min-width: 0;
+}
+.correction-card .admin-actions {
+  grid-column: 1 / -1;
+}
+
+/* Editor. */
+#adminEditFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+#adminEditFields :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+}
+#adminEditFields .check-row input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+}
+#adminEditFields .check-row {
+  min-height: 32px;
+}
+.master-levels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.master-levels input {
+  padding-right: 4px;
+  padding-left: 4px;
+  text-align: center;
+}
+.master-wiki-value,
+.master-wiki-note {
+  color: var(--muted);
+  font-size: 0.72rem;
 }
 .banner-source-link {
   margin: 0;
@@ -188,327 +315,26 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.banner-admin-card {
-  align-items: stretch;
-}
-.banner-request-admin-main {
-  display: grid;
-  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-}
-.banner-request-admin-main img {
-  display: block;
-  width: 100%;
-  max-height: 86px;
-  object-fit: contain;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--page);
-}
-.banner-request-admin-copy {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
 
-/* Requests: one line per item, without extra card height. */
-.request-card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-}
-.request-card > .request-card-content {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  min-width: 0;
-}
-.request-card .request-card-content > strong {
-  font-size: 0.95rem;
-  min-width: 0;
-}
-.request-card .request-chart {
-  display: flex;
-  gap: 4px;
-  margin: 0;
-}
-.request-card .request-chart span {
-  padding: 3px 6px;
-  font-size: 0.76rem;
-  white-space: nowrap;
-}
-.request-card .request-meta {
-  flex-basis: 100%;
-  font-size: 0.73rem;
-  line-height: 1.25;
-}
-#adminEditDialog {
-  overflow-x: hidden;
-}
-#adminEditDialog form,
-#adminEditFields,
-#adminEditFields > * {
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-#adminEditFields input,
-#adminEditFields select {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-#adminEditFields .form-grid,
-#adminEditFields .master-levels {
-  min-width: 0;
-}
-#adminEditFields .form-grid > label,
-#adminEditFields .master-levels > label {
-  min-width: 0;
-}
-#adminEditFields .master-levels-with-wiki {
-  align-items: start;
-}
-#adminEditFields .master-wiki-value {
-  display: block;
-  min-height: 1.35em;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 0.66rem;
-  font-weight: 800;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-#adminEditFields .master-wiki-note {
-  display: block;
-  margin-top: -4px;
-  color: var(--muted);
-  font-size: 0.66rem;
-}
-
-/* Correction requests. */
-.admin-correction-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0;
-}
-.admin-correction-controls[hidden] {
-  display: none !important;
-}
-.admin-correction-controls button {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 9px 12px;
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 700;
-}
-.correction-card {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.correction-check input {
-  width: 20px;
-  height: 20px;
-}
-.correction-main {
-  display: grid;
-  gap: 7px;
-  flex: 1;
-  min-width: 0;
-}
-.correction-main small {
-  display: block;
-}
-.correction-main label {
-  display: grid;
-  gap: 4px;
-  font-size: 0.8rem;
-}
-.correction-main select {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  height: 38px;
-}
-.correction-card .admin-actions {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-/* Song master toolbar: keep action labels readable on narrow screens. */
-#adminPanel .admin-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-#adminPanel .admin-toolbar #adminSearch {
-  flex: 1 1 auto;
-  width: 0;
-  min-width: 0;
-}
-#adminPanel .admin-toolbar #adminWikiSyncButton,
-#adminPanel .admin-toolbar #adminAddButton {
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 0;
-  white-space: nowrap;
-  writing-mode: horizontal-tb;
-  word-break: keep-all;
-  overflow-wrap: normal;
-  padding: 8px 12px;
-  min-height: 40px;
-}
-#adminPanel .admin-tabs {
-  display: flex;
-  gap: 6px;
-  margin: 0 -14px 12px;
-  padding: 2px 14px 6px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
-#adminPanel .admin-tabs button {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
-  white-space: nowrap;
-}
-.admin-tab-count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: #c62840;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 900;
-  line-height: 1;
-}
-#adminPanel .admin-card p,
-#adminPanel .admin-card strong,
-#adminPanel .admin-card small {
-  overflow-wrap: anywhere;
-}
-#adminPanel .admin-actions button {
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  white-space: nowrap;
-}
-#adminPanel .admin-actions button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-#adminPanel .admin-actions .admin-reject {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--text);
-}
-#adminPanel .admin-actions .danger-button {
-  border-color: #c62828;
-  background: #fff0f0;
-  color: #a51414;
-}
-html[data-theme="dark"] #adminPanel .admin-actions .danger-button {
-  border-color: #d9667a;
-  background: #4a2030;
-  color: #ffc2cc;
-}
-#adminPanel .feedback-card-title {
-  justify-content: flex-start;
-}
-#adminPanel .feedback-card-title .status {
-  white-space: nowrap;
-}
-#menuDialog #adminMenuMount .setting-row > b {
-  flex: none;
-  white-space: nowrap;
-}
-
-@media (max-width: 650px) {
-  .correction-card {
-    align-items: flex-start;
-    flex-wrap: wrap;
+@media (min-width: 700px) {
+  .admin-tabs {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
-  #adminPanel .admin-card:not(.master-song-card):not(.correction-card) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+  .admin-master-filters,
+  .admin-correction-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  #adminPanel .admin-card:not(.master-song-card) > div:first-child {
-    width: 100%;
+  .admin-content {
+    margin: 0;
   }
-  #adminPanel .correction-card > .correction-main {
-    width: auto;
-  }
-  #adminPanel .request-card > .request-card-content {
+  .admin-card:not(.master-song-card) {
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
-  #adminPanel .admin-actions {
-    width: 100%;
-    justify-content: flex-end;
-    gap: 8px;
+  .admin-card.correction-card {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
   }
-  #adminPanel .banner-request-admin-main {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #adminPanel .admin-master-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  #adminPanel .master-song-copy strong {
-    white-space: normal;
-  }
-  #adminPanel .master-song-copy small {
-    font-size: 0.7rem;
-    white-space: normal;
-  }
-  #adminPanel .admin-correction-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  #adminEditDialog form {
-    padding: 16px;
-  }
-  #adminEditFields .master-levels {
-    gap: 5px;
-  }
-  #adminEditFields .master-levels input {
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-  #adminEditFields .master-wiki-value {
-    font-size: 0.6rem;
-  }
-}
-
-@media (max-width: 420px) {
-  #adminPanel .admin-toolbar {
-    gap: 6px;
-  }
-  #adminPanel .admin-toolbar #adminWikiSyncButton,
-  #adminPanel .admin-toolbar #adminAddButton {
-    padding: 8px 9px;
-    font-size: 0.78rem;
+  .correction-card .admin-actions {
+    grid-column: auto;
   }
 }

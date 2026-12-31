@@ -1,36 +1,36 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231006";
-import { escapeHtml } from "../lib/dom.js?v=20261231006";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231006";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231006";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231007";
+import { escapeHtml } from "../lib/dom.js?v=20261231007";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231007";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231007";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
-const currentRecord = (row) => ({ score: Number(row.version_score) || 0, code: codeOf(currentMedalCode(row)) });
-const isUnplayed = ({ score, code }) => score <= 0 && code === "none";
+export const currentRecord = (row) => ({ score: Number(row.version_score) || 0, code: codeOf(currentMedalCode(row)) });
+export const isUnplayed = ({ score, code }) => score <= 0 && code === "none";
 
-function medalHtml({ score, code }) {
+export function medalHtml({ score, code }) {
   if (isCoolPerfect(score)) return `<img class="card-medal" src="${COOL_PERFECT.url}" alt="COOL PERFECT">`;
   if (code === "none") return '<span class="card-medal is-empty" aria-label="メダルなし">－</span>';
   const info = medalInfo(code);
   return `<img class="card-medal" src="${escapeHtml(info.url)}" alt="${escapeHtml(info.label)}" loading="lazy">`;
 }
 
-function rankHtml({ score, code }) {
+export function rankHtml({ score, code }) {
   const rank = rankFromScore(score, code);
   return `<img class="card-rank" src="${rankImageUrl(rank)}" alt="ランク${rank}" loading="lazy">`;
 }
 
 // The banner, and the same banner enlarged behind the row under a veil.
-function bannerHtml(row) {
+export function bannerHtml(row) {
   if (!row.banner_url) return '<div class="card-banner is-empty">NO IMAGE</div>';
   const url = escapeHtml(row.banner_url);
   return `<img class="card-backdrop" src="${url}" alt="" aria-hidden="true" loading="lazy"><img class="card-banner" src="${url}" alt="" loading="lazy">`;
 }
 
-const chartTag = (row) =>
+export const chartTag = (row) =>
   `<span class="chart-tag ${escapeHtml(String(row.chart || "").toLowerCase())}">${CHART_LABELS[row.chart] || escapeHtml(row.chart)} ${Number(row.level) || "－"}</span>`;
 
-function gaugeHtml(record) {
+export function gaugeHtml(record) {
   if (isUnplayed(record))
     return '<div class="card-gauge"><span class="gauge-line"><b></b><i></i><b></b></span><span class="gauge-note">今作は未プレー</span></div>';
   const { from, to, percent, remaining, needsClear } = rankProgress(record.score, record.code);
@@ -41,6 +41,9 @@ function gaugeHtml(record) {
       : `あと <b>${remaining.toLocaleString("ja-JP")}</b>`;
   return `<div class="card-gauge${to ? "" : " is-top"}"><span class="gauge-line"><b>${from}</b><i><span style="width:${percent}%"></span></i><b>${to || ""}</b></span><span class="gauge-note">${note}</span></div>`;
 }
+
+export const cardFoot = (row) =>
+  `<div class="card-foot">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><h2 class="card-title">${escapeHtml(row.title)}</h2></div>${gaugeHtml(currentRecord(row))}</div>`;
 
 export function songCard(row) {
   const history = historyRecord(row),
@@ -55,17 +58,17 @@ export function songCard(row) {
  ${bannerHtml(row)}
  <div class="card-record"><div class="card-record-top"><span class="card-psr">${unplayed ? "" : `PSR <b>${songPopClass(row).toFixed(2)}</b>`}</span><span class="card-history">歴代 ${historyValue}</span></div>
  <div class="card-current">${unplayed ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(current)}${rankHtml(current)}<strong class="card-score">${current.score}</strong>`}</div></div>
- <div class="card-foot">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><h2 class="card-title">${escapeHtml(row.title)}</h2></div>${gaugeHtml(current)}</div>
+ ${cardFoot(row)}
  <button class="card-open" type="button" data-open-song="${escapeHtml(row.id)}" aria-label="${escapeHtml(label)}"></button>
 </article>`;
 }
 
-// Heading of the song detail and score editor dialogs: the same look, with room for the full names.
+// Heading of the song detail and score editor screens: the same look, with room for the full names.
 export const songHero = (row) =>
   `<div class="song-hero">${bannerHtml(row)}<div class="song-hero-names">${chartTag(row)}<div class="card-names"><span class="card-genre">${escapeHtml(row.genre)}</span><strong class="card-title">${escapeHtml(row.title)}</strong></div></div></div>`;
 
 export function songRecords(row) {
-  const line = (label, record) =>
-    `<div class="song-record"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
-  return `<div class="song-records">${line("今作", currentRecord(row))}${line("歴代", historyRecord(row))}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
+  const line = (label, record, className = "") =>
+    `<div class="song-record${className}"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
+  return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row), " is-current")}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
 }

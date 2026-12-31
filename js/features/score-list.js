@@ -1,6 +1,6 @@
-import { songCard } from "./song-card.js?v=20261231006";
-import { compareCharts } from "../lib/charts.js?v=20261231006";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231006";
+import { songCard } from "./song-card.js?v=20261231007";
+import { compareCharts } from "../lib/charts.js?v=20261231007";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231007";
 import {
   COOL_PERFECT,
   canonicalMedalCode,
@@ -11,8 +11,8 @@ import {
   isNoPlay,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231006";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231006";
+} from "../lib/medals.js?v=20261231007";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231007";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.
@@ -29,17 +29,6 @@ export const DEFAULT_SCORE_SORT_ORDER = {
   version: "desc",
   wiki_difficulty: "desc",
 };
-
-// The loading screen shows the banners from the last visit; the browser still has those files.
-function rememberLoadingBanners(rows) {
-  const urls = [...new Set(rows.map((row) => row.banner_url).filter(Boolean))].slice(0, 8);
-  if (urls.length < 8) return;
-  try {
-    localStorage.setItem("psm-loading-banners", JSON.stringify(urls));
-  } catch {
-    // Storage unavailable: the loading screen uses its own set.
-  }
-}
 
 export function renderScores(rows, page = 1) {
   const list = document.querySelector("#scoreList");
@@ -102,7 +91,6 @@ export function renderScores(rows, page = 1) {
     pages = Math.ceil(sorted.length / PAGE_SIZE),
     current = Math.min(Math.max(1, Number(page) || 1), pages),
     start = (current - 1) * PAGE_SIZE;
-  rememberLoadingBanners(sorted.slice(start, start + PAGE_SIZE));
   list.innerHTML =
     sorted
       .slice(start, start + PAGE_SIZE)

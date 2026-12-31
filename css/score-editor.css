@@ -1,310 +1,119 @@
-/* Score editor. */
-.medal-picker-button {
-  font-weight: 800;
+/* Score editor: pick 歴代 or 今作, then edit its score and medal below. */
+#manualForm {
+  gap: 0;
 }
-.medal-picker {
-  max-height: 330px;
-  overflow: auto;
-  padding: 7px;
-  border: 1px solid var(--line);
+.account-dialog-header .manual-save {
+  min-height: 42px;
+  padding: 6px 14px;
+  min-width: 84px;
+  margin-right: 8px;
+}
+.manual-kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 0;
+}
+.manual-kind {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 0;
   border-radius: 8px;
-}
-.medal-picker button {
-  gap: 7px;
+  background: var(--surface-2);
   color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
   text-align: left;
 }
-.medal-picker span {
-  font-size: 0.72rem;
+.manual-kind[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text);
 }
-.history-score-input {
-  font-weight: 900;
+.manual-kind-record {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
 }
-.history-score-input small {
+.manual-kind-record strong {
+  flex: 1;
+  font-family: var(--number-font);
+  font-size: 26px;
+  line-height: 1;
+  text-align: right;
+}
+dialog.psm-child-dialog .manual-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.manual-score span {
+  flex: 1;
+}
+#manualForm .manual-score > input {
+  width: 210px;
+  height: 64px;
+  padding: 0 14px;
+  font-family: var(--number-font);
+  font-size: 46px;
+  font-weight: 700;
+  text-align: right;
+  appearance: textfield;
+}
+.manual-score > input::-webkit-inner-spin-button {
+  display: none;
+}
+#manualError {
+  margin-top: 8px;
+}
+#manualForm .song-record-foot {
+  padding-top: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.manual-medal-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0 8px;
+  font-size: 0.95rem;
+}
+.manual-medal-title small {
   color: var(--muted);
   font-weight: 400;
 }
-.rank-text {
-  text-align: center;
-  line-height: 1;
+/* Four per row keeps full combos, clears and failures on lines of their own. */
+.manual-medals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
-body > .psm-floating-medal-picker > .compact-medal-option .compact-medal-empty {
+.manual-medals button {
   display: grid;
   place-items: center;
-}
-body > .psm-floating-medal-picker > .compact-medal-option.rank-filter-option .compact-medal-empty {
-  font-size: 0.9rem;
-  font-weight: 900;
-}
-.manual-popclass {
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
-.medal-picker-button.cool-perfect-active::before,
-.medal-picker-button.cool-perfect-active::after {
-  display: none !important;
-}
-.medal-picker-button.cool-perfect-active > img {
-  visibility: visible !important;
-}
-.medal-picker-button.cool-perfect-active > span {
-  visibility: hidden !important;
-}
-#manualDialog #currentMedalPicker {
-  margin-top: 6px;
-}
-#manualDialog .manual-popclass {
-  box-shadow: none;
-}
-#manualDialog .medal-picker {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 6px;
-}
-#manualDialog .medal-picker button {
-  display: grid;
-  place-items: center;
-  min-height: 54px;
-  padding: 6px;
-  border: 1px solid var(--line);
+  height: 56px;
+  padding: 0;
+  border: 0;
   border-radius: 8px;
-  background: var(--surface);
-}
-#manualDialog .medal-picker button img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-#manualDialog .compact-medal-empty {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  font-weight: 900;
-  color: var(--muted);
-}
-#manualDialog .medal-picker button:hover {
   background: var(--surface-2);
-}
-#manualDialog .medal-picker button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
-}
-#manualDialog #currentMedalPickerButton[aria-expanded="true"] {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
-}
-#manualDialog {
-  box-sizing: border-box;
-  max-width: calc(100vw - 18px);
-}
-#manualDialog #manualForm {
-  box-sizing: border-box;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  gap: 7px;
-}
-#manualDialog #manualForm > * {
-  min-width: 0;
-  max-width: 100%;
-}
-#manualDialog #manualForm > h2 {
-  margin: 0 36px 5px 0;
-  line-height: 1.25;
-}
-#manualDialog .manual-meta {
-  display: grid;
-  margin-bottom: 6px;
-}
-#manualDialog .manual-meta-row {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  align-items: baseline;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-#manualDialog .manual-meta-row > strong {
-  color: var(--muted);
-  font-weight: 700;
-}
-#manualDialog .manual-meta-value {
-  overflow-wrap: anywhere;
-}
-#manualDialog .manual-meta-row:has(.manual-meta-value[hidden]) {
-  display: none;
-}
-#manualDialog .manual-score-sections {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  gap: 12px;
-  margin-top: 4px;
-}
-#manualDialog .manual-score-section {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-}
-#manualDialog .manual-score-section h3 {
-  margin: 0 0 3px;
-  font-size: 0.93rem;
-  font-weight: 850;
-  line-height: 1.25;
-}
-#manualDialog .manual-score-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
-  align-items: start;
-  width: 100%;
-  min-width: 0;
-}
-#manualDialog .manual-score-grid > label,
-#manualDialog .manual-score-grid > .history-score-input {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  min-width: 0;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 0.78rem;
-}
-#manualDialog .manual-score-grid .medal-picker-button,
-#manualDialog .manual-score-grid .rank-badge,
-#manualDialog .manual-score-grid input:not([type="hidden"]) {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 48px;
-  min-height: 48px;
-  max-width: 100%;
-  margin: 0;
-  padding: 2px 4px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--field-fill);
   color: var(--text);
-  box-shadow: none;
+  font-size: 0.85rem;
 }
-#manualDialog .manual-score-grid .medal-picker-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
+.manual-medals button:last-child {
+  grid-column: 1 / -1;
+  height: 44px;
 }
-#manualDialog .manual-score-grid .medal-picker-button img,
-#manualDialog #medalPickerButton img,
-#manualDialog #medalPickerButton.cool-perfect-active > img {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  min-height: 30px !important;
-  max-width: 30px !important;
-  max-height: 30px !important;
-  object-fit: contain;
-}
-#manualDialog .manual-score-grid #currentMedalPickerButton img {
-  object-fit: contain;
-}
-#manualDialog .manual-score-grid .rank-badge {
-  border-color: transparent;
-  font-style: normal;
-}
-#manualDialog .manual-score-grid .rank-badge img {
-  width: auto;
-  height: 30px;
-  max-width: 100%;
-  object-fit: contain;
-}
-#manualDialog .manual-score-grid .rank-badge.is-empty {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-#manualDialog .manual-score-grid input:not([type="hidden"]) {
-  font-family: var(--number-font);
-  font-size: 24px !important;
-  font-weight: 700;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-#manualDialog .manual-score-grid .history-score-input small {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-#manualDialog .manual-summary-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 7px;
-  margin: 2px 0 0;
-}
-#manualDialog .manual-summary-grid > label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 3px;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+.manual-medals button[aria-pressed="true"] {
   background: transparent;
-  line-height: 1.25;
+  box-shadow: inset 0 0 0 2px var(--text);
 }
-#manualDialog .manual-summary-grid .manual-popclass {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  width: 100%;
+.manual-medals button:disabled {
+  opacity: 0.4;
+}
+.manual-medals img {
+  width: 40px;
   height: 40px;
-  min-height: 40px;
-  margin: 0;
-  border: 0;
-  border-radius: 8px;
-  background: var(--field-fill);
-  font-family: var(--number-font);
-  font-size: 24px;
+  object-fit: contain;
 }
-#manualDialog .medal-picker[hidden] {
-  display: none !important;
-}
-#manualDialog .dialog-actions {
-  margin-top: 4px;
-}
-#manualDialog .dialog-actions button {
-  min-height: 40px;
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-
-@media (max-width: 480px) {
-  #manualDialog .medal-picker {
-    gap: 6px;
-  }
-  #manualDialog .medal-picker button {
-    min-height: 48px;
-    padding: 5px;
-  }
-  #manualDialog .medal-picker button img,
-  #manualDialog .compact-medal-empty {
-    width: 24px;
-    height: 24px;
-  }
-}
-

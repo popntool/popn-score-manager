@@ -1,83 +1,179 @@
-/* Dialog shell and menu. This file owns the frame, header, shared controls and spacing of every menu screen;
+/* Screens opened over the site. This file owns the frame, header, shared controls and the menu;
    content that belongs to one screen is styled in that screen's file. */
 dialog {
-  width: min(520px, calc(100% - 24px));
+  box-sizing: border-box;
   padding: 0;
+  border: 0;
+  background: var(--page);
   color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
 }
-dialog form {
-  position: relative;
-  display: grid;
-  gap: 14px;
-  padding: 22px;
+dialog::backdrop {
+  background: rgba(8, 10, 16, 0.62);
 }
 dialog label {
   display: grid;
   gap: 5px;
-  font-weight: 800;
+  font-weight: 700;
 }
-.dialog-close {
-  position: absolute;
-  right: 10px;
-  top: 8px;
+dialog form {
   display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 50%;
-  color: var(--text);
-  font-size: 1.25rem;
-  line-height: 1;
-  z-index: 2;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
-.dialog-actions {
-  justify-content: flex-end;
-}
-.menu-section-title {
-  padding: 4px 2px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  border-bottom: 1px solid var(--line);
-  border-color: var(--line);
-  letter-spacing: 0.07em;
-}
-.menu-dialog,
-.menu-modal,
-.menu-modal > * {
+
+/* Full screens: edge to edge on phones, a centred column on wide windows. */
+dialog.psm-child-dialog {
+  --inset: 16px;
+  width: 100%;
   max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 var(--inset) calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.menu-modal .setting-row {
+/* The last block, the actions, stays at the bottom even when the form is short. */
+dialog.psm-child-dialog > form:only-child {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 12px 14px;
-  transition:
-    background-color 0.16s,
-    transform 0.16s;
+  min-height: 100%;
 }
-.menu-modal .setting-row > span {
+dialog.psm-child-dialog > form:only-child > * {
+  flex: none;
+}
+.account-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--header-height);
+  margin: 0 calc(var(--inset) * -1);
+  padding: env(safe-area-inset-top, 0px) 8px 0 4px;
+  background: var(--page);
+}
+.account-dialog-header :is(h1, h2) {
+  flex: 1;
   min-width: 0;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
-.menu-modal .setting-row small {
+.account-dialog-header h1 {
+  padding-left: 12px;
+}
+/* The label stays for screen readers; the arrow is drawn in its place. */
+.dialog-back,
+.dialog-close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0;
+}
+.dialog-back {
+  order: -1;
+}
+.dialog-back::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  transform: translateX(3px) rotate(45deg);
+}
+.dialog-close::before {
+  content: "×";
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Short messages rise from the bottom edge, where the main tabs are. */
+.message-dialog {
+  position: fixed;
+  width: 100%;
+  max-width: 560px;
+  margin: auto auto 0;
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.message-dialog h2 {
+  margin-right: 46px;
+  font-size: 1.15rem;
+}
+.message-dialog .dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+}
+.message-dialog p {
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 #noticeMessage {
   white-space: pre-wrap;
-  line-height: 1.6;
 }
-body > .psm-floating-medal-picker > .compact-medal-option img,
-body > .psm-floating-medal-picker > .compact-medal-option .compact-medal-empty {
-  display: block;
-  width: 28px;
-  height: 28px;
+
+/* Shared fields and actions. */
+.dialog-actions > button {
+  flex: 1;
+}
+.dialog-actions > .main-button:not(:only-child) {
+  flex: 2;
+}
+dialog :is(.main-button, .sub-button) {
+  min-height: 48px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+dialog .sub-button {
+  border: 0;
+  background: var(--surface-2);
+}
+dialog.psm-child-dialog .dialog-actions {
+  position: sticky;
+  bottom: calc((20px + env(safe-area-inset-bottom, 0px)) * -1);
+  z-index: 3;
+  margin: auto calc(var(--inset) * -1) calc((20px + env(safe-area-inset-bottom, 0px)) * -1);
+  padding: 10px var(--inset) calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+dialog.psm-child-dialog label:not(.check-row) {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+dialog.psm-child-dialog .check-row {
+  min-width: 0;
+  line-height: 1.45;
+}
+dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  min-width: 0;
   max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--field-fill);
+  color: var(--text);
+  font-size: 1rem;
+}
+dialog .error:empty {
+  display: none;
 }
 .admin-master-filters select,
 .default-level-row select {
@@ -92,266 +188,171 @@ body > .psm-floating-medal-picker > .compact-medal-option .compact-medal-empty {
   background-size: 6px 6px;
   padding-right: 25px;
 }
-.dialog-back {
-  justify-self: end;
+body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-medal-empty) {
+  display: grid;
   place-items: center;
-}
-.menu-modal .setting-row:active {
-  transform: scale(0.995);
-}
-dialog::backdrop {
-  background: rgba(8, 10, 16, 0.62);
-}
-#usersPanel .search,
-#usersPanel .search input,
-#usersPanel .list-sort-controls select,
-#manualDialog input:not([type="hidden"]),
-#manualDialog .manual-popclass,
-#manualDialog .rank-badge,
-#manualDialog .medal-picker-button,
-#imageShareDialog select {
-  background-color: var(--field-fill) !important;
-  color: var(--text);
-}
-#menuDialog .setting-row {
-  margin: 0;
-  box-sizing: border-box;
-}
-
-/* Menu: two-column tiles at every width. */
-#menuDialog .menu-tile-group {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-#menuDialog .menu-tile-group + .menu-tile-group {
-  margin-top: 22px;
-}
-#menuDialog .menu-tile-group > .menu-section-title {
-  margin: 0;
-  padding: 0 0 9px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-#menuDialog .menu-tile-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-}
-#menuDialog .menu-tile {
-  min-width: 0;
-  min-height: 78px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 7px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--text);
-  text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  transition:
-    background-color 0.15s;
-}
-#menuDialog .menu-tile:is(:hover, :focus-visible) {
-  background: var(--line);
-}
-#menuDialog .menu-tile:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-#menuDialog .menu-tile-symbol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
   width: 28px;
   height: 28px;
-  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+#usersPanel :is(.search, .search input, .list-sort-controls select) {
+  background-color: var(--field-fill);
   color: var(--text);
 }
-#menuDialog .menu-icon-sprite {
+
+/* Menu: the player over a wall of song banners, then one line per screen. */
+.menu-player {
+  position: relative;
+  margin: 0 calc(var(--inset) * -1);
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--card-text);
+}
+.menu-player-wall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 3px;
+  width: 738px;
+  margin-left: -90px;
+}
+.menu-player-wall img {
+  width: 244px;
+  height: 58px;
+}
+.menu-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--veil), 0.95) 0 40%,
+    rgba(var(--veil), 0.35) 100%
+  );
+}
+.menu-player-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: 119px;
+  padding: 12px 16px;
+}
+.menu-player-name {
+  overflow: hidden;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-player .player-rating small {
+  color: var(--card-muted);
+}
+.menu-player .player-rating strong {
+  font-size: 36px;
+  line-height: 36px;
+}
+.menu-section-title {
+  margin: 20px 0 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.menu-list {
+  display: grid;
+  margin: 0 calc(var(--inset) * -1);
+  border-top: 1px solid var(--line);
+}
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+.menu-row strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+.menu-row::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--muted);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.menu-row:active {
+  background: var(--surface-2);
+}
+.menu-row:focus-visible {
+  outline-offset: -3px;
+}
+.menu-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.menu-icon-sprite {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
-  pointer-events: none;
 }
-#menuDialog .menu-tile-icon {
-  display: block;
-  width: 24px;
-  height: 24px;
-  flex: none;
-  overflow: visible;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  shape-rendering: geometricPrecision;
+#menuDialog .setting-row {
+  min-height: 60px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
-#menuDialog .menu-tile strong {
-  font-size: 0.86rem;
-  font-weight: 800;
-  line-height: 1.2;
+#menuDialog .setting-row > span {
+  min-width: 0;
+}
+#menuDialog .setting-row small {
   overflow-wrap: anywhere;
 }
-#menuDialog #adminMenuMount:not(:empty) {
-  display: grid;
-  gap: 8px;
-}
-#menuDialog #adminMenuMount .menu-section-title {
-  margin: 3px 2px 0;
-}
-#menuDialog .menu-version-footer {
-  margin: 18px 2px 2px;
-  padding: 0;
-  text-align: right;
+.menu-version-footer {
+  margin-top: 18px;
   color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.5;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  text-align: right;
   white-space: nowrap;
 }
-dialog.psm-child-dialog {
-  box-sizing: border-box;
-  width: min(570px, calc(100% - 18px));
-  max-width: calc(100% - 18px);
-  height: calc(100dvh - 24px);
-  max-height: calc(100dvh - 24px);
-  margin: auto;
-  padding: 18px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+
+@media (min-width: 700px) {
+  dialog.psm-child-dialog {
+    --inset: 20px;
+    width: 560px;
+    height: min(860px, calc(100dvh - 40px));
+    margin: auto;
+  }
+  .message-dialog {
+    width: 420px;
+    margin: auto;
+    padding: 20px;
+  }
 }
 
-/* Forms placed directly inside a dialog do not add a second inset. */
-dialog.psm-child-dialog > form,
-dialog.psm-child-dialog > .image-share-shell {
-  box-sizing: border-box;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-}
-
-/* Menu and child screens share one scroll container, header geometry and title. */
-#menuDialog .menu-modal {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-}
-#menuDialog .menu-scroll-body {
-  box-sizing: border-box;
-  min-width: 0;
-  max-height: none;
-  margin: 0;
-  padding: 0 0 2px;
-  overflow: visible;
-}
-dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) :is(.dialog-back, .dialog-close) {
-  position: static;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  box-sizing: border-box;
-  min-width: 36px;
-  width: auto;
-  height: 36px;
-  min-height: 36px;
-  margin: 0;
-  padding: 6px 12px;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: none;
-  line-height: 1.2;
-  font-size: 0.92rem;
-  font-weight: 800;
-}
-dialog.psm-child-dialog .menu-fixed-header .dialog-close {
-  width: 36px;
-  padding: 0;
-  font-size: 1.2rem;
-  font-weight: 400;
-}
-
-/* Shared fields and actions. */
-dialog.psm-child-dialog label:not(.check-row) {
-  min-width: 0;
-  color: var(--muted);
-  font-size: 0.83rem;
-  font-weight: 700;
-}
-dialog.psm-child-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
-  box-sizing: border-box;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--field-fill);
-  color: var(--text);
-  font-size: 1rem;
-}
-dialog.psm-child-dialog :is(.main-button, .sub-button) {
-  box-sizing: border-box;
-  min-height: 40px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-dialog.psm-child-dialog .main-button {
-  background: var(--button);
-  color: var(--on-button);
-}
-dialog.psm-child-dialog .sub-button {
-  background: var(--surface-2);
-  color: var(--text);
-}
-dialog.psm-child-dialog .error:empty {
-  display: none;
-}
-dialog.psm-child-dialog .check-row {
-  min-width: 0;
-  line-height: 1.45;
+@media (hover: hover) {
+  .menu-row:hover {
+    background: var(--surface-2);
+  }
 }
 
 @media (hover: none) and (pointer: coarse) {
-  dialog .dialog-close:focus,
-  dialog .dialog-back:focus,
-  .menu-modal .dialog-close:focus,
-  .menu-modal .dialog-back:focus {
+  dialog :is(.dialog-close, .dialog-back):focus {
     outline: none;
-    box-shadow: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tabs button,
-  .menu-modal .setting-row {
-    transition: none;
-  }
-  #menuDialog .menu-tile {
-    transition: none;
   }
 }

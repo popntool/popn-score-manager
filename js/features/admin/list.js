@@ -1,8 +1,9 @@
-import { versionNames } from "../../api/admin.js?v=20261231006";
-import { requireDb } from "../../api/supabase.js?v=20261231006";
-import { loadWikiDifficultiesForSongs } from "../../api/wiki-sync.js?v=20261231006";
-import { CHARTS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231006";
-import { $, escapeHtml, pagerControls, scrollPageTo } from "../../lib/dom.js?v=20261231006";
+import { versionNames } from "../../api/admin.js?v=20261231007";
+import { requireDb } from "../../api/supabase.js?v=20261231007";
+import { loadWikiDifficultiesForSongs } from "../../api/wiki-sync.js?v=20261231007";
+import { bannerHtml } from "../song-card.js?v=20261231007";
+import { CHARTS, CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231007";
+import { $, escapeHtml, pagerControls, scrollPageTo } from "../../lib/dom.js?v=20261231007";
 
 const fmt = (v) => (v ? new Date(v).toLocaleString("ja-JP") : "-"),
   PAGE_SIZE = 50,
@@ -89,7 +90,21 @@ async function rows() {
   return data || [];
 }
 
-const levels = (x) => CHART_LEVEL_FIELDS.map(([chart, field]) => `${chart} ${x[field] ?? "-"}`).join(" / ");
+const chartTag = (chart, level) =>
+  `<span class="chart-tag ${escapeHtml(String(chart || "").toLowerCase())}">${escapeHtml(CHART_LABELS[chart] || chart || "－")} ${level}</span>`;
+
+// One tag per chart, with its Wiki difficulty when there is one.
+function levels(song) {
+  const wiki = new Map(
+    (song.wiki_difficulties || []).map((row) => [String(row.chart || "").toUpperCase(), row.difficulty_text]),
+  );
+  return CHART_LEVEL_FIELDS.filter(([, field]) => song[field])
+    .map(
+      ([chart, field]) =>
+        `<span class="master-song-level">${chartTag(chart, song[field])}${wiki.get(chart) ? `<small>Wiki ${escapeHtml(wiki.get(chart))}</small>` : ""}</span>`,
+    )
+    .join("");
+}
 
 function pager(total) {
   const pages = Math.max(1, Math.ceil(total / pageSize()));
@@ -107,14 +122,14 @@ function view(all) {
     html = list
       .map(
         (x) =>
-          `<article class="admin-card master-song-card"><div class="admin-card-main">${x.banner_url ? `<img src="${escapeHtml(x.banner_url)}" alt="">` : `<span class="admin-no-image">NO IMAGE</span>`}<div class="master-song-copy"><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small>カテゴリ：${escapeHtml(x.game_versions?.name || "未設定")}</small><small class="master-song-levels">${levels(x)}</small>${x.wiki_difficulties?.length ? `<small class="master-wiki-difficulty">Wiki難易度：${x.wiki_difficulties.map((w) => `${escapeHtml(w.chart)} ${escapeHtml(w.difficulty_text)}`).join(" / ")}</small>` : ""}</div></div><button class="sub-button" data-edit-song="${encodeURIComponent(JSON.stringify(x))}">編集</button></article>`,
+          `<article class="admin-card master-song-card">${bannerHtml(x)}<button class="main-button" data-edit-song="${encodeURIComponent(JSON.stringify(x))}">編集</button><div class="master-song-copy"><small>${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.game_versions?.name || "カテゴリ未設定")}</small></div><div class="master-song-levels">${levels(x)}</div></article>`,
       )
       .join("");
   else if (tab === "versions")
     html = list
       .map(
         (x) =>
-          `<article class="admin-card"><div><strong>${escapeHtml(x.name)}</strong><small>並び順 ${x.sort_order} / ${x.is_current ? "現行" : "過去"} / ${x.is_active ? "有効" : "無効"}</small>${x.sync_path ? `<small>同期元：${escapeHtml(x.sync_path)}</small>` : ""}</div><div class="admin-actions"><button class="sub-button" data-edit-version="${encodeURIComponent(JSON.stringify(x))}">編集</button><button class="danger-button" data-delete-version="${x.id}" data-version-name="${encodeURIComponent(x.name)}">削除</button></div></article>`,
+          `<article class="admin-card"><div><strong>${escapeHtml(x.name)}</strong><small>並び順 ${x.sort_order} / ${x.is_current ? "現行" : "過去"} / ${x.is_active ? "有効" : "無効"}</small>${x.sync_path ? `<small>同期元：${escapeHtml(x.sync_path)}</small>` : ""}</div><div class="admin-actions"><button class="main-button" data-edit-version="${encodeURIComponent(JSON.stringify(x))}">編集</button><button class="sub-button danger-button" data-delete-version="${x.id}" data-version-name="${encodeURIComponent(x.name)}">削除</button></div></article>`,
       )
       .join("");
   else if (tab === "corrections")
@@ -132,14 +147,14 @@ function view(all) {
               return `<div class="correction-target"><small>登録マスター</small><div>曲名・アーティスト完全一致候補なし（承認不可）</div>${hints.length ? `<small>曲名一致の参考候補（アーティスト要確認）：${hints.map((c) => `${escapeHtml(c.genre)} / ${escapeHtml(c.title)} / ${escapeHtml(c.artist)}`).join(" ／ ")}</small>` : ""}<input type="hidden" data-correction-song="${escapeHtml(x.fingerprint)}" value=""></div>`;
             }
             return `<label>登録マスター<select data-correction-song="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" ? "disabled" : ""}><option value="">選択してください</option>${candidates.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.genre)} / ${escapeHtml(c.title)} / ${escapeHtml(c.artist)}</option>`).join("")}</select></label><small>候補が複数あるため対象曲を選択してください。</small>`;
-          })()}</div><div class="admin-actions"><button data-correction-decision="approved" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" || !(x.candidates || []).length ? "disabled" : ""}>承認</button><button class="admin-reject" data-correction-decision="rejected" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" ? "disabled" : ""}>却下</button></div></article>`,
+          })()}</div><div class="admin-actions"><button class="main-button" data-correction-decision="approved" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" || !(x.candidates || []).length ? "disabled" : ""}>承認</button><button class="sub-button" data-correction-decision="rejected" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" ? "disabled" : ""}>却下</button></div></article>`,
       )
       .join("");
   else if (tab === "users")
     html = list
       .map(
         (x) =>
-          `<article class="admin-card"><div><strong>${escapeHtml(x.username)}</strong><small>登録 ${x.registered_count}譜面 / 平均 ${x.average_score || 0}</small><small>登録日時：${fmt(x.created_at)}</small><small>最終編集日時：${fmt(x.last_updated_at)}</small></div><div class="admin-actions"><button class="sub-button" data-export-user="${x.user_id}" data-user-name="${encodeURIComponent(x.username)}">登録データCSV</button><button class="danger-button" data-delete-user="${x.user_id}" data-user-name="${encodeURIComponent(x.username)}">削除</button></div></article>`,
+          `<article class="admin-card"><div><strong>${escapeHtml(x.username)}</strong><small>登録 ${x.registered_count}譜面 / 平均 ${x.average_score || 0}</small><small>登録日時：${fmt(x.created_at)}</small><small>最終編集日時：${fmt(x.last_updated_at)}</small></div><div class="admin-actions"><button class="sub-button" data-export-user="${x.user_id}" data-user-name="${encodeURIComponent(x.username)}">登録データCSV</button><button class="sub-button danger-button" data-delete-user="${x.user_id}" data-user-name="${encodeURIComponent(x.username)}">削除</button></div></article>`,
       )
       .join("");
   else if (tab === "banners")
@@ -150,23 +165,23 @@ function view(all) {
             ? `<img data-banner-preview="${escapeHtml(x.id)}" alt="${escapeHtml(x.title)} のバナー候補">`
             : '<span class="admin-no-image">画像なし</span>',
           approve = path
-            ? `<button data-approve-banner="${x.id}" data-banner-path="${encodeURIComponent(path)}">承認</button>`
-            : '<button disabled title="画像データが見つかりません">承認</button>';
-        return `<article class="admin-card banner-admin-card"><div class="banner-request-admin-main">${preview}<div class="banner-request-admin-copy"><small class="request-kind">バナー登録依頼</small><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small>送信者：${escapeHtml(x.username || "不明")}</small><small>${fmt(x.created_at)}</small>${path ? "" : '<small class="error">画像データが見つかりません。</small>'}</div></div><div class="admin-actions">${approve}<button class="admin-reject" data-reject-banner="${x.id}">却下</button></div></article>`;
+            ? `<button class="main-button" data-approve-banner="${x.id}" data-banner-path="${encodeURIComponent(path)}">承認</button>`
+            : '<button class="main-button" disabled title="画像データが見つかりません">承認</button>';
+        return `<article class="admin-card banner-admin-card"><div class="banner-request-admin-main">${preview}<div class="banner-request-admin-copy"><small class="request-kind">バナー登録依頼</small><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small>送信者：${escapeHtml(x.username || "不明")}</small><small>${fmt(x.created_at)}</small>${path ? "" : '<small class="error">画像データが見つかりません。</small>'}</div></div><div class="admin-actions">${approve}<button class="sub-button" data-reject-banner="${x.id}">却下</button></div></article>`;
       })
       .join("");
   else if (tab === "requests")
     html = list
       .map((x) => {
         const valid = CHARTS.includes(x.chart) && Number(x.level) >= 1 && Number(x.level) <= 50;
-        return `<article class="admin-card request-card"><div class="request-card-content"><strong>${escapeHtml(x.title)}</strong><div class="request-chart"><span>${escapeHtml(x.chart || "未設定")}</span><span>${valid ? `Lv.${x.level}` : "未設定"}</span></div><small class="request-meta">${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small class="request-meta">送信者：${escapeHtml(x.username || "不明")}</small>${String(x.note || "").trim() ? `<div class="request-note"><small>補足</small><p>${escapeHtml(x.note)}</p></div>` : ""}<small class="request-meta">${fmt(x.created_at)}</small></div><div class="admin-actions"><button data-approve-request="${x.id}" ${valid ? "" : "disabled"}>承認</button><button data-status-table="song_requests" data-status-id="${x.id}" data-status="rejected" class="admin-reject">却下</button></div></article>`;
+        return `<article class="admin-card request-card"><div class="request-card-content"><strong>${escapeHtml(x.title)}</strong><div class="request-chart">${chartTag(x.chart, valid ? Number(x.level) : "レベル未設定")}</div><small class="request-meta">${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small class="request-meta">送信者：${escapeHtml(x.username || "不明")}</small>${String(x.note || "").trim() ? `<div class="request-note"><small>補足</small><p>${escapeHtml(x.note)}</p></div>` : ""}<small class="request-meta">${fmt(x.created_at)}</small></div><div class="admin-actions"><button class="main-button" data-approve-request="${x.id}" ${valid ? "" : "disabled"}>承認</button><button data-status-table="song_requests" data-status-id="${x.id}" data-status="rejected" class="sub-button">却下</button></div></article>`;
       })
       .join("");
   else
     html = list
       .map(
         (x) =>
-          `<article class="admin-card feedback-admin-card"><div><div class="feedback-card-title"><strong>${x.category === "bug" ? "不具合" : "要望"}</strong><span class="status ${escapeHtml(x.status)}">${x.status === "resolved" ? "解決済み" : x.status === "answered" ? "返信済み" : "未対応"}</span></div><small class="feedback-sender">送信者：${escapeHtml(x.username || "不明")}</small><p>${escapeHtml(x.message)}</p>${x.device_name || x.browser_name ? `<small>機種：${escapeHtml(x.device_name || "－")} / ブラウザ：${escapeHtml(x.browser_name || "－")}</small>` : ""}${x.admin_reply ? `<div class="admin-reply"><small>管理者返信</small>${escapeHtml(x.admin_reply)}</div>` : ""}<small>${fmt(x.created_at)}</small></div><div class="admin-actions"><button data-reply-id="${x.id}">返信</button><button data-status-table="feedback_reports" data-status-id="${x.id}" data-status="resolved" ${x.status === "resolved" ? "disabled" : ""}>解決済み</button><button class="danger-button" data-delete-feedback="${x.id}">削除</button></div></article>`,
+          `<article class="admin-card feedback-admin-card"><div><div class="feedback-card-title"><strong>${x.category === "bug" ? "不具合" : "要望"}</strong><span class="status ${escapeHtml(x.status)}">${x.status === "resolved" ? "解決済み" : x.status === "answered" ? "返信済み" : "未対応"}</span></div><small class="feedback-sender">送信者：${escapeHtml(x.username || "不明")}</small><p>${escapeHtml(x.message)}</p>${x.device_name || x.browser_name ? `<small>機種：${escapeHtml(x.device_name || "－")} / ブラウザ：${escapeHtml(x.browser_name || "－")}</small>` : ""}${x.admin_reply ? `<div class="admin-reply"><small>管理者返信</small>${escapeHtml(x.admin_reply)}</div>` : ""}<small>${fmt(x.created_at)}</small></div><div class="admin-actions"><button class="main-button" data-reply-id="${x.id}">返信</button><button class="sub-button" data-status-table="feedback_reports" data-status-id="${x.id}" data-status="resolved" ${x.status === "resolved" ? "disabled" : ""}>解決済み</button><button class="sub-button danger-button" data-delete-feedback="${x.id}">削除</button></div></article>`,
       )
       .join("");
   return html + pager(total);

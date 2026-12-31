@@ -37,7 +37,8 @@ html[data-theme="dark"] {
   color: var(--card-text);
 }
 .score-card :is(b, strong),
-.song-records :is(b, strong) {
+.song-records :is(b, strong),
+.song-record-foot b {
   font-family: var(--number-font);
   font-weight: 700;
 }
@@ -271,11 +272,12 @@ html[data-theme="dark"] {
   outline-offset: -3px;
 }
 
-/* Heading of the song detail and score editor dialogs. */
+/* Heading and records of the song detail and score editor screens. */
 .song-hero {
   position: relative;
   overflow: hidden;
-  padding: 12px;
+  margin: 0 calc(var(--inset) * -1);
+  padding: 18px var(--inset) 12px;
   background: var(--surface-2);
   color: var(--card-text);
 }
@@ -285,9 +287,9 @@ html[data-theme="dark"] {
   inset: 0;
   z-index: 1;
   background: linear-gradient(
-    rgba(var(--veil), var(--veil-left)) 0,
-    rgba(var(--veil), var(--veil-middle)) 64px,
-    rgba(var(--veil), 0.92) 84px
+    rgba(var(--veil), 0.35) 0,
+    rgba(var(--veil), 0.55) 84px,
+    rgba(var(--veil), 0.93) 104px
   );
 }
 .song-hero > :is(.card-banner, .song-hero-names) {
@@ -296,10 +298,10 @@ html[data-theme="dark"] {
   z-index: 2;
 }
 .song-hero .card-banner {
-  width: 244px;
-  height: 58px;
+  width: 293px;
+  height: 70px;
   max-width: 100%;
-  margin: 0 auto 10px;
+  margin: 0 auto 18px;
 }
 .song-hero img.card-banner {
   display: block;
@@ -314,38 +316,67 @@ html[data-theme="dark"] {
   line-height: 1.4;
 }
 .song-hero .card-title {
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.song-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.song-meta span {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 .song-records {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border-bottom: 1px solid var(--line);
 }
 .song-record {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 42px;
+  gap: 8px;
+  min-height: 54px;
   border-bottom: 1px solid var(--line);
 }
 .song-record > span:first-child {
   flex: 1;
-  color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 .song-record strong {
-  min-width: 74px;
-  font-size: 26px;
+  min-width: 84px;
+  font-size: 28px;
   line-height: 1;
   text-align: right;
+}
+.song-record.is-current {
+  min-height: 78px;
+  border-bottom: 0;
+}
+.song-record.is-current .card-medal {
+  width: 42px;
+  height: 42px;
+}
+.song-record.is-current .card-rank {
+  width: 56px;
+  height: 40px;
+}
+.song-record.is-current strong {
+  min-width: 146px;
+  font-size: 54px;
 }
 .song-record-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  padding: 2px 0 12px;
 }
 .song-record-foot .card-psr {
   color: var(--muted);
@@ -354,7 +385,18 @@ html[data-theme="dark"] {
 .song-record-foot .card-psr b {
   margin-left: 4px;
   color: var(--text);
-  font-size: 20px;
+  font-size: 28px;
+  line-height: 32px;
+}
+.song-record-foot .card-gauge {
+  width: 214px;
+}
+.song-record-foot .gauge-line {
+  grid-template-columns: 26px 138px 26px;
+  justify-content: end;
+}
+.song-record-foot .gauge-line i {
+  height: 8px;
 }
 
 @media (min-width: 820px) {

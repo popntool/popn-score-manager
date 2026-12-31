@@ -255,8 +255,10 @@
 }
 
 /* The image needs more horizontal space. */
-dialog#updateHistoryImageDialog.psm-child-dialog {
-  width: min(760px, calc(100% - 18px));
+@media (min-width: 820px) {
+  dialog#updateHistoryImageDialog.psm-child-dialog {
+    width: 760px;
+  }
 }
 dialog#averageScoreDialog.psm-child-dialog .average-score-body {
   padding: 0;

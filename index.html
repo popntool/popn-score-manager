@@ -63,105 +63,106 @@
   </script>
   <link rel="canonical" href="https://popntool.github.io/popn-score-manager/">
   <style>#psmStartupLoading.psm-loading-pending{visibility:hidden;pointer-events:none}</style>
-  <meta name="psm-app-version" content="20261231006">
+  <meta name="psm-app-version" content="20261231007">
   <meta name="description" content="pop'n musicの歴代・今作スコア、クリアメダル、Popn Score Rating（PSR）を記録・管理。公式サイトからの同期や画像共有に対応する非公式ツールです。">
   <link rel="icon" type="image/x-icon" sizes="any" href="./assets/psm-favicon-20261231.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/psm-icon-192-20261231.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/psm-touch-20261231.png">
-  <link rel="manifest" href="./manifest.webmanifest?v=20261231006">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261231007">
   <title>Popn Score Manager | pop'n music スコア・メダル・PSR管理</title>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/barlow-semi-condensed-700.woff2">
-  <link rel="stylesheet" href="./css/base.css?v=20261231006">
-  <link rel="stylesheet" href="./css/layout.css?v=20261231006">
-  <link rel="stylesheet" href="./css/components.css?v=20261231006">
-  <link rel="stylesheet" href="./css/dialogs.css?v=20261231006">
-  <link rel="stylesheet" href="./css/auth.css?v=20261231006">
-  <link rel="stylesheet" href="./css/score-list.css?v=20261231006">
-  <link rel="stylesheet" href="./css/score-card.css?v=20261231006">
-  <link rel="stylesheet" href="./css/score-editor.css?v=20261231006">
-  <link rel="stylesheet" href="./css/sync.css?v=20261231006">
-  <link rel="stylesheet" href="./css/users.css?v=20261231006">
-  <link rel="stylesheet" href="./css/history.css?v=20261231006">
-  <link rel="stylesheet" href="./css/child-screens.css?v=20261231006">
-  <link rel="stylesheet" href="./css/admin.css?v=20261231006">
-  <link rel="stylesheet" href="./css/loading-screen.css?v=20261231006">
-  <link rel="stylesheet" href="./css/version-check.css?v=20261231006">
+  <link rel="stylesheet" href="./css/base.css?v=20261231007">
+  <link rel="stylesheet" href="./css/layout.css?v=20261231007">
+  <link rel="stylesheet" href="./css/components.css?v=20261231007">
+  <link rel="stylesheet" href="./css/dialogs.css?v=20261231007">
+  <link rel="stylesheet" href="./css/auth.css?v=20261231007">
+  <link rel="stylesheet" href="./css/score-list.css?v=20261231007">
+  <link rel="stylesheet" href="./css/score-card.css?v=20261231007">
+  <link rel="stylesheet" href="./css/score-editor.css?v=20261231007">
+  <link rel="stylesheet" href="./css/sync.css?v=20261231007">
+  <link rel="stylesheet" href="./css/users.css?v=20261231007">
+  <link rel="stylesheet" href="./css/history.css?v=20261231007">
+  <link rel="stylesheet" href="./css/child-screens.css?v=20261231007">
+  <link rel="stylesheet" href="./css/admin.css?v=20261231007">
+  <link rel="stylesheet" href="./css/loading-screen.css?v=20261231007">
+  <link rel="stylesheet" href="./css/version-check.css?v=20261231007">
   <!-- Fetch everything the first screen needs at once instead of discovering it step by step. -->
   <link rel="preconnect" href="https://vfiansclxywtbkljtbdl.supabase.co" crossorigin>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script type="module" src="./js/bootstrap.js?v=20261231006"></script>
+  <script type="module" src="./js/bootstrap.js?v=20261231007"></script>
   <!-- modulepreload:start (written by tools/set-version.mjs) -->
-  <link rel="modulepreload" href="./js/version-check.js?v=20261231006">
-  <link rel="modulepreload" href="./js/app.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/auth.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/supabase.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/config.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/admin/corrections.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/admin.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/files.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/users.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/search-text.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/admin/index.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/admin/editor.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/admin/list.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/wiki-sync.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/charts.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/dom.js?v=20261231006">
-  <link rel="modulepreload" href="./js/session.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/catalog-cache.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/scores.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/medals.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/rating.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/psr-summary.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/rivals.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/score-filters.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/header-search.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/tabs.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/users.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/sort-labels.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/user-ranking.js?v=20261231006">
-  <link rel="modulepreload" href="./js/state.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/score-list.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/song-card.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/sync-results.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/settings.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/dialogs.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/view-state.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/filter-pickers.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/score-editor.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/admin/tools.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/songs.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/auth-gate.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/average-scores.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/back-navigation.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/guide.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/image-share.js?v=20261231006">
-  <link rel="modulepreload" href="./js/images/level-medals.js?v=20261231006">
-  <link rel="modulepreload" href="./js/images/common.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/canvas.js?v=20261231006">
-  <link rel="modulepreload" href="./js/images/medal-distribution.js?v=20261231006">
-  <link rel="modulepreload" href="./js/images/psr.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/my-page.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/psr-history.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/psr-history.js?v=20261231006">
-  <link rel="modulepreload" href="./js/lib/format.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/requests.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/requests.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/rivals.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/song-detail.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/sync-guide.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/sync-import.js?v=20261231006">
-  <link rel="modulepreload" href="./js/api/update-history.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/update-history.js?v=20261231006">
-  <link rel="modulepreload" href="./js/images/update-history.js?v=20261231006">
-  <link rel="modulepreload" href="./js/features/visibility.js?v=20261231006">
+  <link rel="modulepreload" href="./js/version-check.js?v=20261231007">
+  <link rel="modulepreload" href="./js/app.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/auth.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/supabase.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/config.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/admin/corrections.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/admin.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/files.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/users.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/search-text.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/admin/index.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/admin/editor.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/admin/list.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/wiki-sync.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/song-card.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/charts.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/dom.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/medals.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/rating.js?v=20261231007">
+  <link rel="modulepreload" href="./js/session.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/catalog-cache.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/scores.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/psr-summary.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/rivals.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/score-filters.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/header-search.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/tabs.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/users.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/sort-labels.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/user-ranking.js?v=20261231007">
+  <link rel="modulepreload" href="./js/state.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/score-list.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/sync-results.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/settings.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/dialogs.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/random-banners.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/view-state.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/filter-pickers.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/score-editor.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/admin/tools.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/songs.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/auth-gate.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/average-scores.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/back-navigation.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/guide.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/image-share.js?v=20261231007">
+  <link rel="modulepreload" href="./js/images/level-medals.js?v=20261231007">
+  <link rel="modulepreload" href="./js/images/common.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/canvas.js?v=20261231007">
+  <link rel="modulepreload" href="./js/images/medal-distribution.js?v=20261231007">
+  <link rel="modulepreload" href="./js/images/psr.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/my-page.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/psr-history.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/psr-history.js?v=20261231007">
+  <link rel="modulepreload" href="./js/lib/format.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/requests.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/requests.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/rivals.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/song-detail.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/sync-guide.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/sync-import.js?v=20261231007">
+  <link rel="modulepreload" href="./js/api/update-history.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/update-history.js?v=20261231007">
+  <link rel="modulepreload" href="./js/images/update-history.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/visibility.js?v=20261231007">
   <!-- modulepreload:end -->
-  <link rel="preload" as="fetch" crossorigin href="./partials/auth-gate.html?v=20261231006">
-  <link rel="preload" as="fetch" crossorigin href="./partials/app-shell.html?v=20261231006">
-  <link rel="preload" as="fetch" crossorigin href="./partials/dialogs.html?v=20261231006">
-  <link rel="preload" as="fetch" crossorigin href="./partials/admin-menu.html?v=20261231006">
-  <link rel="preload" as="fetch" crossorigin href="./partials/admin-panel.html?v=20261231006">
-  <link rel="preload" as="fetch" crossorigin href="./partials/admin-dialog.html?v=20261231006">
+  <link rel="preload" as="fetch" crossorigin href="./partials/auth-gate.html?v=20261231007">
+  <link rel="preload" as="fetch" crossorigin href="./partials/app-shell.html?v=20261231007">
+  <link rel="preload" as="fetch" crossorigin href="./partials/dialogs.html?v=20261231007">
+  <link rel="preload" as="fetch" crossorigin href="./partials/admin-menu.html?v=20261231007">
+  <link rel="preload" as="fetch" crossorigin href="./partials/admin-panel.html?v=20261231007">
+  <link rel="preload" as="fetch" crossorigin href="./partials/admin-dialog.html?v=20261231007">
 </head>
 <body class="auth-pending">
   <div id="psmStartupLoading" class="psm-loading-pending" data-nosnippet role="status" aria-live="polite" aria-label="読み込み中">
@@ -195,7 +196,7 @@
         'ff286c71f083388038a18a5f7b2eec9e5d56e8840851ae8c0d94b65b168c200d',
       ].map(name => `./assets/song-banners/${name}.png`);
       let finished = false;
-      // Banners from the last visit (already in the browser's cache), or a fixed set the first time.
+      // Random banners fetched during the last visit, or a fixed set the first time, in a new order each time.
       const reveal = () => {
         if (!screen.classList.contains('psm-loading-pending')) return;
         let banners = [];
@@ -203,6 +204,7 @@
           banners = JSON.parse(localStorage.getItem('psm-loading-banners')) || [];
         } catch {}
         if (banners.length < 8) banners = DEFAULT_BANNERS;
+        banners = banners.map(url => [Math.random(), url]).sort((a, b) => a[0] - b[0]).map(([, url]) => url);
         const wall = screen.querySelector('.psm-loading-wall');
         const columns = Math.ceil((window.innerWidth + 480) / 247);
         for (let row = 0; row * 61 < window.innerHeight; row++) {

@@ -1,4 +1,5 @@
-import { $ } from "../lib/dom.js?v=20261231006";
+import { fillBannerWall } from "./random-banners.js?v=20261231007";
+import { $ } from "../lib/dom.js?v=20261231007";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {
@@ -29,7 +30,7 @@ export function bindDialog(dialog) {
     button.addEventListener("click", () => {
       const direct = dialog.dataset.openedFrom === "page";
       if (dialog.open) dialog.close();
-      if (!direct) queueMicrotask(() => $("#menuDialog").showModal());
+      if (!direct) queueMicrotask(openMenu);
     }),
   );
 }
@@ -62,6 +63,15 @@ export function askText(message) {
   });
 }
 
+// The top of the menu: the player's ratings over song banners that change every time.
+function openMenu() {
+  $("#menuPlayerName").textContent = $("#playerName").textContent;
+  $("#menuPlayerPsr").textContent = $("#totalPopClass").textContent;
+  $("#menuPlayerClass").textContent = $("#officialPopnClass").textContent;
+  fillBannerWall($("#menuPlayerWall"), 6);
+  $("#menuDialog").showModal();
+}
+
 export function openMenuChild(id) {
   $("#menuDialog").close();
   $(id).showModal();
@@ -70,7 +80,7 @@ export function openMenuChild(id) {
 export function initDialogs() {
   document.querySelectorAll("dialog").forEach(bindDialog);
   window.alert = showNotice;
-  $("#menuButton").addEventListener("click", () => $("#menuDialog").showModal());
+  $("#menuButton").addEventListener("click", openMenu);
   $("#adminOpenButton").addEventListener("click", () => {
     $("#menuDialog").close();
     $("#adminTabButton").click();

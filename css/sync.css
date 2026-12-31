@@ -8,7 +8,6 @@
   font-weight: 900;
   color: var(--muted);
 }
-.sync-lead,
 .sync-status,
 .sync-step {
   padding: 11px;
@@ -52,9 +51,7 @@
   border-radius: 8px;
   font-weight: 900;
 }
-.sync-lead,
 .sync-status {
-  border: 1px solid var(--line);
   background: var(--surface-2);
 }
 .sync-step button {
@@ -66,243 +63,65 @@
   color: var(--on-button);
 }
 
-/* Songs updated by a sync. */
-.sync-update-dialog {
-  width: min(94vw, 920px);
-  max-width: 920px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  overflow: visible;
-}
-.sync-update-modal {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-}
-.sync-update-head {
-  padding: 18px 16px 12px;
-  border-bottom: 1px solid var(--line);
-}
-.sync-update-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.sync-update-title-row h2 {
-  margin: 0;
-  font-size: 1.3rem;
-}
-.sync-update-count {
-  font-family: var(--number-font);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-.sync-update-head p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
+/* Songs updated by a sync: rows of the score list with the change on top. */
+.sync-update-summary {
+  gap: 24px;
+  padding: 4px 0 12px;
 }
 .sync-update-list {
   display: grid;
-  gap: 12px;
-  max-height: min(58vh, 640px);
-  overflow: auto;
-  overscroll-behavior: contain;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin: 0 calc(var(--inset) * -1);
+  padding-bottom: 10px;
 }
-.sync-update-item {
-  display: grid;
-  gap: 14px;
-  border-bottom: 1px solid var(--line);
+.sync-update-list .score-card.has-best {
+  height: 128px;
 }
-.sync-update-top {
-  display: grid;
-  align-items: center;
+.sync-update-list .has-best .card-foot {
+  bottom: 31px;
 }
-.sync-update-thumb {
+.sync-update-list .score-card.has-best::before {
+  background:
+    linear-gradient(rgba(var(--veil), var(--veil-foot)) 0 0) bottom / 100% 66px no-repeat,
+    linear-gradient(
+      90deg,
+      rgba(var(--veil), var(--veil-left)) 0,
+      rgba(var(--veil), var(--veil-middle)) 184px,
+      rgba(var(--veil), var(--veil-right)) 228px
+    );
+}
+.score-card .sync-update-gain {
+  color: var(--card-gold);
+  font-size: 17px;
+}
+.sync-update-best {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  box-sizing: border-box;
+  justify-content: space-between;
+  height: 28px;
+  border-top: 1px solid var(--card-track);
+  color: var(--card-gold);
+  font-size: 11px;
+  font-weight: 700;
 }
-.sync-update-banner {
-  display: block;
-  object-fit: contain;
-  box-sizing: border-box;
+.sync-update-best .card-history {
+  gap: 5px;
+  color: var(--card-muted);
 }
-.sync-update-no-banner {
-  display: grid;
-  place-items: center;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 22px;
-  font-weight: 900;
+.sync-update-best b {
+  font-size: 15px;
 }
-.sync-update-chart-level {
-  display: grid;
-  grid-template-rows: auto auto;
-  align-self: stretch;
-  min-width: 0;
-  overflow: hidden;
-  background: transparent;
-}
-.sync-update-chart,
-.sync-update-level {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 25px;
-  padding: 2px 6px;
-  font-size: 0.76rem;
-  font-weight: 900;
-  white-space: nowrap;
-}
-.sync-update-chart {
-  background: var(--chart-ex);
-  color: #141414;
-}
-.sync-update-chart.hyper {
-  background: var(--chart-hyper);
-}
-.sync-update-chart.normal {
-  background: var(--chart-normal);
-}
-.sync-update-chart.light {
-  background: var(--chart-light);
-}
-.sync-update-level {
-  color: var(--text);
-  font-family: var(--number-font);
-}
-.sync-update-song-title {
-  min-width: 0;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  color: var(--text);
-  line-height: 1.35;
-  word-break: break-word;
-}
-.sync-update-changes {
-  display: grid;
-  gap: 12px;
-}
-.sync-update-change-block {
-  display: grid;
-  grid-template-rows: auto auto;
-  gap: 6px;
-}
-.sync-update-heading-grid,
-.sync-update-value-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-.sync-update-heading-cell,
-.sync-update-value-cell {
-  min-width: 0;
-}
-.sync-update-heading-cell:nth-child(2),
-.sync-update-value-cell:nth-child(2) {
-  border-left: 1px solid var(--line);
-}
-.sync-update-heading-cell {
-  min-height: 30px;
-  display: flex;
-  align-items: center;
-}
-.sync-update-heading-cell span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 30px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.sync-update-value-cell {
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.sync-update-score-value {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.sync-update-score-value b {
-  color: var(--text);
-  font-family: var(--number-font);
-  line-height: 1;
-}
-.sync-update-score-value .is-new {
-  color: var(--gold);
-}
-.sync-update-score-value > span,
-.sync-update-arrow {
-  color: var(--muted);
-  font-weight: 900;
-}
-.sync-update-medal-value {
-  justify-content: flex-start;
-}
-.sync-update-medal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-}
-.sync-update-medal img {
-  object-fit: contain;
-}
-.sync-update-medal-empty {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--muted);
-  font-weight: 900;
-}
-.sync-update-actions {
-  padding: 2px 16px 16px;
-  display: flex;
-  justify-content: center;
-}
-.sync-update-actions .main-button {
-  width: 100%;
+.sync-update-best b:last-child {
+  color: var(--card-gold);
 }
 
 /* Records a sync could not save. */
-.sync-failure-dialog {
-  width: min(680px, calc(100vw - 24px));
-  max-width: 680px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.sync-failure-modal {
-  position: relative;
-  max-height: min(82vh, 760px);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-}
-.sync-failure-modal h2 {
-  margin: 0 42px 10px 0;
-  color: var(--text);
-  font-size: 1.35rem;
-}
 .sync-failure-summary {
   margin: 0 0 8px;
   line-height: 1.65;
@@ -315,12 +134,9 @@
   line-height: 1.55;
 }
 .sync-failure-list {
-  min-height: 0;
-  overflow: auto;
   display: grid;
   gap: 10px;
-  padding-right: 3px;
-  overscroll-behavior: contain;
+  padding-bottom: 14px;
 }
 .sync-failure-item {
   padding: 12px 14px;
@@ -414,127 +230,4 @@ dialog.psm-child-dialog
 }
 #syncDialog .sync-step {
   box-shadow: none;
-}
-
-@media (min-width: 641px) {
-  .sync-update-list {
-    padding: 16px 20px;
-  }
-  .sync-update-item {
-    padding: 18px 20px;
-  }
-  .sync-update-top {
-    grid-template-columns: 170px 58px minmax(0, 1fr);
-    gap: 14px;
-  }
-  .sync-update-thumb,
-  .sync-update-banner,
-  .sync-update-no-banner {
-    width: 170px;
-    height: 56px;
-  }
-  .sync-update-heading-grid,
-  .sync-update-value-grid {
-    column-gap: 24px;
-  }
-  .sync-update-heading-cell:nth-child(2),
-  .sync-update-value-cell:nth-child(2) {
-    padding-left: 24px;
-  }
-  .sync-update-song-title {
-    font-size: 1.1rem;
-  }
-  .sync-update-score-value b {
-    font-size: 1.06rem;
-  }
-  .sync-update-score-value .is-new {
-    font-size: 1.16rem;
-  }
-  .sync-update-medal img {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-@media (max-width: 640px) {
-  .sync-update-dialog {
-    width: calc(100vw - 14px);
-  }
-  .sync-update-list {
-    padding: 10px;
-    gap: 10px;
-    max-height: 62vh;
-  }
-  .sync-update-item {
-    gap: 12px;
-    padding: 13px;
-  }
-  .sync-update-top {
-    grid-template-columns: 112px 44px minmax(0, 1fr);
-    gap: 9px;
-  }
-  .sync-update-thumb,
-  .sync-update-banner,
-  .sync-update-no-banner {
-    width: 112px;
-    height: 38px;
-  }
-  .sync-update-chart,
-  .sync-update-level {
-    min-height: 19px;
-    padding: 1px 4px;
-    font-size: 0.7rem;
-  }
-  .sync-update-song-title {
-    font-size: 0.93rem;
-  }
-  .sync-update-heading-grid,
-  .sync-update-value-grid {
-    column-gap: 12px;
-  }
-  .sync-update-heading-cell:nth-child(2),
-  .sync-update-value-cell:nth-child(2) {
-    padding-left: 12px;
-  }
-  .sync-update-heading-cell {
-    min-height: 26px;
-  }
-  .sync-update-heading-cell span {
-    min-height: 26px;
-    font-size: 0.7rem;
-  }
-  .sync-update-value-cell {
-    min-height: 38px;
-    gap: 6px;
-  }
-  .sync-update-score-value b {
-    font-size: 1.05rem;
-  }
-  .sync-update-score-value .is-new {
-    font-size: 1.3rem;
-  }
-  .sync-update-medal img {
-    width: 34px;
-    height: 34px;
-  }
-  .sync-update-medal {
-    min-width: 32px;
-  }
-  .sync-update-actions {
-    padding: 0 10px 12px;
-  }
-}
-
-@media (max-width: 560px) {
-  .sync-failure-dialog {
-    width: calc(100vw - 14px);
-  }
-  .sync-failure-modal {
-    max-height: 86vh;
-    padding: 18px 14px;
-    border-radius: 8px;
-  }
-  .sync-failure-meta {
-    grid-template-columns: 70px minmax(0, 1fr);
-  }
 }
