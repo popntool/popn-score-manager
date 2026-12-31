@@ -80,23 +80,28 @@
 }
 #rivalListDialog .rival-list {
   display: grid;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 calc(var(--inset) * -1);
 }
-#rivalListDialog .rival-entry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  padding: 9px 0;
+#rivalListDialog .user-row {
+  padding: 12px var(--inset);
 }
-#rivalListDialog .rival-entry strong {
-  min-width: 0;
-  overflow-wrap: anywhere;
+#rivalCount {
+  margin-left: 6px;
+  font-family: var(--number-font);
+  font-size: 1rem;
 }
-#rivalListDialog .rival-entry button {
-  flex: none;
-  min-height: 40px;
+.rival-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 44px;
+  padding: 0 var(--inset);
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 /* Song detail: comparison with rivals, one line each. */
 #songDetailEdit {
@@ -167,9 +172,6 @@
   font-size: 0.72rem;
   white-space: nowrap;
 }
-#rivalListDialog .rival-entry {
-  border-bottom: 1px solid var(--line);
-}
 #usersPanel .search input {
   border: 0 !important;
   box-shadow: none !important;
@@ -177,27 +179,4 @@
 }
 #usersPanel .search {
   overflow: hidden;
-}
-#visibilityDialog form {
-  padding: 0;
-  gap: 12px;
-  min-width: 0;
-}
-#visibilityDialog .check-row {
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  min-height: 38px;
-  font-size: 0.9rem;
-}
-#visibilityDialog .check-row input {
-  flex: none;
-  width: 20px;
-  height: 20px;
-}
-#visibilityDialog .main-button {
-  width: 100%;
-}
-#visibilityDialog .mypage-section input[type="text"] {
-  width: 100%;
 }

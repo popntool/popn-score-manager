@@ -1,38 +1,62 @@
-import { currentUser } from "../api/auth.js?v=20261231019";
+import { currentUser } from "../api/auth.js?v=20261231020";
 import {
   comparePsrSnapshot,
   deletePsrSnapshot,
   listPsrSnapshots,
   savePsrSnapshot,
-} from "../api/psr-history.js?v=20261231019";
-import { askConfirm } from "./dialogs.js?v=20261231019";
-import { runImageShare } from "./image-share.js?v=20261231019";
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231019";
-import { sharePopClassImage } from "../images/psr.js?v=20261231019";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231019";
-import { formatDateTime } from "../lib/format.js?v=20261231019";
-import { state } from "../state.js?v=20261231019";
+} from "../api/psr-history.js?v=20261231020";
+import { askConfirm } from "./dialogs.js?v=20261231020";
+import { runImageShare } from "./image-share.js?v=20261231020";
+import {
+  bannerHtml,
+  cardFoot,
+  currentRecord,
+  historyRow,
+  icon,
+  isUnplayed,
+  medalHtml,
+  rankHtml,
+} from "./song-card.js?v=20261231020";
+import { sharePopClassImage } from "../images/psr.js?v=20261231020";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231020";
+import { formatDateTime } from "../lib/format.js?v=20261231020";
+import { state } from "../state.js?v=20261231020";
 
 let psrHistoryRows = [];
+const signed = (value, text) => (value > 0 ? `+${text}` : text);
+
+// The banner is that of the song with the highest PSR at the time; the list runs from new to old.
+function psrHistoryRow(snapshot, index) {
+  const before = psrHistoryRows[index + 1],
+    change = before ? Number((Number(snapshot.total) - Number(before.total)).toFixed(2)) : 0,
+    best = [...(snapshot.rows || [])]
+      .filter((row) => row.banner_url)
+      .sort((a, b) => Number(b.pop_class) - Number(a.pop_class))[0],
+    id = escapeHtml(snapshot.id),
+    time = formatDateTime(snapshot.created_at);
+  return historyRow({
+    banner: best?.banner_url,
+    topHtml: `<span>PSR</span>${change ? `<b class="${change > 0 ? "is-up" : "is-down"}">${signed(change, change.toFixed(2))}</b>` : ""}`,
+    figureHtml: `<strong class="card-score">${Number(snapshot.total).toFixed(2)}</strong>`,
+    note: snapshot.automatic ? "同期時に保存" : "手動で保存",
+    title: time,
+    openHtml: `<button class="card-open" type="button" data-psr-compare="${id}" aria-label="${escapeHtml(time)} の保存を現在のPSRと比較"></button>`,
+    actionsHtml: `<button type="button" data-psr-image="${id}" aria-label="画像を共有">${icon("images")}</button><button type="button" data-psr-delete="${id}" aria-label="削除">${icon("trash")}</button>`,
+  });
+}
 async function renderPsrHistory() {
   const box = $("#psrHistoryList");
   box.textContent = "読み込み中…";
   try {
     psrHistoryRows = await listPsrSnapshots();
     box.innerHTML = psrHistoryRows.length
-      ? psrHistoryRows
-          .map(
-            (x) =>
-              `<article class="psr-history-item"><div><time>${escapeHtml(formatDateTime(x.created_at))}</time><strong>PSR ${Number(x.total).toFixed(2)}</strong>${x.automatic ? "<small>同期時に保存</small>" : ""}</div><div class="psr-history-actions"><button type="button" data-psr-image="${x.id}">画像</button><button type="button" data-psr-compare="${x.id}">比較</button><button type="button" data-psr-delete="${x.id}">削除</button></div></article>`,
-          )
-          .join("")
+      ? psrHistoryRows.map(psrHistoryRow).join("")
       : '<p class="empty">保存履歴はありません。</p>';
   } catch (e) {
     box.textContent = `読み込みに失敗しました：${e.message || e}`;
   }
 }
 
-const signed = (value, text) => (value > 0 ? `+${text}` : text);
 const isSameChart = (a, b) => (a.song_id || a.master_key) === (b.song_id || b.master_key) && a.chart === b.chart;
 
 // The same row as in the score list: rank on top, and the saved score with its difference in place of the gauge.
@@ -126,6 +150,7 @@ export function initPsrHistory() {
       return;
     }
     $("#menuDialog").close();
+    $("#psrHistoryNow").textContent = $("#totalPopClass").textContent;
     $("#psrHistoryDialog").showModal();
     await renderPsrHistory();
   });

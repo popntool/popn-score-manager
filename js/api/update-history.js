@@ -1,6 +1,6 @@
-import { requireDb } from "./supabase.js?v=20261231019";
-import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231019";
-import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231019";
+import { requireDb } from "./supabase.js?v=20261231020";
+import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231020";
+import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231020";
 
 const key = (r) => `${r.song_id || r.master_key || r.id}|${r.chart}`;
 const valid = (r) =>
@@ -122,7 +122,15 @@ export async function listUpdateHistory() {
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) throw error;
-  return (data || []).map((row) => ({ ...row, changed_count: currentChanges(row).length, changes: undefined }));
+  return (data || []).map((row) => {
+    const changes = currentChanges(row);
+    return {
+      ...row,
+      changed_count: changes.length,
+      banner_url: changes.find((change) => change.banner_url)?.banner_url || "",
+      changes: undefined,
+    };
+  });
 }
 
 // v3.7.3: before-snapshot references always point into the same immutable

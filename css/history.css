@@ -1,85 +1,75 @@
-/* PSR history, update history and average scores. */
-
-/* PSR history. */
-#psrHistoryDialog .psr-history-help {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.65;
+/* PSR history, update history and average scores: rows in the shape of the score list. */
+.psr-history-help,
+.update-history-help {
+  padding-top: 2px;
 }
-#psrHistoryDialog #savePsrSnapshotButton {
-  display: block;
+.history-now {
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.history-now .player-rating strong {
+  font-size: 36px;
+  line-height: 36px;
+}
+#saveUpdateHistoryButton {
   width: 100%;
-  min-height: 46px;
-  margin: 0 0 12px;
-  border-radius: 8px;
+  margin: 12px 0;
 }
-#psrHistoryDialog #psrHistoryStatus:empty {
-  display: none;
-}
-#psrHistoryDialog #psrHistoryStatus {
+:is(#psrHistoryStatus, #updateHistoryStatus, #updateHistoryImageStatus) {
   margin: 0 0 10px;
   overflow-wrap: anywhere;
 }
-#psrHistoryList {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
+:is(#psrHistoryStatus, #updateHistoryStatus, #updateHistoryImageStatus):empty {
+  display: none;
 }
-#psrHistoryList > .empty {
-  margin: 10px 0;
-  padding: 22px 12px;
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-  text-align: center;
-  color: var(--muted);
-}
-.psr-history-item {
+#psrHistoryList,
+.update-history-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--page);
-}
-.psr-history-item > div:first-child {
-  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3px;
-  min-width: 0;
+  margin: 0 calc(var(--inset) * -1);
 }
-.psr-history-item time,
-.psr-history-item small {
-  font-size: 0.76rem;
-  color: var(--muted);
+.history-row .card-current {
+  align-items: baseline;
 }
-.psr-history-item strong {
-  font-size: 1.06rem;
-  font-variant-numeric: tabular-nums;
-}
-.psr-history-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.psr-history-actions button {
-  min-height: 38px;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.82rem;
+.history-row-unit {
+  color: var(--card-muted);
+  font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
 }
-.psr-history-actions [data-psr-delete] {
-  color: var(--danger);
+.history-row .card-foot {
+  right: 100px;
+}
+.history-row .card-title {
+  font-size: 14px;
+}
+.history-row-actions {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+}
+.history-row-actions button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--card-text);
+}
+.history-row-actions button:focus-visible {
+  outline-offset: -3px;
+}
+.history-row-actions .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.history-row-actions button:disabled {
+  opacity: 0.4;
 }
 
 /* Saved PSR against the current one: rows of the score list. */
@@ -121,266 +111,85 @@
   font-size: 14px;
 }
 
-/* Update history: the date list and the shareable image are separate screens. */
-#updateHistoryDialog #saveUpdateHistoryButton {
-  display: block;
-  width: 100%;
-  min-height: 46px;
-  margin: 0 0 12px;
-  border-radius: 8px;
+/* The songs of one saved update. */
+#updateHistoryImageDialog .sync-update-summary {
+  padding-top: 10px;
 }
-#updateHistoryDialog #updateHistoryStatus:empty,
-#updateHistoryImageDialog #updateHistoryImageStatus:empty {
-  display: none;
-}
-#updateHistoryDialog #updateHistoryStatus,
-#updateHistoryImageDialog #updateHistoryImageStatus {
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-}
-.update-history-list {
-  display: grid;
-  gap: 9px;
-  margin: 0;
-}
-.update-history-list > .empty {
-  margin: 10px 0;
-  padding: 22px 12px;
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-  text-align: center;
-  color: var(--muted);
-}
-.update-history-entry {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-  flex-direction: row;
-  min-width: 0;
-}
-.update-history-entry-main {
-  flex: 1;
-  display: flex;
-  gap: 14px;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  padding: 14px 16px;
-  background: var(--page);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  cursor: pointer;
-  min-width: 0;
-  overflow: hidden;
-}
-.update-history-entry-delete {
-  flex: none;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--danger);
-  font-weight: 700;
-  cursor: pointer;
-  width: auto;
-  min-width: 56px;
-  padding: 0 10px;
-}
-.update-history-entry-delete:hover {
-  background: var(--surface-2);
-}
-.update-history-entry strong,
-.update-history-entry small {
-  display: block;
-}
-.update-history-entry small {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 5px;
-}
-.update-history-entry-open {
-  flex: none;
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-.update-history-entry-main > span:first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.update-history-preview-wrap {
-  background: var(--page);
-  padding: 10px;
-  border-radius: 8px;
-  overflow: auto;
-  max-height: 65dvh;
-  text-align: center;
-}
-.update-history-preview-wrap img {
-  width: 100%;
-  max-width: 1100px;
-  height: auto;
-  display: block;
-  margin: auto;
-  border-radius: 8px;
-}
-.update-history-image-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 14px;
-}
-.update-history-image-actions > button {
-  flex: 1;
-  max-width: 280px;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
+.player-rating .figure-change {
+  margin-left: 5px;
+  color: var(--gold);
+  font-size: 16px;
 }
 .update-history-pagination {
   display: flex;
   align-items: center;
-  gap: 14px;
   justify-content: center;
+  gap: 14px;
   padding: 10px;
 }
 .update-history-pagination button {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 0;
   border-radius: 8px;
-  padding: 6px 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
 }
 .update-history-pagination button:disabled {
   opacity: 0.35;
 }
 
-/* The image needs more horizontal space. */
-@media (min-width: 820px) {
-  dialog#updateHistoryImageDialog.psm-child-dialog {
-    width: 760px;
-  }
-}
-dialog#averageScoreDialog.psm-child-dialog .average-score-body {
-  padding: 0;
+/* Average scores by level: the banner of the level's best song lies behind the figures. */
+.average-score-filters {
   display: grid;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: end;
+  padding: 12px 0;
 }
-
-/* Average scores by level. */
-#averageScoreDialog .average-score-filters {
+.average-score-range-separator {
+  line-height: 46px;
+  text-align: center;
+}
+.average-score-result {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
-  gap: 10px 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin: 0 calc(var(--inset) * -1);
+}
+.level-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 1fr;
   align-items: center;
-  min-width: 0;
+  height: 72px;
+  padding: 0 var(--inset);
 }
-#averageScoreDialog .average-score-label {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-weight: 800;
+.score-card.level-row::before {
+  background: linear-gradient(90deg, rgba(var(--veil), 0.68), rgba(var(--veil), 0.88) 35%);
 }
-#averageScoreDialog .average-score-filters select {
-  width: 100%;
-  min-width: 0;
-  height: 42px;
-  padding: 7px 34px 7px 12px;
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808693' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 18px 18px;
-  text-align: left;
-  text-align-last: left;
+.level-row > :is(.level-number, .level-figure) {
+  position: relative;
+  z-index: 2;
 }
-#averageScoreDialog .average-score-filters select option {
-  text-align: left;
-}
-#averageScoreDialog .average-score-range-separator {
-  justify-self: center;
+.level-number {
+  font-size: 40px;
   line-height: 1;
 }
-#averageScoreDialog .average-score-filters button {
-  grid-column: 1 / -1;
-  justify-self: stretch;
-  width: 100%;
-  margin: 0;
-  white-space: nowrap;
+.level-number small {
+  margin-right: 3px;
+  font-size: 14px;
 }
-#averageScoreDialog .average-score-note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.6;
+.level-figure {
+  display: grid;
+  justify-items: end;
+  line-height: 1.25;
 }
-#averageScoreDialog .average-score-result {
-  min-height: 130px;
-  overflow-x: auto;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.5;
+.level-figure small {
+  color: var(--card-muted);
+  font-size: 11px;
 }
-#averageScoreDialog .average-score-table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  text-align: center;
-  font-size: clamp(0.85rem, 3.6vw, 1rem);
-}
-#averageScoreDialog .average-score-table th,
-#averageScoreDialog .average-score-table td {
-  padding: 9px 5px;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--line);
-  text-align: center;
-}
-#averageScoreDialog .average-score-table thead th {
-  color: var(--muted);
-  font-weight: 800;
-}
-#averageScoreDialog .average-score-table th:first-child {
-  text-align: center;
-}
-#averageScoreDialog .average-score-table tbody th,
-#averageScoreDialog .average-score-table tbody td {
-  color: var(--text);
-  font-weight: 800;
-}
-#averageScoreDialog .average-score-table tbody tr:last-child th,
-#averageScoreDialog .average-score-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-@media (max-width: 640px) {
-  .update-history-entry {
-    flex-direction: row;
-    gap: 7px;
-  }
-  .update-history-entry-main {
-    padding: 11px 10px;
-    gap: 5px;
-  }
-  .update-history-entry-delete {
-    flex: none;
-    width: 56px;
-    min-height: 52px;
-    padding: 0 6px;
-  }
-  .update-history-entry-open {
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 430px) {
-  .psr-history-item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .psr-history-actions {
-    justify-content: stretch;
-  }
-  .psr-history-actions button {
-    flex: 1;
-  }
+.level-figure b {
+  font-size: 24px;
+  line-height: 26px;
 }

@@ -1,10 +1,131 @@
 /* Content of the smaller menu screens: account, display settings, image sharing, requests, guide and support. */
-#myPageDialog > form + form {
-  padding-top: 0;
+/* Sections run from edge to edge. */
+dialog.psm-child-dialog :is(.mypage-section, .image-share-section, .feedback-history) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0 calc(var(--inset) * -1);
+  padding: 18px var(--inset);
+  border-bottom: 1px solid var(--line);
 }
-.default-level-row select {
-  height: 38px;
-  padding: 5px 28px 5px 8px;
+dialog.psm-child-dialog :is(.mypage-section, .image-share-section, .feedback-history) h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+dialog.psm-child-dialog .mypage-section :is(input:not(.switch), button) {
+  width: 100%;
+}
+
+/* On/off rows, a line each. */
+.switch-rows {
+  display: grid;
+  margin: 0 calc(var(--inset) * -1) -18px;
+}
+.switch-rows .check-row {
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 var(--inset);
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--muted);
+  cursor: pointer;
+}
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--page);
+  transition: transform 0.15s;
+}
+.switch:checked {
+  background: var(--chart-normal);
+}
+.switch:checked::before {
+  transform: translateX(20px);
+}
+
+/* Two choices side by side, like the tabs of the PSR list. */
+.choice-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: -14px calc(var(--inset) * -1) 0;
+}
+dialog.psm-child-dialog .choice-tabs label {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border-bottom: 3px solid var(--line);
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+dialog.psm-child-dialog .choice-tabs label:has(:checked) {
+  border-color: var(--text);
+  color: var(--text);
+}
+.choice-tabs label:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.choice-tabs input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.theme-choice {
+  display: flex !important;
+  flex: none !important;
+  gap: 0 !important;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.theme-choice i {
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: normal;
+  font-weight: 700;
+}
+html[data-theme="light"] .theme-choice [data-choice="light"],
+html[data-theme="dark"] .theme-choice [data-choice="dark"] {
+  background: var(--button);
+  color: var(--on-button);
+}
+dialog input::file-selector-button {
+  min-height: 32px;
+  margin-right: 10px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--button);
+  color: var(--on-button);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 .feedback-card-title {
   display: flex !important;
@@ -12,23 +133,27 @@
   justify-content: space-between;
   gap: 8px;
 }
-.feedback-history {
+#feedbackHistory {
   display: grid;
-  gap: 7px;
+  margin: 0 calc(var(--inset) * -1) -18px;
 }
 .feedback-history-card {
   display: grid;
-  gap: 5px;
-  padding: 9px;
+  gap: 6px;
+  padding: 12px var(--inset);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 .feedback-history-card p {
+  font-size: 0.92rem;
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
-.feedback-history-card small,
-.feedback-history-card time {
+.feedback-history-card :is(small, time) {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 #songRequestForm input {
@@ -38,35 +163,26 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+  min-width: 0;
   margin: 0;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  padding: 0;
+  border: 0;
 }
 .request-levels legend {
-  padding: 0 5px;
-  font-weight: 900;
+  padding: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 700;
 }
 .request-levels label {
-  gap: 5px;
-  text-align: center;
-  font-size: 0.76rem;
+  gap: 0;
 }
 .request-levels input {
+  border-radius: 0 0 8px 8px !important;
+  font-family: var(--number-font);
+  font-size: 1.3rem !important;
+  font-weight: 700;
   text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.request-levels .light {
-  border-top: 4px solid var(--chart-light);
-}
-.request-levels .normal {
-  border-top: 4px solid var(--chart-normal);
-}
-.request-levels .hyper {
-  border-top: 4px solid var(--chart-hyper);
-}
-.request-levels .ex {
-  border-top: 4px solid var(--chart-ex);
 }
 .banner-request-dialog select,
 .banner-request-dialog input[type="file"] {
@@ -90,29 +206,48 @@
   object-fit: contain;
   background: var(--page);
 }
-.image-share-dialog .image-share-shell {
+/* Each image to share starts with the banners it will show. */
+.image-share-section {
+  padding-top: 0 !important;
+}
+.image-share-section:first-of-type {
+  margin-top: 3px !important;
+}
+.share-cover {
+  position: relative;
+  height: 119px;
+  margin: 0 calc(var(--inset) * -1);
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--card-text);
+}
+.share-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(var(--veil), 0.93) 0 35%, rgba(var(--veil), 0.2) 100%);
+}
+.share-cover-body {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 10px;
+  align-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 var(--inset);
 }
-.image-share-dialog h2,
-.image-share-dialog h3,
-.image-share-dialog p {
-  margin: 0;
+.share-cover small {
+  color: var(--card-muted);
 }
-.image-share-section p {
-  font-size: 0.72rem;
+.share-cover strong {
+  font-size: 36px;
+  line-height: 36px;
 }
-.image-share-section label {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-}
-.image-share-section select {
-  width: 100%;
-  padding: 6px 10px;
-  font-weight: 800;
+.image-share-lead {
+  padding-top: 14px;
 }
 .image-share-hashtag {
-  padding: 2px 4px;
+  padding: 0;
   color: var(--muted);
   font-size: 0.72rem;
 }
@@ -135,39 +270,44 @@
 .guide-intro {
   font-size: 0.88rem;
   color: var(--muted);
-  margin: 0 0 14px;
+  padding: 12px 0;
+  margin: 0;
 }
 .guide-map {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 1px;
+  margin: 0 calc(var(--inset) * -1);
+  border: solid var(--line);
+  border-width: 1px 0;
+  background: var(--line);
 }
 .guide-map a {
-  display: block;
-  padding: 12px;
-  border-radius: 8px;
-  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px var(--inset);
+  background: var(--page);
   color: var(--text);
-  font-weight: 700;
   font-size: 0.88rem;
-  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.4;
 }
 .guide-map a:active {
-  transform: scale(0.99);
+  background: var(--surface-2);
 }
 .guide-sections {
   display: grid;
 }
 .guide-sections section {
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  margin: 0 calc(var(--inset) * -1);
+  padding: 20px var(--inset);
+  border-bottom: 1px solid var(--line);
   scroll-margin-top: var(--header-height);
 }
 .guide-sections h3 {
   margin: 0 0 9px;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
+  font-size: 1.1rem;
 }
 .guide-sections p,
 .guide-sections li {
@@ -192,9 +332,6 @@
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.game-version-row select {
-  padding: 8px 5px;
-}
 
 /* Support page. */
 .support-dialog-content {
@@ -211,71 +348,20 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-dialog.psm-child-dialog :is(.mypage-section, .image-share-section, .feedback-history, .support-dialog-content) {
-  min-width: 0;
-  margin: 0;
-  padding: 14px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-dialog.psm-child-dialog :is(.mypage-section, .image-share-section) {
-  display: grid;
-  gap: 9px;
-}
-dialog.psm-child-dialog :is(.mypage-section h3, .image-share-section h3, .feedback-history h3) {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 4px;
-  color: var(--text);
-  font-size: 1rem;
-  line-height: 1.4;
-  font-weight: 800;
-}
-dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.5;
-}
 #myPageDialog > form {
   margin: 0;
-  padding: 0;
-}
-#myPageDialog .mypage-section {
-  grid-template-columns: minmax(0, 1fr);
-}
-#myPageDialog .mypage-section label:not(.check-row) {
-  display: grid;
-  gap: 5px;
-}
-#myPageDialog .mypage-section input {
-  width: 100%;
-  padding: 7px 11px;
-  font-weight: 800;
-}
-#myPageDialog .account-logout-section {
-  border-bottom: 0;
 }
 #myPageDialog #logoutButton {
-  min-height: 40px;
-  padding: 8px 16px;
-  border: 1px solid var(--line);
+  min-height: 48px;
+  border: 0;
   border-radius: 8px;
   background: var(--surface-2);
-  color: var(--text);
-  font-weight: 800;
-}
-#imageShareDialog .image-share-section label {
-  display: grid;
-  gap: 5px;
+  color: var(--danger);
+  font-weight: 700;
 }
 #displaySettingsDialog .display-settings-content {
   display: grid;
-  gap: 0;
-  padding: 0;
+  margin: 0 calc(var(--inset) * -1);
 }
 #displaySettingsDialog .setting-row {
   box-sizing: border-box;
@@ -283,9 +369,9 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   gap: 12px;
   align-items: center;
   min-width: 0;
-  min-height: 62px;
+  min-height: 72px;
   margin: 0;
-  padding: 12px 2px;
+  padding: 12px var(--inset);
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
@@ -328,7 +414,8 @@ dialog #feedbackForm .dialog-actions {
   gap: 6px;
 }
 #supportDialog .support-dialog-content {
-  gap: 12px;
+  gap: 14px;
+  padding: 18px 0;
 }
 #supportDialog .support-dialog-content p {
   margin: 0;
@@ -352,34 +439,9 @@ dialog #feedbackForm .dialog-actions {
   outline-offset: 3px;
 }
 
-@media (min-width: 540px) {
-  #myPageDialog #usernameForm .mypage-section {
-    grid-template-columns: minmax(0, 1fr) 172px;
-    column-gap: 12px;
-    align-items: end;
-  }
-  #myPageDialog #usernameForm .mypage-section :is(h3, .error) {
-    grid-column: 1/-1;
-  }
-  #myPageDialog #passwordForm .mypage-section {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-  #myPageDialog #passwordForm .mypage-section :is(h3, .error) {
-    grid-column: 1/-1;
-  }
-  #myPageDialog #passwordForm .mypage-section .main-button {
-    grid-column: 2;
-  }
-}
-
 @media (max-width: 560px) {
   #songRequestForm .form-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-  }
-  #songRequestForm .request-levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
   }
 }

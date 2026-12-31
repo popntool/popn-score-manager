@@ -1,6 +1,6 @@
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231019";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231019";
-import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231019";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231020";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231020";
+import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231020";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";
@@ -89,7 +89,7 @@ export function syncUpdateCard(row) {
     historyChanged = row.historyScoreChanged || row.historyMedalChanged;
   const top = !changed
     ? ""
-    : `<span class="card-history">前回 ${isUnplayed(before) ? "<b>－</b>" : `${medalHtml(before)}<b>${before.score}</b>`}</span><b class="sync-update-gain">${row.currentScoreChanged ? `+${gain.toLocaleString("ja-JP")}` : "<small>メダル更新</small>"}</b>`;
+    : `<span class="card-history">前回 ${isUnplayed(before) ? "<b>－</b>" : `${medalHtml(before)}<b>${before.score}</b>`}</span><b class="sync-update-gain">${row.currentScoreChanged ? `${gain > 0 ? "+" : ""}${gain.toLocaleString("ja-JP")}` : "<small>メダル更新</small>"}</b>`;
   const history = !historyChanged
     ? ""
     : `<div class="sync-update-best"><span>歴代更新</span><span class="card-history">${medalHtml({ score: row.oldHistoryScore, code: row.oldHistoryMedal })}<b>${row.oldHistoryScore}</b>${ARROW}${medalHtml({ score: row.newHistoryScore, code: row.newHistoryMedal })}<b>${row.newHistoryScore}</b></span></div>`;
