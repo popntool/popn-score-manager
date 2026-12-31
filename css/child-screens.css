@@ -336,6 +336,23 @@ dialog input::file-selector-button {
   overflow-wrap: anywhere;
 }
 
+/* Sources page. */
+.source-link {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.source-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 /* Support page. */
 .support-dialog-content {
   display: grid;
