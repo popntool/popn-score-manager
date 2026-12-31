@@ -1,4 +1,4 @@
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./config.js?v=20261231021";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./config.js?v=20261231022";
 
 export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_URL.startsWith("https://"));
 export const db = isConfigured

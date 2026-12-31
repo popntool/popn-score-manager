@@ -1,7 +1,7 @@
-import { requireDb } from "./supabase.js?v=20261231021";
-import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231021";
-import { currentMedalForNewSong } from "../lib/medals.js?v=20261231021";
-import { rankFromScore } from "../lib/rating.js?v=20261231021";
+import { requireDb } from "./supabase.js?v=20261231022";
+import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231022";
+import { currentMedalForNewSong } from "../lib/medals.js?v=20261231022";
+import { rankFromScore } from "../lib/rating.js?v=20261231022";
 
 // The current-version columns of user_scores hold this version's records; others use user_version_scores.
 export const HIGH_CHEERS_SLUG = "master_cdbb557d24080162a681ae5c";

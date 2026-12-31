@@ -7,7 +7,7 @@ pop'n musicのスコア・メダルを管理する非公式Webアプリです。
 - `index.html`：読み込み画面と、最初に読み込むファイルの一覧
 - `partials/`：各画面のHTML
 - `css/`：画面ごとのスタイル。複数の画面で使う色は`base.css`、部品は`components.css`、ダイアログの枠は`dialogs.css`
-- `js/bootstrap.js`：HTMLを並べて`app.js`を起動
+- `js/bootstrap.js`：未ログインの人への紹介を先に表示し、HTMLを並べて`app.js`を起動
 - `js/app.js`：各画面の準備と起動時の処理の順番
 - `js/session.js`：ログイン状態の確認とスコアの読み込み
 - `js/state.js`：複数の画面で共有する値

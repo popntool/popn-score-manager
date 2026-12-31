@@ -1,4 +1,4 @@
-import { isFailedMedal } from "./medals.js?v=20261231021";
+import { isFailedMedal } from "./medals.js?v=20261231022";
 
 const truncate2 = (value) => Math.floor((Number(value) || 0) * 100 + Number.EPSILON) / 100;
 export function songPopClass(row, score = row?.version_score, currentClearStatus = row?.current_clear_status) {
