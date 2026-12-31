@@ -1,9 +1,9 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231025";
-import { loadUsers, searchUsers } from "../api/users.js?v=20261231025";
-import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231025";
-import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231025";
-import { rankUsers } from "../lib/user-ranking.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231026";
+import { loadUsers, searchUsers } from "../api/users.js?v=20261231026";
+import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231026";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231026";
+import { rankUsers } from "../lib/user-ranking.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 const PAGE_SIZE = 50;
 export const refreshUserSortLabels = () => updateSortDirectionLabels($("#userSortField"), $("#userSortOrder"));
@@ -36,7 +36,7 @@ const scrollUserListTop = () =>
 
 // One user: name and figures, with the rank before the name and a button on the right.
 export const userRow = (x, rankHtml, buttonHtml) =>
-  `<article class="user-row"><strong class="user-row-name">${rankHtml}${escapeHtml(x.username)}</strong>${buttonHtml}<div class="user-row-metrics"><span class="user-row-metric"><small>最高クリア</small><strong>${x.highest_clear_level ? `Lv.${x.highest_clear_level}` : "－"}</strong></span><span class="user-row-metric"><small>ポップンクラス</small><strong>${x.official_popn_class == null ? "－" : Number(x.official_popn_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>PSR</small><strong>${x.pop_class == null ? "－" : Number(x.pop_class) < 0 ? "未集計" : Number(x.pop_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>ポプともID</small><strong>${x.poptomo_id ? `<button class="poptomo-copy" type="button" data-copy-poptomo="${escapeHtml(x.poptomo_id)}" aria-label="ポプともID ${escapeHtml(x.poptomo_id)} をコピー">${escapeHtml(x.poptomo_id)}</button>` : "－"}</strong></span></div></article>`;
+  `<article class="user-row"><strong class="user-row-name">${rankHtml}${escapeHtml(x.username)}</strong>${buttonHtml}<div class="user-row-metrics"><span class="user-row-metric"><small>最高クリア</small><strong>${x.highest_clear_level ? `Lv.${x.highest_clear_level}` : "－"}</strong></span><span class="user-row-metric"><small>ポップンクラス</small><strong>${x.official_popn_class == null ? "－" : Number(x.official_popn_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>ポプともID</small><strong>${x.poptomo_id ? `<button class="poptomo-copy" type="button" data-copy-poptomo="${escapeHtml(x.poptomo_id)}" aria-label="ポプともID ${escapeHtml(x.poptomo_id)} をコピー">${escapeHtml(x.poptomo_id)}</button>` : "－"}</strong></span></div></article>`;
 
 export async function copyPoptomo(event) {
   const button = event.target.closest("[data-copy-poptomo]");
@@ -56,10 +56,10 @@ function renderUsers(rows, page = 1, rivalIds = new Set(), myId = null) {
     list.innerHTML = '<div class="empty">該当するユーザーがいません。</div>';
     return 1;
   }
-  const field = document.querySelector("#userSortField")?.value || "pop_class",
+  const field = document.querySelector("#userSortField")?.value || "official_popn_class",
     direction = (document.querySelector("#userSortOrder")?.value || "desc") === "desc" ? -1 : 1,
     sorted = [...rows].sort((a, b) => {
-      const priority = ["pop_class", "official_popn_class", "highest_clear_level", "username"],
+      const priority = ["official_popn_class", "highest_clear_level", "username"],
         compare = (key, dir) =>
           key === "username"
             ? String(a.username || "").localeCompare(String(b.username || ""), "ja") * dir

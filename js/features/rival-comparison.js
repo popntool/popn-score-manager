@@ -1,5 +1,5 @@
-import { escapeHtml } from "../lib/dom.js?v=20261231025";
-import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231025";
+import { escapeHtml } from "../lib/dom.js?v=20261231026";
+import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231026";
 
 // The user and the rivals in order of their all-time score.
 export function rivalComparison(mine, entries) {

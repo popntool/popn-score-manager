@@ -67,7 +67,7 @@ dialog.psm-child-dialog .mypage-section :is(input:not(.switch), button) {
   transform: translateX(20px);
 }
 
-/* Two choices side by side, like the tabs of the PSR list. */
+/* Two choices side by side, like the tabs of the target list. */
 .choice-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -292,6 +292,9 @@ dialog input::file-selector-button {
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1.4;
+}
+.guide-map a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .guide-map a:active {
   background: var(--surface-2);

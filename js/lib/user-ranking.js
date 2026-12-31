@@ -1,4 +1,4 @@
-const RANKED_FIELDS = new Set(["pop_class", "official_popn_class", "highest_clear_level"]);
+const RANKED_FIELDS = new Set(["official_popn_class", "highest_clear_level"]);
 
 // Rank among everyone in the list, highest first. Search and sort direction do not
 // change it. Equal values share a rank; private or uncounted values get none.

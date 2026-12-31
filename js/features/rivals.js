@@ -1,16 +1,16 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231025";
-import { loadUsers } from "../api/users.js?v=20261231025";
-import { openMenuChild } from "./dialogs.js?v=20261231025";
-import { copyPoptomo, renderUserPage, userRow } from "./users.js?v=20261231025";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231026";
+import { loadUsers } from "../api/users.js?v=20261231026";
+import { openMenuChild } from "./dialogs.js?v=20261231026";
+import { copyPoptomo, renderUserPage, userRow } from "./users.js?v=20261231026";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
-// Highest PSR first. The figures come from the user list, which may still be loading.
+// Highest class first. The figures come from the user list, which may still be loading.
 function showRivals(users = []) {
   const known = new Map(users.map((user) => [user.user_id, user])),
     rivals = state.rivals
       .map((rival) => ({ ...rival, ...known.get(rival.user_id) }))
-      .sort((a, b) => (Number(b.pop_class) || 0) - (Number(a.pop_class) || 0));
+      .sort((a, b) => (Number(b.official_popn_class) || 0) - (Number(a.official_popn_class) || 0));
   $("#rivalCount").textContent = `${rivals.length}/10人`;
   $("#rivalListContent").innerHTML =
     rivals

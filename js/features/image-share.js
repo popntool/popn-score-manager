@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20261231025";
-import { fillBannerWall } from "./random-banners.js?v=20261231025";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231025";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231025";
-import { sharePopClassImage } from "../images/psr.js?v=20261231025";
-import { $ } from "../lib/dom.js?v=20261231025";
-import { initLevelRange } from "../lib/level-range.js?v=20261231025";
-import { popClassSelection } from "../lib/rating.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+import { currentUser } from "../api/auth.js?v=20261231026";
+import { fillBannerWall } from "./random-banners.js?v=20261231026";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231026";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231026";
+import { sharePopClassImage } from "../images/class-targets.js?v=20261231026";
+import { $ } from "../lib/dom.js?v=20261231026";
+import { initLevelRange } from "../lib/level-range.js?v=20261231026";
+import { popClassSelection } from "../lib/rating.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),
@@ -64,8 +64,8 @@ function fillRangeCover() {
 }
 function fillShareCovers() {
   const { current, other, total } = popClassSelection(state.scores);
-  $("#sharePsrFigure").textContent = total.toFixed(2);
-  fillBannerWall($("#sharePsrWall"), bannersOf([...current, ...other].sort((a, b) => b.pop_class - a.pop_class)));
+  $("#shareClassFigure").textContent = total.toFixed(2);
+  fillBannerWall($("#shareClassWall"), bannersOf([...current, ...other].sort((a, b) => b.pop_class - a.pop_class)));
   fillLevelCover();
   fillRangeCover();
 }
@@ -86,7 +86,7 @@ export function initImageShare() {
   });
   $("#sharePopClassButton").addEventListener("click", (event) =>
     runImageShare(event.currentTarget, () =>
-      sharePopClassImage(state.scores, $("#playerName").textContent, state.officialPopnClass),
+      sharePopClassImage(state.scores, $("#playerName").textContent),
     ),
   );
   $("#shareLevelButton").addEventListener("click", (event) =>

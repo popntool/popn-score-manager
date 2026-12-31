@@ -214,7 +214,7 @@
 dialog.psm-child-dialog
   :is(
     .update-history-help,
-    .psr-history-help,
+    .class-history-help,
     .image-share-lead,
     .banner-request-lead,
     .average-score-note,

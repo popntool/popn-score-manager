@@ -1,10 +1,10 @@
-import { loadMyProfile } from "../api/auth.js?v=20261231025";
-import { saveVisibility } from "../api/rivals.js?v=20261231025";
-import { invalidateUserCache } from "../api/users.js?v=20261231025";
-import { openMenuChild } from "./dialogs.js?v=20261231025";
-import { refreshUsers } from "./users.js?v=20261231025";
-import { $ } from "../lib/dom.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+import { loadMyProfile } from "../api/auth.js?v=20261231026";
+import { saveVisibility } from "../api/rivals.js?v=20261231026";
+import { invalidateUserCache } from "../api/users.js?v=20261231026";
+import { openMenuChild } from "./dialogs.js?v=20261231026";
+import { refreshUsers } from "./users.js?v=20261231026";
+import { $ } from "../lib/dom.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 export function initVisibility() {
   $("#visibilityButton").addEventListener("click", async () => {
@@ -16,7 +16,6 @@ export function initVisibility() {
       for (const key of [
         "highest_clear_public",
         "popn_class_public",
-        "psr_public",
         "rival_scores_public",
         "rival_medals_public",
       ])
@@ -34,7 +33,7 @@ export function initVisibility() {
         poptomo_id: $("#poptomoIdInput").value,
         poptomo_public: $("#poptomoPublicInput").checked,
         ...Object.fromEntries(
-          ["highest_clear_public", "popn_class_public", "psr_public", "rival_scores_public", "rival_medals_public"].map(
+          ["highest_clear_public", "popn_class_public", "rival_scores_public", "rival_medals_public"].map(
             (k) => [k, f.elements[k].checked],
           ),
         ),

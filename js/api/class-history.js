@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231025";
-import { popClassSelection } from "../lib/rating.js?v=20261231025";
+import { requireDb } from "./supabase.js?v=20261231026";
+import { popClassSelection } from "../lib/rating.js?v=20261231026";
 
 const selectRows = (rows) => {
   const { current, other, total } = popClassSelection(rows);
@@ -26,14 +26,15 @@ const selectRows = (rows) => {
   };
 };
 
-export async function listPsrSnapshots() {
+export async function listClassSnapshots() {
   const { data, error } = await requireDb()
     .from("psr_snapshots")
     .select("id,created_at,total,official_popn_class,automatic,rows")
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) throw error;
-  return data || [];
+  // Saves made before the site calculated the class itself hold another rating in "total".
+  return (data || []).map((row) => ({ ...row, total: Number(row.official_popn_class ?? row.total) }));
 }
 
 // What makes two saves different; texts and banners may be corrected later without a change of the record.
@@ -48,14 +49,12 @@ const contentKey = (rows) =>
       r.medal_code || "none",
       r.current_medal_code || "none",
       r.current_clear_status || "",
-      Number(r.pop_class) || 0,
+      Number(r.level) || 0,
     ]),
   );
-// A sync may not deliver the official class; that alone is no change.
-const isSameClass = (a, b) => a == null || b == null || Number(a) === Number(b);
 
 // Resolves to "saved", "same" when nothing changed since the latest save, or "empty".
-export async function savePsrSnapshot(rows, official = null, { automatic = false } = {}) {
+export async function saveClassSnapshot(rows, { automatic = false } = {}) {
   const selected = selectRows(rows);
   if (!selected.rows.length) return "empty";
   const db = requireDb();
@@ -64,25 +63,19 @@ export async function savePsrSnapshot(rows, official = null, { automatic = false
     error: authError,
   } = await db.auth.getUser();
   if (authError || !user) throw authError || new Error("ログインが必要です。");
-  const officialClass = Number.isFinite(Number(official)) && official !== null ? Number(official) : null;
   const { data: latest, error: latestError } = await db
     .from("psr_snapshots")
-    .select("official_popn_class,rows")
+    .select("rows")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
   if (latestError) throw latestError;
-  if (
-    latest &&
-    contentKey(latest.rows || []) === contentKey(selected.rows) &&
-    isSameClass(latest.official_popn_class, officialClass)
-  )
-    return "same";
+  if (latest && contentKey(latest.rows || []) === contentKey(selected.rows)) return "same";
   const { error } = await db.from("psr_snapshots").insert({
     user_id: user.id,
     total: selected.total,
-    official_popn_class: officialClass,
+    official_popn_class: selected.total,
     rows: selected.rows,
     automatic,
   });
@@ -90,25 +83,27 @@ export async function savePsrSnapshot(rows, official = null, { automatic = false
   return "saved";
 }
 
-export async function deletePsrSnapshot(id) {
+export async function deleteClassSnapshot(id) {
   const { error } = await requireDb().from("psr_snapshots").delete().eq("id", id);
   if (error) throw error;
 }
 
-export function comparePsrSnapshot(saved, currentRows) {
-  const current = selectRows(currentRows);
+export function compareClassSnapshot(saved, currentRows) {
+  const current = selectRows(currentRows),
+    before = selectRows(saved.rows || []).rows;
   const key = (r) => `${r.song_id || r.master_key}|${r.chart}`,
-    oldMap = new Map((saved.rows || []).map((r) => [key(r), r]));
+    oldMap = new Map(before.map((r) => [key(r), r]));
   return {
     current,
+    before,
     items: current.rows.map((r) => {
-      const before = oldMap.get(key(r));
+      const old = oldMap.get(key(r));
       return {
         ...r,
-        previous: before || null,
-        delta: before ? Number(r.version_score || 0) - Number(before.version_score || 0) : null,
+        previous: old || null,
+        delta: old ? Number(r.version_score || 0) - Number(old.version_score || 0) : null,
       };
     }),
-    removed: (saved.rows || []).filter((r) => !current.rows.some((x) => key(x) === key(r))),
+    removed: before.filter((r) => !current.rows.some((x) => key(x) === key(r))),
   };
 }

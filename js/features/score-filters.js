@@ -1,12 +1,12 @@
-import { setSearchOpen } from "./header-search.js?v=20261231025";
-import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231025";
-import { storedSyncRow } from "./sync-results.js?v=20261231025";
-import { $, debounce, escapeHtml } from "../lib/dom.js?v=20261231025";
-import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231025";
-import { rankFromScore } from "../lib/rating.js?v=20261231025";
-import { createMatcher, songSearchText } from "../lib/search-text.js?v=20261231025";
-import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+import { setSearchOpen } from "./header-search.js?v=20261231026";
+import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231026";
+import { storedSyncRow } from "./sync-results.js?v=20261231026";
+import { $, debounce, escapeHtml } from "../lib/dom.js?v=20261231026";
+import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231026";
+import { rankFromScore } from "../lib/rating.js?v=20261231026";
+import { createMatcher, songSearchText } from "../lib/search-text.js?v=20261231026";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 export function populateVersionFilter() {
   const select = $("#versionFilter"),
@@ -30,7 +30,7 @@ export function applyFilters(reset = false) {
   $("#scoreStartGuide").hidden = !state.scores.length || state.scores.some(storedSyncRow);
   state.scorePage = renderScores(filtered, state.scorePage);
   renderStats(filtered);
-  // The PSR list ignores the conditions, so draw it only when the scores were reloaded.
+  // The target list ignores the conditions, so draw it only when the scores were reloaded.
   if (popClassRows !== state.scores) {
     popClassRows = state.scores;
     renderPopClass(state.scores);

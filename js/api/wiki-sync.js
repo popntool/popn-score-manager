@@ -1,4 +1,4 @@
-import { isMissingTable, requireDb } from "./supabase.js?v=20261231025";
+import { isMissingTable, requireDb } from "./supabase.js?v=20261231026";
 
 export async function loadWikiDifficultiesForSongs(songIds) {
   const ids = [...new Set((songIds || []).filter(Boolean))];

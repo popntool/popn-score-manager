@@ -1,6 +1,6 @@
-import { requireDb } from "./supabase.js?v=20261231025";
-import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231025";
-import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231025";
+import { requireDb } from "./supabase.js?v=20261231026";
+import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231026";
+import { rankFromScore } from "../lib/rating.js?v=20261231026";
 
 const key = (r) => `${r.song_id || r.master_key || r.id}|${r.chart}`;
 const valid = (r) =>
@@ -103,7 +103,6 @@ export function currentChanges(history) {
     .filter((row) => row.fields.length);
 }
 
-const psr = (rows) => popClassSelection(rows || []).total;
 async function requireUser(db) {
   const { data, error } = await db.auth.getUser();
   if (error || !data.user) throw error || new Error("ログインしてください");
@@ -116,7 +115,7 @@ export async function listUpdateHistory() {
   const { data, error } = await db
     .from("update_histories")
     .select(
-      "id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,psr_before,psr_after,changed_count,changes",
+      "id,created_at,previous_saved_at,source,game_version_name,game_version_id,official_before,official_after,changed_count,changes",
     )
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
@@ -167,13 +166,13 @@ export async function deleteUpdateHistory(id) {
   return true;
 }
 
-export async function saveUpdateHistory({ rows, version, official, source = "manual" }) {
+export async function saveUpdateHistory({ rows, version, popnClass, source = "manual" }) {
   if (!version?.id) throw new Error("ゲームバージョンが選択されていません");
   const db = requireDb();
   const user = await requireUser(db);
   const { data: prior, error: priorError } = await db
     .from("update_histories")
-    .select("created_at,after_snapshot,official_after,psr_after")
+    .select("created_at,after_snapshot,official_after")
     .eq("user_id", user.id)
     .eq("game_version_id", version.id)
     .order("created_at", { ascending: false })
@@ -183,18 +182,14 @@ export async function saveUpdateHistory({ rows, version, official, source = "man
     after = historySnapshot(rows);
   const before = previous?.after_snapshot || after;
   const changes = previous ? historyDiff(before, after) : [];
-  const currentOfficial = Number.isFinite(Number(official)) && official !== null ? Number(official) : null;
-  const currentPsr = psr(rows);
   const record = {
     user_id: user.id,
     game_version_id: version.id,
     game_version_name: String(version.name || ""),
     source,
     previous_saved_at: previous?.created_at || null,
-    official_before: previous ? previous.official_after : currentOfficial,
-    official_after: currentOfficial,
-    psr_before: previous ? Number(previous.psr_after) : currentPsr,
-    psr_after: currentPsr,
+    official_before: previous ? previous.official_after : popnClass,
+    official_after: popnClass,
     changed_count: changes.length,
     before_snapshot: before,
     after_snapshot: after,

@@ -19,9 +19,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231025";
-import { currentMedalCode } from "../lib/medals.js?v=20261231025";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231025";
+} from "./common.js?v=20261231026";
+import { currentMedalCode } from "../lib/medals.js?v=20261231026";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231026";
 
 const COLUMNS = 4,
   TITLE_H = 40;
@@ -48,31 +48,28 @@ async function drawTargetCard(ctx, row, position, x, y) {
         color: colors.cardMuted,
       });
     },
-    side: (right, top) => labelledRight(ctx, "PSR", songPopClass(row).toFixed(2), right, top + 81, { size: 20 }),
+    side: (right, top) => labelledRight(ctx, "ポックラ", songPopClass(row).toFixed(2), right, top + 81, { size: 20 }),
   });
 }
 
-export async function sharePopClassImage(rows, username, officialPopnClass = null) {
+// `savedTotal`: the class at the time of a save, whose rows may not be all of its targets.
+export async function sharePopClassImage(rows, username, savedTotal = null) {
   const selection = popClassSelection(rows),
     groups = [
       ["新曲枠", selection.current, 20],
       ["旧曲枠", selection.other, 40],
     ].filter(([, items]) => items.length),
     all = groups.flatMap(([, items]) => items);
-  if (!all.length) throw new Error("PSR対象曲がありません。");
+  if (!all.length) throw new Error("ポップンクラスの対象曲がありません。");
   await preload(all.flatMap((row) => [row.banner_url, ...recordUrls(current(row)), ...recordUrls(best(row))]));
   const width = COLUMNS * CARD_W + (COLUMNS - 1) * GAP,
     gridHeight = (items) => Math.ceil(items.length / COLUMNS) * (CARD_H + GAP),
-    height = HEADER_H + groups.reduce((sum, [, items]) => sum + TITLE_H + gridHeight(items), 0) + FOOTER_H,
-    hasOfficial = officialPopnClass !== null && officialPopnClass !== "" && Number.isFinite(Number(officialPopnClass));
+    height = HEADER_H + groups.reduce((sum, [, items]) => sum + TITLE_H + gridHeight(items), 0) + FOOTER_H;
   const [canvas, ctx] = await createCanvas(width, height);
   drawHeader(ctx, width, {
-    title: "Popn Score Rating 対象曲",
+    title: "ポップンクラス 対象曲",
     note: username || "PLAYER",
-    figures: [
-      ["PSR", selection.total.toFixed(2)],
-      ...(hasOfficial ? [["ポップンクラス", Number(officialPopnClass).toFixed(2)]] : []),
-    ],
+    figures: [["ポップンクラス", (savedTotal ?? selection.total).toFixed(2)]],
   });
   let y = HEADER_H;
   for (const [title, items, limit] of groups) {
@@ -96,7 +93,7 @@ export async function sharePopClassImage(rows, username, officialPopnClass = nul
   drawFooter(ctx, width, height);
   return shareBlob(
     await jpegBlob(canvas),
-    `popn_psr_${escFile(username)}.jpg`,
-    "Pop'n Score Manager Popn Score Rating 対象曲",
+    `popn_class_${escFile(username)}.jpg`,
+    "Pop'n Score Manager ポップンクラス 対象曲",
   );
 }

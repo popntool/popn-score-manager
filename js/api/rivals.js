@@ -1,4 +1,4 @@
-import { requireDb } from "./supabase.js?v=20261231025";
+import { requireDb } from "./supabase.js?v=20261231026";
 
 export async function loadRivals() {
   const { data, error } = await requireDb().rpc("my_rivals");
@@ -18,7 +18,7 @@ export async function saveVisibility(settings) {
     p_poptomo_public: settings.poptomo_public,
     p_highest_clear_public: settings.highest_clear_public,
     p_popn_class_public: settings.popn_class_public,
-    p_psr_public: settings.psr_public,
+    p_psr_public: settings.popn_class_public,
     p_rival_scores_public: settings.rival_scores_public,
     p_rival_medals_public: settings.rival_medals_public,
   });

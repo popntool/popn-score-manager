@@ -14,7 +14,7 @@
 <input id="manualScoreInput" name="version_score" type="number" inputmode="numeric" min="0" max="100000" placeholder="0">
 </label>
 <p id="manualError" class="error" aria-live="polite"></p>
-<div class="song-record-foot"><span class="card-psr">PSR <b id="manualPopClass">0.00</b></span><div id="manualGauge"></div></div>
+<div class="song-record-foot"><span class="card-class">ポックラ <b id="manualPopClass">0.00</b></span><div id="manualGauge"></div></div>
 <h3 class="manual-medal-title"><span id="manualMedalLabel">今作のメダル</span><small id="manualMedalName"></small></h3>
 <div id="manualMedals" class="manual-medals" role="group" aria-labelledby="manualMedalLabel"></div>
 </form>
@@ -47,7 +47,7 @@
   <dialog id="rivalListDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>ライバル一覧 <small id="rivalCount">0/10人</small></h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div id="rivalListContent" class="rival-list"></div></dialog>
 <dialog id="visibilityDialog" class="menu-dialog psm-child-dialog"><div class="account-dialog-header"><h2>公開情報</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><form id="visibilityForm">
 <section class="mypage-section"><h3>ポプともID<span class="optional">任意</span></h3><p>入力しなくても、ほかの設定は保存できます。入力したIDは、下の「公開する」をオンにしたときだけ、ユーザーリストでほかのユーザーに表示します。</p><label>12桁の数字<input id="poptomoIdInput" name="poptomo_id" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="例：123456789012"></label><div class="switch-rows"><label class="check-row">ポプともIDを公開する<input id="poptomoPublicInput" name="poptomo_public" type="checkbox" class="switch"></label></div></section>
-<section class="mypage-section"><h3>ユーザーリストに公開する項目</h3><div class="switch-rows"><label class="check-row">最高クリア難度<input name="highest_clear_public" type="checkbox" class="switch"></label><label class="check-row">ポップンクラス<input name="popn_class_public" type="checkbox" class="switch"></label><label class="check-row">PSR<input name="psr_public" type="checkbox" class="switch"></label></div></section>
+<section class="mypage-section"><h3>ユーザーリストに公開する項目</h3><div class="switch-rows"><label class="check-row">最高クリア難度<input name="highest_clear_public" type="checkbox" class="switch"></label><label class="check-row">ポップンクラス<input name="popn_class_public" type="checkbox" class="switch"></label></div></section>
 <section class="mypage-section"><h3>ライバル向け公開</h3><p>自分をライバル登録したユーザーにのみ表示します。</p><div class="switch-rows"><label class="check-row">スコアを公開<input name="rival_scores_public" type="checkbox" class="switch"></label><label class="check-row">メダルを公開<input name="rival_medals_public" type="checkbox" class="switch"></label></div></section>
 <p class="error" aria-live="polite"></p><div class="dialog-actions"><button class="main-button" type="submit">公開設定を保存</button></div></form></dialog>
 <dialog id="songDetailDialog" class="psm-child-dialog"><div class="account-dialog-header"><h2 id="songDetailTitle">曲の詳細</h2><button class="dialog-back" type="button" data-dialog-close>戻る</button></div><div id="songDetailHero"></div><button id="songDetailEdit" class="main-button" type="button">スコアを編集</button><h3 class="song-detail-heading">ライバルとの比較</h3><div id="songDetailContent"></div></dialog>
@@ -79,12 +79,12 @@
     <div id="updateHistoryImagePagination" class="update-history-pagination"><button id="updateHistoryImagePrev" type="button" aria-label="前のページ">前へ</button><span id="updateHistoryImagePage">1 / 1</span><button id="updateHistoryImageNext" type="button" aria-label="次のページ">次へ</button></div>
     <div class="dialog-actions"><button id="downloadUpdateHistoryButton" class="sub-button" type="button">画像を保存</button><button id="shareUpdateHistoryButton" class="main-button" type="button">画像を共有</button></div>
   </dialog>
-  <dialog id="psrHistoryDialog" class="menu-dialog psr-history-dialog psm-child-dialog"><div class="account-dialog-header"><h2>PSR保存履歴</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div class="player-ratings history-now"><span class="player-rating"><small>現在のPSR</small><strong id="psrHistoryNow"></strong></span><button id="savePsrSnapshotButton" class="main-button" type="button">現在のPSRを保存</button></div><p class="psr-history-help">同期完了時に自動保存します。行を押すと、現在のPSRと比較できます。</p><p id="psrHistoryStatus" class="image-share-status" aria-live="polite"></p><div id="psrHistoryList"></div></dialog>
-  <dialog id="psrCompareDialog" class="menu-dialog psr-history-dialog psm-child-dialog"><div class="account-dialog-header"><h2 id="psrCompareTitle">PSR比較</h2><button class="dialog-back" type="button" id="psrCompareBack" data-dialog-back>戻る</button></div><div id="psrCompareContent"></div></dialog>
+  <dialog id="classHistoryDialog" class="menu-dialog class-history-dialog psm-child-dialog"><div class="account-dialog-header"><h2>ポップンクラス保存履歴</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div><div class="player-ratings history-now"><span class="player-rating"><small>現在のポップンクラス</small><strong id="classHistoryNow"></strong></span><button id="saveClassSnapshotButton" class="main-button" type="button">現在の記録を保存</button></div><p class="class-history-help">同期完了時に自動保存します。行を押すと、現在の対象曲と比較できます。</p><p id="classHistoryStatus" class="image-share-status" aria-live="polite"></p><div id="classHistoryList"></div></dialog>
+  <dialog id="classCompareDialog" class="menu-dialog class-history-dialog psm-child-dialog"><div class="account-dialog-header"><h2 id="classCompareTitle">ポップンクラス比較</h2><button class="dialog-back" type="button" id="classCompareBack" data-dialog-back>戻る</button></div><div id="classCompareContent"></div></dialog>
   <dialog id="imageShareDialog" class="image-share-dialog psm-child-dialog"><div class="image-share-shell">
 <div class="account-dialog-header"><h2>画像共有</h2><button class="dialog-back" type="button" data-menu-back>戻る</button></div>
 <section class="image-share-section">
-<div class="share-cover"><div id="sharePsrWall" class="menu-player-wall" aria-hidden="true"></div><div class="share-cover-body"><h3>PSR対象曲一覧</h3><span class="player-rating"><small>現在のPSR</small><strong id="sharePsrFigure"></strong></span></div></div>
+<div class="share-cover"><div id="shareClassWall" class="menu-player-wall" aria-hidden="true"></div><div class="share-cover-body"><h3>ポップンクラス対象曲一覧</h3><span class="player-rating"><small>現在のポップンクラス</small><strong id="shareClassFigure"></strong></span></div></div>
 <p>新曲枠20曲と旧曲枠40曲を1枚の画像にします。</p>
 <button id="sharePopClassButton" class="main-button" type="button">対象曲を共有</button>
 </section>

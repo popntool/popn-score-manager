@@ -1,4 +1,4 @@
-import { db, requireDb } from "./supabase.js?v=20261231025";
+import { db, requireDb } from "./supabase.js?v=20261231026";
 
 const USERNAME_DOMAIN = "users.popn-score-manager.local";
 const clean = (value) => String(value || "").trim();
@@ -119,7 +119,7 @@ export async function loadMyProfile(userId = null) {
     full = await client
       .from("profiles")
       .select(
-        "username,poptomo_id,poptomo_public,theme,default_level,official_popn_class,highest_clear_public,popn_class_public,psr_public,rival_scores_public,rival_medals_public",
+        "username,poptomo_id,poptomo_public,theme,default_level,official_popn_class,highest_clear_public,popn_class_public,rival_scores_public,rival_medals_public",
       )
       .eq("id", id)
       .single();
@@ -137,7 +137,8 @@ export async function loadMyProfile(userId = null) {
   return { ...legacy.data, default_level: null, official_popn_class: null };
 }
 
-export async function saveOfficialPopnClass(value) {
+// The user list reads this column; its name dates from when the value came from the official site.
+export async function savePopnClass(value) {
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0) throw new Error("ポップンクラスの値が不正です。");
   const user = await currentUser();

@@ -1,4 +1,4 @@
-import { currentChanges } from "../api/update-history.js?v=20261231025";
+import { currentChanges } from "../api/update-history.js?v=20261231026";
 import {
   CARD_H,
   CARD_W,
@@ -18,10 +18,10 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231025";
-import { downloadBlob } from "../lib/files.js?v=20261231025";
-import { formatDateTime } from "../lib/format.js?v=20261231025";
-import { rankFromScore } from "../lib/rating.js?v=20261231025";
+} from "./common.js?v=20261231026";
+import { downloadBlob } from "../lib/files.js?v=20261231026";
+import { formatDateTime } from "../lib/format.js?v=20261231026";
+import { rankFromScore } from "../lib/rating.js?v=20261231026";
 
 export const HISTORY_IMAGE_PAGE_SIZE = 80;
 
@@ -105,7 +105,6 @@ export async function renderUpdateHistoryImage(history, page = 0) {
       : `${formatDateTime(history.previous_saved_at)} → ${formatDateTime(history.created_at)}`,
     figures: [
       ["更新譜面", String(changes.length)],
-      figure("PSR", history.psr_after || 0, history.psr_before),
       figure("ポップンクラス", history.official_after, history.official_before),
     ],
   });

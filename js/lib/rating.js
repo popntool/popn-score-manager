@@ -1,33 +1,36 @@
-import { isFailedMedal } from "./medals.js?v=20261231025";
+import { canonicalMedalCode, isCoolPerfect, isFailedMedal } from "./medals.js?v=20261231026";
 
-const truncate2 = (value) => Math.floor((Number(value) || 0) * 100 + Number.EPSILON) / 100;
-export function songPopClass(row, score = row?.version_score, currentClearStatus = row?.current_clear_status) {
-  const n = Math.max(0, Math.min(100000, Number(score) || 0)),
+// The formula ALM4GEST worked out from many players' records: https://alm4gest.com/docs/popn-class.html
+const CLEAR_BONUS = { perfect: 21250, full_combo: 17500, clear: 12500, long_off: 10000, easy: 6250 };
+const LEVEL_FACTOR = 3750;
+// Level 50, 100000 points, PERFECT: worth 200.
+const FULL_BASE = 50 * (LEVEL_FACTOR * 50 + CLEAR_BONUS.perfect + 50000);
+const CURRENT_SONGS = 20,
+  OTHER_SONGS = 40;
+
+// The official site shows easy and long-off clears of this version as failed. When the record is also
+// the all-time one, or the song is new, the all-time medal tells them apart.
+function classClearStatus(row) {
+  if (isCoolPerfect(row?.version_score)) return "perfect";
+  const status = String(row?.current_clear_status || "failed").toLowerCase();
+  if (status !== "failed") return status;
+  const medal = canonicalMedalCode(row?.medal_code),
+    isSameRecord = row?.version_is_current || Number(row?.score) === Number(row?.version_score);
+  return isSameRecord && (medal === "easy" || medal === "long_off") ? medal : status;
+}
+
+// A chart's own value, in hundredths rounded down. Below 50000 points it is 0.
+export function songPopClass(row) {
+  const n = Math.min(100000, Number(row?.version_score) || 0),
     level = Math.max(0, Number(row?.level) || 0),
-    status = String(currentClearStatus || "failed").toLowerCase();
-  if (status === "unplayed") return 0;
-  const bonus =
-    status === "perfect"
-      ? 3000
-      : status === "full_combo"
-        ? 2000
-        : status === "clear"
-          ? 1000
-          : status === "long_off"
-            ? 300
-            : status === "easy"
-              ? 200
-              : 0;
-  return truncate2(((level * level * n) / 6000 + bonus) / 200);
+    clearStatus = classClearStatus(row);
+  if (n < 50000 || clearStatus === "unplayed") return 0;
+  const base = level * (LEVEL_FACTOR * level + (CLEAR_BONUS[clearStatus] || 0) + n - 50000);
+  return Math.floor((base * 200 * 100) / FULL_BASE) / 100;
 }
 
 export function popClassSelection(rows) {
-  const mapped = rows
-      .filter(
-        (row) =>
-          Number(row.version_score) > 0 && String(row.current_clear_status || "failed").toLowerCase() !== "unplayed",
-      )
-      .map((row) => ({ ...row, pop_class: songPopClass(row) })),
+  const mapped = rows.map((row) => ({ ...row, pop_class: songPopClass(row) })).filter((row) => row.pop_class > 0),
     sort = (a, b) =>
       b.pop_class - a.pop_class ||
       Number(b.version_score || 0) - Number(a.version_score || 0) ||
@@ -35,13 +38,13 @@ export function popClassSelection(rows) {
     current = mapped
       .filter((row) => row.version_is_current)
       .sort(sort)
-      .slice(0, 20),
+      .slice(0, CURRENT_SONGS),
     other = mapped
       .filter((row) => !row.version_is_current)
       .sort(sort)
-      .slice(0, 40),
+      .slice(0, OTHER_SONGS),
     hundredths = [...current, ...other].reduce((sum, row) => sum + Math.round(row.pop_class * 100), 0),
-    total = Math.floor(hundredths / 60) / 100;
+    total = Math.floor(hundredths / (CURRENT_SONGS + OTHER_SONGS)) / 100;
   return { current, other, total };
 }
 
