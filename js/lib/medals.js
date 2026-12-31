@@ -116,7 +116,8 @@ const CLEAR_GROUPS = [
 ];
 
 // All-time medals counted in wider groups. Groups without a chart are left out.
-export function clearGroups(rows) {
+// With `everyChart` the charts without a medal and the unplayed ones follow, so the counts add up to all rows.
+export function clearGroups(rows, everyChart = false) {
   const counts = {};
   for (const row of rows) {
     if (isNoPlay(row)) continue;
@@ -125,32 +126,42 @@ export function clearGroups(rows) {
     const status = isCoolPerfect(row.score) ? "cool_perfect" : clearStatusFromMedal(code);
     counts[status] = (counts[status] || 0) + 1;
   }
-  return CLEAR_GROUPS.map(([key, label, statuses]) => ({
+  const groups = CLEAR_GROUPS.map(([key, label, statuses]) => ({
     key,
     label,
     count: statuses.reduce((sum, status) => sum + (counts[status] || 0), 0),
-  })).filter(({ count }) => count);
+  }));
+  if (everyChart) {
+    const withMedal = groups.reduce((sum, { count }) => sum + count, 0),
+      unplayed = rows.filter(isNoPlay).length;
+    groups.push(
+      { key: "no-medal", label: "NO MEDAL", count: rows.length - withMedal - unplayed },
+      { key: "no-play", label: "NO PLAY", count: unplayed },
+    );
+  }
+  return groups.filter(({ count }) => count);
 }
 
 // All-time medal counts in display order: COOL PERFECT, each medal, no medal, NO PLAY.
+// Every chart is counted once: a COOL PERFECT never counts under its stored medal.
 export function medalStats(rows) {
   const played = rows.filter((row) => !isNoPlay(row)),
-    countOf = (test) => played.filter(test).length;
+    others = played.filter((row) => !isCoolPerfect(row.score)),
+    countOf = (code) => others.filter((row) => canonicalMedalCode(row.medal_code) === code).length;
   return [
-    { type: "cool", ...COOL_PERFECT, count: countOf((row) => isCoolPerfect(row.score)) },
+    { type: "cool", ...COOL_PERFECT, count: played.length - others.length },
     ...MEDAL_ORDER.map((code) => ({
       type: "image",
       ...medalInfo(code),
-      count: countOf(
-        (row) => canonicalMedalCode(row.medal_code) === code && (code !== "perfect" || !isCoolPerfect(row.score)),
-      ),
+      count: countOf(code),
     })),
-    { type: "dash", count: countOf((row) => canonicalMedalCode(row.medal_code) === "none") },
+    { type: "dash", count: countOf("none") },
     { type: "no-play", count: rows.length - played.length },
   ];
 }
 
 export function clearCounts(rows) {
-  const played = rows.filter((row) => !isNoPlay(row));
-  return { played: played.length, cleared: played.filter((row) => isClearedMedal(row.medal_code)).length };
+  const played = rows.filter((row) => !isNoPlay(row)),
+    cleared = played.filter((row) => isCoolPerfect(row.score) || isClearedMedal(row.medal_code)).length;
+  return { played: played.length, cleared };
 }
