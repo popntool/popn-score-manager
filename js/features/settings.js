@@ -1,8 +1,8 @@
-import { saveDisplayPreferences } from "../api/auth.js?v=20261231003";
-import { isConfigured } from "../api/supabase.js?v=20261231003";
-import { openMenuChild } from "./dialogs.js?v=20261231003";
-import { applyFilters } from "./score-filters.js?v=20261231003";
-import { $ } from "../lib/dom.js?v=20261231003";
+import { saveDisplayPreferences } from "../api/auth.js?v=20261231004";
+import { isConfigured } from "../api/supabase.js?v=20261231004";
+import { openMenuChild } from "./dialogs.js?v=20261231004";
+import { applyFilters } from "./score-filters.js?v=20261231004";
+import { $ } from "../lib/dom.js?v=20261231004";
 
 async function toggleTheme() {
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

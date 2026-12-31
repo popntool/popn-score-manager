@@ -1,6 +1,6 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231003";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231003";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231003";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231004";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231004";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231004";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";

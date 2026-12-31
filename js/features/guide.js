@@ -1,6 +1,6 @@
-import { bindDialog } from "./dialogs.js?v=20261231003";
-import { $ } from "../lib/dom.js?v=20261231003";
-import { CURRENT_VERSION } from "../version-check.js?v=20261231003";
+import { bindDialog } from "./dialogs.js?v=20261231004";
+import { $ } from "../lib/dom.js?v=20261231004";
+import { CURRENT_VERSION } from "../version-check.js?v=20261231004";
 
 let guideLoadPromise;
 async function loadGuideDialog() {

@@ -1,7 +1,7 @@
-import { login, logout, register } from "../api/auth.js?v=20261231003";
-import { invalidateUserCache } from "../api/users.js?v=20261231003";
-import { $ } from "../lib/dom.js?v=20261231003";
-import { refreshAuth } from "../session.js?v=20261231003";
+import { login, logout, register } from "../api/auth.js?v=20261231004";
+import { invalidateUserCache } from "../api/users.js?v=20261231004";
+import { $ } from "../lib/dom.js?v=20261231004";
+import { refreshAuth } from "../session.js?v=20261231004";
 
 let authMode = "login";
 function setAuthMode(mode) {

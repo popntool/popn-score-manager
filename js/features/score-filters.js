@@ -1,9 +1,9 @@
-import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231003";
-import { storedSyncRow } from "./sync-results.js?v=20261231003";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231003";
-import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231003";
-import { rankFromScore } from "../lib/rating.js?v=20261231003";
-import { state } from "../state.js?v=20261231003";
+import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231004";
+import { storedSyncRow } from "./sync-results.js?v=20261231004";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231004";
+import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231004";
+import { rankFromScore } from "../lib/rating.js?v=20261231004";
+import { state } from "../state.js?v=20261231004";
 
 export function populateVersionFilter() {
   const select = $("#versionFilter"),

@@ -1,4 +1,4 @@
-import { requireDb } from "./supabase.js?v=20261231003";
+import { requireDb } from "./supabase.js?v=20261231004";
 
 // Public user summaries change far less often than search text. Fetch the version's
 // public list once, cache it briefly, and filter username searches locally. This

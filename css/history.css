@@ -1,0 +1,388 @@
+/* PSR history, update history and average scores. */
+
+/* PSR history. */
+#psrHistoryDialog .psr-history-help,
+#psrCompareDialog .psr-history-help {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+#psrHistoryDialog #savePsrSnapshotButton {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+}
+#psrHistoryDialog #psrHistoryStatus:empty {
+  display: none;
+}
+#psrHistoryDialog #psrHistoryStatus {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+#psrHistoryList {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+#psrHistoryList > .empty {
+  margin: 10px 0;
+  padding: 22px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.psr-history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+}
+.psr-history-item > div:first-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.psr-history-item time,
+.psr-history-item small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.psr-history-item strong {
+  font-size: 1.06rem;
+  font-variant-numeric: tabular-nums;
+}
+.psr-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.psr-history-actions button {
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.psr-history-actions [data-psr-delete] {
+  color: #cf365a;
+}
+.psr-compare-total {
+  margin: 0 0 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.psr-compare-row {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.psr-compare-rank b {
+  color: #e64477;
+}
+.psr-compare-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.psr-compare-name small,
+.psr-compare-score small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.psr-compare-score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Update history: the date list and the shareable image are separate screens. */
+#updateHistoryDialog #saveUpdateHistoryButton {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+}
+#updateHistoryDialog #updateHistoryStatus:empty,
+#updateHistoryImageDialog #updateHistoryImageStatus:empty {
+  display: none;
+}
+#updateHistoryDialog #updateHistoryStatus,
+#updateHistoryImageDialog #updateHistoryImageStatus {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.update-history-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+.update-history-list > .empty {
+  margin: 10px 0;
+  padding: 22px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.update-history-entry {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-direction: row;
+  min-width: 0;
+}
+.update-history-entry-main {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--page);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+}
+.update-history-entry-delete {
+  flex: none;
+  border-radius: 14px;
+  border: 1px solid #e3b7c0;
+  background: #fff5f7;
+  color: #b33a53;
+  font-weight: 700;
+  cursor: pointer;
+  width: auto;
+  min-width: 56px;
+  padding: 0 10px;
+}
+.update-history-entry-delete:hover {
+  background: #ffe9ee;
+}
+.update-history-entry strong,
+.update-history-entry small {
+  display: block;
+}
+.update-history-entry small {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.update-history-entry-open {
+  flex: none;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.update-history-entry-main > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.update-history-preview-wrap {
+  background: var(--page);
+  padding: 10px;
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 65dvh;
+  text-align: center;
+}
+.update-history-preview-wrap img {
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 8px;
+}
+.update-history-image-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.update-history-image-actions > button {
+  flex: 1;
+  max-width: 280px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.update-history-pagination {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  padding: 10px;
+}
+.update-history-pagination button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 14px;
+}
+.update-history-pagination button:disabled {
+  opacity: 0.35;
+}
+
+/* The image needs more horizontal space. */
+dialog#updateHistoryImageDialog.psm-child-dialog {
+  width: min(760px, calc(100% - 18px));
+}
+dialog#averageScoreDialog.psm-child-dialog .average-score-body {
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+/* Average scores by level. */
+#averageScoreDialog .average-score-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  min-width: 0;
+}
+#averageScoreDialog .average-score-label {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 800;
+}
+#averageScoreDialog .average-score-filters select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 7px 34px 7px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a4484' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 18px 18px;
+  text-align: left;
+  text-align-last: left;
+}
+#averageScoreDialog .average-score-filters select option {
+  text-align: left;
+}
+#averageScoreDialog .average-score-range-separator {
+  justify-self: center;
+  line-height: 1;
+}
+#averageScoreDialog .average-score-filters button {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
+}
+#averageScoreDialog .average-score-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+#averageScoreDialog .average-score-result {
+  min-height: 130px;
+  overflow-x: auto;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+#averageScoreDialog .average-score-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: clamp(0.85rem, 3.6vw, 1rem);
+}
+#averageScoreDialog .average-score-table th,
+#averageScoreDialog .average-score-table td {
+  padding: 9px 5px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+#averageScoreDialog .average-score-table thead th {
+  color: var(--muted);
+  font-weight: 800;
+}
+#averageScoreDialog .average-score-table th:first-child {
+  text-align: center;
+}
+#averageScoreDialog .average-score-table tbody th,
+#averageScoreDialog .average-score-table tbody td {
+  color: var(--text);
+  font-weight: 800;
+}
+#averageScoreDialog .average-score-table tbody tr:last-child th,
+#averageScoreDialog .average-score-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .update-history-entry {
+    flex-direction: row;
+    gap: 7px;
+  }
+  .update-history-entry-main {
+    padding: 11px 10px;
+    gap: 5px;
+  }
+  .update-history-entry-delete {
+    flex: none;
+    width: 56px;
+    min-height: 52px;
+    padding: 0 6px;
+  }
+  .update-history-entry-open {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .psr-history-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .psr-history-actions {
+    justify-content: stretch;
+  }
+  .psr-history-actions button {
+    flex: 1;
+  }
+  .psr-compare-row {
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+}

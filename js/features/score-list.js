@@ -1,5 +1,5 @@
-import { compareCharts } from "../lib/charts.js?v=20261231003";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231003";
+import { compareCharts } from "../lib/charts.js?v=20261231004";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231004";
 import {
   COOL_PERFECT,
   clearCounts,
@@ -8,8 +8,8 @@ import {
   medalInfo,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231003";
-import { popClassSelection, rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231003";
+} from "../lib/medals.js?v=20261231004";
+import { popClassSelection, rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231004";
 
 const PAGE_SIZE = 50;
 function coolPerfectMedalHtml(extraClass = "") {

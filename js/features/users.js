@@ -1,7 +1,7 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231003";
-import { loadUsers } from "../api/users.js?v=20261231003";
-import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231003";
-import { state } from "../state.js?v=20261231003";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231004";
+import { loadUsers } from "../api/users.js?v=20261231004";
+import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231004";
+import { state } from "../state.js?v=20261231004";
 
 const PAGE_SIZE = 50;
 // Renders the loaded rows; loading them is refreshUsers().

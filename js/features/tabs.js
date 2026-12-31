@@ -1,8 +1,8 @@
-import { isConfigured } from "../api/supabase.js?v=20261231003";
-import { refreshAdminNotices } from "./admin/index.js?v=20261231003";
-import { renderAdmin } from "./admin/list.js?v=20261231003";
-import { refreshUsers } from "./users.js?v=20261231003";
-import { state } from "../state.js?v=20261231003";
+import { isConfigured } from "../api/supabase.js?v=20261231004";
+import { refreshAdminNotices } from "./admin/index.js?v=20261231004";
+import { renderAdmin } from "./admin/list.js?v=20261231004";
+import { refreshUsers } from "./users.js?v=20261231004";
+import { state } from "../state.js?v=20261231004";
 
 function showTab(name) {
   document.querySelectorAll(".tab-panel").forEach((p) => (p.hidden = p.id !== name + "Panel"));
