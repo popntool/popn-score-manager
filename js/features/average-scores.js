@@ -1,11 +1,18 @@
-import { $ } from "../lib/dom.js?v=20261231009";
-import { state } from "../state.js?v=20261231009";
+import { $ } from "../lib/dom.js?v=20261231010";
+import { state } from "../state.js?v=20261231010";
 
-function populateAverageLevelOptions() {
-  for (const id of ["#averageLevelFrom", "#averageLevelTo"]) {
-    const select = $(id);
-    for (let level = 50; level >= 1; level--) select.add(new Option(String(level), String(level)));
-  }
+function fillLevels(select, lowest) {
+  select.length = 1;
+  for (let level = 50; level >= lowest; level--) select.add(new Option(String(level), String(level)));
+}
+
+// The end level only offers the start level and above, and moves up with it.
+function limitEndLevel() {
+  const start = $("#averageLevelFrom").value,
+    endInput = $("#averageLevelTo"),
+    end = endInput.value;
+  fillLevels(endInput, Number(start) || 1);
+  endInput.value = start && Number(end) < Number(start) ? start : end;
 }
 
 // Compute from the full, unfiltered catalog, not the visible song list or PSR selection.
@@ -13,20 +20,12 @@ function showLevelAverages() {
   const startInput = $("#averageLevelFrom"),
     endInput = $("#averageLevelTo"),
     output = $("#averageScoreResult");
-  const start = Number(startInput.value),
-    end = Number(endInput.value);
-  if (
-    !startInput.value ||
-    !endInput.value ||
-    !Number.isInteger(start) ||
-    !Number.isInteger(end) ||
-    start < 1 ||
-    end > 50 ||
-    start > end
-  ) {
-    output.textContent = "レベルは1～50の範囲で、開始レベルを終了レベル以下にして選択してください。";
+  if (!startInput.value || !endInput.value) {
+    output.textContent = "開始と終了のレベルを選択してください。";
     return;
   }
+  const start = Number(startInput.value),
+    end = Number(endInput.value);
   const averages = levelScoreAverages(state.scores, start, end);
   output.innerHTML = `<table class="average-score-table"><thead><tr><th scope="col">レベル</th><th scope="col">歴代スコア</th><th scope="col">今作スコア</th></tr></thead><tbody>${averages.map((row) => `<tr><th scope="row">${row.level}</th><td>${row.historyCount ? row.historyAverage.toFixed(2) : "－"}</td><td>${row.currentCount ? row.currentAverage.toFixed(2) : "－"}</td></tr>`).join("")}</tbody></table>`;
 }
@@ -67,7 +66,9 @@ function levelScoreAverages(rows, start, end) {
 }
 
 export function initAverageScores() {
-  populateAverageLevelOptions();
+  fillLevels($("#averageLevelFrom"), 1);
+  fillLevels($("#averageLevelTo"), 1);
+  $("#averageLevelFrom").addEventListener("change", limitEndLevel);
   $("#averageScoreButton").addEventListener("click", () => {
     $("#menuDialog").close();
     $("#averageScoreResult").textContent = "表示レベルを選択して「表示する」を押してください。";
