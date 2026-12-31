@@ -1,5 +1,132 @@
-:root{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;font-size:16px;color-scheme:light}*{box-sizing:border-box}html{min-height:100%;background:var(--page)}body{min-height:100vh;margin:0;background:var(--page);color:var(--text)}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}[hidden]{display:none!important}h1,h2,p{margin:0}h1{font-size:1.45rem}h2{font-size:1.3rem}small{font-size:.78rem}code{font-family:ui-monospace,monospace}footer{padding:28px 16px 40px;text-align:center;color:var(--muted);font-size:.78rem}.page-shell{width:min(1120px,calc(100% - 24px));margin:0 auto;padding:18px 0 36px}.topbar{min-height:74px;padding:12px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--header);border-bottom:5px solid var(--pink);position:fixed;top:0;left:0;right:0;z-index:20}.brand{display:flex;align-items:center;gap:10px}.brand>span:last-child{display:grid}.brand small{font-weight:800;letter-spacing:.08em;color:var(--navy)}.brand strong{font-size:clamp(1rem,3.5vw,1.4rem);color:var(--navy)}.brand-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:50% 45% 50% 42%;background:var(--pink);border:3px solid var(--navy);color:white;font-size:1.7rem;font-weight:900}.header-actions,.action-row,.dialog-actions{display:flex;align-items:center;gap:8px}.player-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-bottom:14px;background:var(--surface);border:2px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.player-bar small,.panel-heading small{font-weight:900;letter-spacing:.09em;color:var(--muted)}
+/* Theme colours and element defaults. Every colour used by more than one screen is a variable here. */
 
-/* The header stays in view; reserve space so the content never slides underneath. */
-body.auth-user{padding-top:58px}
+/* Official chart palette: single source for chart badges across score and sync lists. */
+:root {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  font-size: 16px;
+  color-scheme: light;
+  --chart-light: #3695d5;
+  --chart-normal: #33b75d;
+  --chart-hyper: #efbd31;
+  --chart-ex: #e9478e;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  background: var(--page);
+  font-synthesis: none;
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background: var(--page);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1.3rem;
+}
+small {
+  font-size: 0.78rem;
+}
+code {
+  font-family: ui-monospace, monospace;
+}
+[hidden] {
+  display: none !important;
+}
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #11182b;
+  --surface: #1b2540;
+  --surface-2: #25304e;
+  --header: #1b2540;
+  --text: #f5f7ff;
+  --muted: #b1bdd8;
+  --navy: #f5f7ff;
+  --line: #39496b;
+  --pink: #ff709c;
+  --blue: #66c5fa;
+  --yellow: #ffda6a;
+  --green: #8cddb0;
+  --focus: #7bbdff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  --field-fill: #24345e;
+  --admin-history-bg: #203652;
+  --admin-history-pill: #284d70;
+  --admin-history-label: #8fd0ff;
+  --admin-current-bg: #472b45;
+  --admin-current-pill: #63364f;
+  --admin-current-label: #ff9ec5;
+}
+html[data-theme="light"] {
+  --page: #f5f7ff;
+  --surface: #ffffff;
+  --surface-2: #f3f5ff;
+  --header: #ffffff;
+  --text: #19254a;
+  --muted: #69748e;
+  --navy: #263c83;
+  --line: #dce3f4;
+  --pink: #ff638f;
+  --blue: #6ccaff;
+  --yellow: #ffda5c;
+  --green: #86dba8;
+  --focus: #3574e7;
+  --shadow: 0 8px 28px rgba(31, 53, 112, 0.055);
+  --field-fill: #f5f7ff;
+  --admin-history-bg: #eef8ff;
+  --admin-history-pill: #d8efff;
+  --admin-history-label: #1979c8;
+  --admin-current-bg: #fff0f7;
+  --admin-current-pill: #ffd9ea;
+  --admin-current-label: #e94b8a;
+}
+html[data-theme="dark"] .main-button {
+  background: #405fb0;
+  color: #fff;
+}
+button:not(:disabled) {
+  -webkit-tap-highlight-color: transparent;
+}
 
+/* iPhone Safari: disable text inflation at the document level as well. */
+html,
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

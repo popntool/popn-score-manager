@@ -1,16 +1,18 @@
 // Release metadata is checked only on launch and after intentional app navigation.
 // Keep the running version in index.html; this module is cached independently.
-const CURRENT_VERSION = document.querySelector('meta[name="psm-app-version"]')?.content;
+export const CURRENT_VERSION = document.querySelector('meta[name="psm-app-version"]')?.content;
+
 const RELEASE_FILE = "./version.json";
 const URL_MARKER = "psm_version";
-const MIN_CHECK_GAP_MS = 60_000; // Rate-limit navigation checks; this is not a timer.
+const MIN_CHECK_GAP_MS = 60_000;
+// Rate-limit navigation checks; this is not a timer.
 // YYYYMMDD (Japan time) + three-digit release number of that day, e.g. 20261231001.
 const VERSION_PATTERN = /^\d{11}$/;
+
 let lastCheck = 0;
 let checking = null;
 let availableVersion = null;
 let dismissedVersion = null;
-
 function compareVersions(a, b) {
   if (!VERSION_PATTERN.test(a || "") || !VERSION_PATTERN.test(b || "")) return null;
   return Math.sign(Number(a) - Number(b));
@@ -26,7 +28,7 @@ async function fetchLatest() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch(url, {cache: "no-store", signal: controller.signal});
+    const response = await fetch(url, { cache: "no-store", signal: controller.signal });
     if (!response.ok) throw new Error(`Version check HTTP ${response.status}`);
     const metadata = await response.json();
     return typeof metadata?.version === "string" && VERSION_PATTERN.test(metadata.version) ? metadata.version : null;
@@ -67,7 +69,8 @@ function displayUpdate(version) {
   }
   if (notice && dismissedVersion !== version) {
     notice.hidden = false;
-    notice.querySelector("small").textContent = `最新版 ${version} が公開されました。操作が終わったら更新してください。`;
+    notice.querySelector("small").textContent =
+      `最新版 ${version} が公開されました。操作が終わったら更新してください。`;
   }
 }
 
@@ -97,8 +100,10 @@ export function watchForUpdates() {
   };
   document.getElementById("appUpdateNow")?.addEventListener("click", applyUpdate);
   document.getElementById("appUpdateMenu")?.addEventListener("click", applyUpdate);
-  document.querySelectorAll(".tabs button[data-tab]").forEach(button => {
-    button.addEventListener("click", () => { void checkWhileOpen(); });
+  document.querySelectorAll(".tabs button[data-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      void checkWhileOpen();
+    });
   });
   document.getElementById("menuButton")?.addEventListener("click", () => {
     void checkWhileOpen();
