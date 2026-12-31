@@ -1,8 +1,8 @@
-import { login, logout, register } from "../api/auth.js?v=20261231028";
-import { invalidateUserCache } from "../api/users.js?v=20261231028";
-import { authMode, resetGuestScreens, setAuthMode } from "./guest-screens.js?v=20261231028";
-import { $ } from "../lib/dom.js?v=20261231028";
-import { refreshAuth } from "../session.js?v=20261231028";
+import { login, logout, register } from "../api/auth.js?v=20261231029";
+import { invalidateUserCache } from "../api/users.js?v=20261231029";
+import { authMode, resetGuestScreens, setAuthMode } from "./guest-screens.js?v=20261231029";
+import { $ } from "../lib/dom.js?v=20261231029";
+import { refreshAuth } from "../session.js?v=20261231029";
 
 export function initAuthGate() {
   // Disabled in the HTML: the form can be on screen before this module is ready.
