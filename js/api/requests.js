@@ -1,6 +1,6 @@
-import { currentUser } from "./auth.js?v=20261231020";
-import { requireDb } from "./supabase.js?v=20261231020";
-import { bannerExtension } from "../lib/files.js?v=20261231020";
+import { currentUser } from "./auth.js?v=20261231021";
+import { requireDb } from "./supabase.js?v=20261231021";
+import { bannerExtension } from "../lib/files.js?v=20261231021";
 
 export async function submitSongRequest(values) {
   const client = requireDb(),

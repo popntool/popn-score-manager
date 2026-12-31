@@ -1,7 +1,7 @@
-import { EMPTY_OPTION, PICKER_MEDALS } from "./score-editor.js?v=20261231020";
-import { $ } from "../lib/dom.js?v=20261231020";
-import { COOL_PERFECT, medalInfo } from "../lib/medals.js?v=20261231020";
-import { RANKS, rankImageUrl } from "../lib/rating.js?v=20261231020";
+import { EMPTY_OPTION, PICKER_MEDALS } from "./score-editor.js?v=20261231021";
+import { $ } from "../lib/dom.js?v=20261231021";
+import { COOL_PERFECT, medalInfo } from "../lib/medals.js?v=20261231021";
+import { RANKS, rankImageUrl } from "../lib/rating.js?v=20261231021";
 
 // [value, name, image URL]
 const MEDAL_FILTER_OPTIONS = [
