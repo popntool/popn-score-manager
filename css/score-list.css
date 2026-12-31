@@ -38,6 +38,10 @@
   text-align: left;
   white-space: nowrap;
 }
+.medal-bar-counts.is-few {
+  justify-content: flex-start;
+  gap: 22px;
+}
 .medal-bar-counts b {
   display: block;
   color: var(--text);
@@ -52,6 +56,10 @@
   height: 8px;
   margin-right: 4px;
   background: var(--clear);
+}
+.medal-bar-line .cool-perfect,
+.medal-bar-counts .cool-perfect::before {
+  background: linear-gradient(90deg, #35c9b5, #a5d64a, #f7b13c, #f2689f, #8d7bf0);
 }
 .medal-bar .perfect {
   --clear: var(--clear-perfect);

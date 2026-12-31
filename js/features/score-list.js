@@ -122,7 +122,9 @@ export function renderPopClass(rows) {
 }
 
 // The five groups of the folded medal bar.
+// Groups with no charts are left out of the bar.
 const CLEAR_GROUPS = [
+  ["cool-perfect", "COOL", ["cool_perfect"]],
   ["perfect", "PERFECT", ["perfect"]],
   ["full-combo", "フルコンボ", ["full_combo"]],
   ["clear", "クリア", ["clear"]],
@@ -136,16 +138,16 @@ function renderMedalBar(rows) {
     if (isNoPlay(row)) continue;
     const code = canonicalMedalCode(row.medal_code);
     if (code === "none" && !isCoolPerfect(row.score)) continue;
-    const status = isCoolPerfect(row.score) ? "perfect" : clearStatusFromMedal(code);
+    const status = isCoolPerfect(row.score) ? "cool_perfect" : clearStatusFromMedal(code);
     counts[status] = (counts[status] || 0) + 1;
   }
   const groups = CLEAR_GROUPS.map(([key, label, statuses]) => ({
     key,
     label,
     count: statuses.reduce((sum, status) => sum + (counts[status] || 0), 0),
-  }));
+  })).filter(({ count }) => count);
   document.querySelector("#medalBarButton").innerHTML =
-    `<span class="medal-bar-line">${groups.map(({ key, count }) => (count ? `<i class="${key}" style="flex-grow:${count}"></i>` : "")).join("")}</span><span class="medal-bar-counts">${groups.map(({ key, label, count }) => `<span class="${key}">${label} <b>${count.toLocaleString("ja-JP")}</b></span>`).join("")}</span>`;
+    `<span class="medal-bar-line">${groups.map(({ key, count }) => `<i class="${key}" style="flex-grow:${count}"></i>`).join("")}</span><span class="medal-bar-counts${groups.length < 5 ? " is-few" : ""}">${groups.map(({ key, label, count }) => `<span class="${key}">${label} <b>${count.toLocaleString("ja-JP")}</b></span>`).join("") || "メダルの記録はありません"}</span>`;
 }
 
 export function renderStats(rows) {
