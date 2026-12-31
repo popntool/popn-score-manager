@@ -1,9 +1,9 @@
-import { rivalSongScores } from "../api/rivals.js?v=20261231018";
-import { lockPageScroll } from "./dialogs.js?v=20261231018";
-import { songHero, songRecords } from "./song-card.js?v=20261231018";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231018";
-import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231018";
-import { state } from "../state.js?v=20261231018";
+import { rivalSongScores } from "../api/rivals.js?v=20261231019";
+import { lockPageScroll } from "./dialogs.js?v=20261231019";
+import { songHero, songRecords } from "./song-card.js?v=20261231019";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231019";
+import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231019";
+import { state } from "../state.js?v=20261231019";
 
 // The user and the rivals in order of their all-time score.
 export function rivalComparison(mine, entries) {
