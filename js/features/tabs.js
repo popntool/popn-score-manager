@@ -4,6 +4,8 @@ import { renderAdmin } from "./admin/list.js?v=20261231004";
 import { refreshUsers } from "./users.js?v=20261231004";
 import { state } from "../state.js?v=20261231004";
 
+export const activeTab = () => document.querySelector(".tabs button.active")?.dataset.tab || "scores";
+
 function showTab(name) {
   document.querySelectorAll(".tab-panel").forEach((p) => (p.hidden = p.id !== name + "Panel"));
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));

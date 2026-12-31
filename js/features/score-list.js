@@ -12,6 +12,8 @@ import {
 import { popClassSelection, rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231004";
 
 const PAGE_SIZE = 50;
+// Much faster than localeCompare() when sorting thousands of rows.
+const japaneseOrder = new Intl.Collator("ja");
 function coolPerfectMedalHtml(extraClass = "") {
   return `<img class="cool-perfect-medal${extraClass ? ` ${extraClass}` : ""}" src="${COOL_PERFECT.url}" alt="COOL PERFECT" title="COOL PERFECT">`;
 }
@@ -90,7 +92,7 @@ export function renderScores(rows, page = 1) {
                 ? wikiValue(row)
                 : Number(row[key] || 0),
     compareField = (a, b, key, dir = DEFAULT_SCORE_SORT_ORDER[key] === "desc" ? -1 : 1) => {
-      if (key === "title") return String(a.title || "").localeCompare(String(b.title || ""), "ja") * dir;
+      if (key === "title") return japaneseOrder.compare(String(a.title || ""), String(b.title || "")) * dir;
       const av = numericValue(a, key),
         bv = numericValue(b, key);
       if (key === "wiki_difficulty") {

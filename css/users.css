@@ -299,3 +299,12 @@ html[data-theme="dark"] #userList .user-row-v3095 {
     height: 32px;
   }
 }
+
+/* Position in the selected ranking. */
+#userList .user-row-rank {
+  display: inline-block;
+  min-width: 2.8em;
+  margin-right: 6px;
+  color: var(--focus);
+  font-variant-numeric: tabular-nums;
+}

@@ -13,6 +13,10 @@ const MEDAL_FILTER_OPTIONS = [
 // Keep the palette at document level: a nested grid/panel can paint over or clip
 // descendants even when their z-index is large (notably on mobile Safari).
 const filterPickers = new Set();
+const selectByInput = new Map();
+
+// Sets a medal/rank filter without applying it; unknown values become "ALL".
+export const setFilterPicker = (inputId, value) => selectByInput.get(inputId)?.(value);
 
 function closeFilterPickers() {
   for (const { picker, close } of filterPickers) if (!picker.hidden) close();
@@ -90,6 +94,7 @@ function setupFilterPicker(kind, options, { inputId, buttonId, pickerId, descrip
     for (const option of picker.children)
       option.setAttribute("aria-pressed", String(option.getAttribute(`data-filter-${kind}`) === value));
   }
+  selectByInput.set(inputId, select);
   select("ALL");
 }
 

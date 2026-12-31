@@ -1,8 +1,10 @@
 import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231004";
 import { storedSyncRow } from "./sync-results.js?v=20261231004";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231004";
+import { $, debounce, escapeHtml } from "../lib/dom.js?v=20261231004";
 import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231004";
 import { rankFromScore } from "../lib/rating.js?v=20261231004";
+import { createMatcher, songSearchText } from "../lib/search-text.js?v=20261231004";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231004";
 import { state } from "../state.js?v=20261231004";
 
 export function populateVersionFilter() {
@@ -17,6 +19,9 @@ export function populateVersionFilter() {
   select.value = [...select.options].some((x) => x.value === current) ? current : "ALL";
 }
 
+export const refreshScoreSortLabels = () => updateSortDirectionLabels($("#scoreSortField"), $("#scoreSortOrder"));
+
+let popClassRows = null;
 export function applyFilters(reset = false) {
   if (reset) state.scorePage = 1;
   const filtered = state.scores.filter(scoreFilterFromControls());
@@ -24,7 +29,11 @@ export function applyFilters(reset = false) {
   $("#scoreStartGuide").hidden = !state.scores.length || state.scores.some(storedSyncRow);
   state.scorePage = renderScores(filtered, state.scorePage);
   renderStats(filtered);
-  renderPopClass(state.scores);
+  // The PSR list ignores the conditions, so draw it only when the scores were reloaded.
+  if (popClassRows !== state.scores) {
+    popClassRows = state.scores;
+    renderPopClass(state.scores);
+  }
   updateScoreFilterSummary();
 }
 
@@ -166,6 +175,7 @@ function resetScoreFilters() {
 function resetScoreSort() {
   const field = $("#scoreSortField");
   field.value = "medal";
+  refreshScoreSortLabels();
   $("#scoreSortOrder").value = DEFAULT_SCORE_SORT_ORDER[field.value] || "asc";
 }
 
@@ -188,7 +198,7 @@ function populateLevels() {
 // Reads the filter controls once and returns the predicate used by the score list.
 function scoreFilterFromControls() {
   const value = (selector) => $(selector)?.value || "ALL",
-    query = $("#searchInput").value.trim().toLowerCase(),
+    matchesSearch = createMatcher($("#searchInput").value),
     level = value("#levelFilter"),
     version = value("#versionFilter"),
     historyMedal = value("#medalFilter"),
@@ -206,7 +216,7 @@ function scoreFilterFromControls() {
   return (row) => {
     const currentCode = currentMedalCode(row);
     return (
-      matchesSearch(row, query) &&
+      matchesSearch(songSearchText(row)) &&
       (level === "ALL" || Number(row.level) === Number(level)) &&
       (version === "ALL" || row.version_name === version) &&
       matchesMedal(historyMedal, row.medal_code, row.score) &&
@@ -217,11 +227,14 @@ function scoreFilterFromControls() {
   };
 }
 
-const matchesSearch = (row, query) => `${row.genre} ${row.title} ${row.artist}`.toLowerCase().includes(query);
 export function initScoreFilters() {
+  refreshScoreSortLabels();
   populateLevels();
+  $("#searchInput").addEventListener(
+    "input",
+    debounce(() => applyFilters(true), 150),
+  );
   for (const selector of [
-    "#searchInput",
     "#levelFilter",
     "#versionFilter",
     "#medalFilter",
@@ -229,8 +242,9 @@ export function initScoreFilters() {
     "#currentMedalFilter",
     "#currentRankFilter",
   ])
-    $(selector).addEventListener(selector === "#searchInput" ? "input" : "change", () => applyFilters(true));
+    $(selector).addEventListener("change", () => applyFilters(true));
   $("#scoreSortField").addEventListener("change", () => {
+    refreshScoreSortLabels();
     $("#scoreSortOrder").value = DEFAULT_SCORE_SORT_ORDER[$("#scoreSortField").value] || "asc";
     applyFilters(true);
   });

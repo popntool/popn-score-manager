@@ -5,6 +5,7 @@ import { initAdmin } from "./features/admin/index.js?v=20261231004";
 import { initAdminTools } from "./features/admin/tools.js?v=20261231004";
 import { initAuthGate } from "./features/auth-gate.js?v=20261231004";
 import { initAverageScores } from "./features/average-scores.js?v=20261231004";
+import { initBackNavigation } from "./features/back-navigation.js?v=20261231004";
 import { initDialogs } from "./features/dialogs.js?v=20261231004";
 import { initFilterPickers } from "./features/filter-pickers.js?v=20261231004";
 import { initGuide } from "./features/guide.js?v=20261231004";
@@ -23,6 +24,7 @@ import { initSyncResults } from "./features/sync-results.js?v=20261231004";
 import { initTabs } from "./features/tabs.js?v=20261231004";
 import { initUpdateHistory } from "./features/update-history.js?v=20261231004";
 import { initUsers } from "./features/users.js?v=20261231004";
+import { initViewState } from "./features/view-state.js?v=20261231004";
 import { initVisibility } from "./features/visibility.js?v=20261231004";
 import { initSession, refreshAuth } from "./session.js?v=20261231004";
 
@@ -32,6 +34,7 @@ for (const init of [
   initAverageScores,
   initSettings,
   initDialogs,
+  initBackNavigation,
   initTabs,
   initAuthGate,
   initSyncResults,
@@ -52,6 +55,7 @@ for (const init of [
   initRivals,
   initVisibility,
   initSongDetail,
+  initViewState,
 ])
   init();
 
