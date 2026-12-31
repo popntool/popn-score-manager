@@ -1,6 +1,6 @@
-import { songCard } from "./song-card.js?v=20261231016";
-import { compareCharts } from "../lib/charts.js?v=20261231016";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231016";
+import { songCard } from "./song-card.js?v=20261231017";
+import { compareCharts } from "../lib/charts.js?v=20261231017";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231017";
 import {
   COOL_PERFECT,
   canonicalMedalCode,
@@ -11,9 +11,9 @@ import {
   isNoPlay,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231016";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231016";
-import { state } from "../state.js?v=20261231016";
+} from "../lib/medals.js?v=20261231017";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231017";
+import { state } from "../state.js?v=20261231017";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.
@@ -139,14 +139,11 @@ export function initPsrTabs() {
 }
 
 // The folded medal bar.
-function renderMedalBar(rows) {
-  const groups = clearGroups(rows);
-  document.querySelector("#medalBarButton").innerHTML =
-    `<span class="medal-bar-line">${groups.map(({ key, count }) => `<i class="${key}" style="flex-grow:${count}"></i>`).join("")}</span><span class="medal-bar-counts${groups.length < 5 ? " is-few" : ""}">${groups.map(({ key, label, count }) => `<span class="${key}">${label} <b>${count.toLocaleString("ja-JP")}</b></span>`).join("") || "メダルの記録はありません"}</span>`;
-}
+export const medalBarHtml = (groups) =>
+  `<span class="medal-bar-line">${groups.map(({ key, count }) => `<i class="${key}" style="flex-grow:${count}"></i>`).join("")}</span><span class="medal-bar-counts${groups.length < 5 ? " is-few" : ""}">${groups.map(({ key, label, count }) => `<span class="${key}">${label} <b>${count.toLocaleString("ja-JP")}</b></span>`).join("") || "メダルの記録はありません"}</span>`;
 
 export function renderStats(rows) {
-  renderMedalBar(rows);
+  document.querySelector("#medalBarButton").innerHTML = medalBarHtml(clearGroups(rows));
   const { played, cleared } = clearCounts(rows),
     rate = `${((cleared / Math.max(1, played)) * 100).toFixed(2)}%`,
     medals = medalStats(rows)

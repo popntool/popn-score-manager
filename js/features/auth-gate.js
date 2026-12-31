@@ -1,7 +1,7 @@
-import { login, logout, register } from "../api/auth.js?v=20261231016";
-import { invalidateUserCache } from "../api/users.js?v=20261231016";
-import { $ } from "../lib/dom.js?v=20261231016";
-import { refreshAuth } from "../session.js?v=20261231016";
+import { login, logout, register } from "../api/auth.js?v=20261231017";
+import { invalidateUserCache } from "../api/users.js?v=20261231017";
+import { $ } from "../lib/dom.js?v=20261231017";
+import { refreshAuth } from "../session.js?v=20261231017";
 
 let authMode = "login";
 function setAuthMode(mode) {
@@ -31,6 +31,11 @@ function setAuthMode(mode) {
 export function initAuthGate() {
   $("#gateLoginTab").addEventListener("click", () => setAuthMode("login"));
   $("#gateRegisterTab").addEventListener("click", () => setAuthMode("register"));
+  $("#siteIntroRegister").addEventListener("click", () => {
+    setAuthMode("register");
+    window.scrollTo(0, 0);
+    $("#authGateForm input[name=username]").focus({ preventScroll: true });
+  });
   $("#authGateForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const formElement = event.currentTarget,
@@ -50,6 +55,8 @@ export function initAuthGate() {
       formElement.reset();
       setAuthMode("login");
       await refreshAuth();
+      // The introduction can leave the page scrolled down.
+      window.scrollTo(0, 0);
     } catch (error) {
       $("#authGateError").textContent = error.message || error;
     } finally {

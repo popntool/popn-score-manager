@@ -1,5 +1,5 @@
-import { activeTab, showTab } from "./tabs.js?v=20261231016";
-import { $ } from "../lib/dom.js?v=20261231016";
+import { activeTab, showTab } from "./tabs.js?v=20261231017";
+import { $ } from "../lib/dom.js?v=20261231017";
 
 export function setSearchOpen(open) {
   $("#scoreSearchField").hidden = !open;
