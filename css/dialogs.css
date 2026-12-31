@@ -41,6 +41,18 @@ dialog.psm-child-dialog > form:only-child {
   min-width: 0;
   min-height: 100%;
 }
+dialog:is(#visibilityDialog, #updateHistoryImageDialog)[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog:is(#visibilityDialog, #updateHistoryImageDialog) > * {
+  flex: none;
+}
+#visibilityDialog > form {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
 dialog.psm-child-dialog > form:only-child > * {
   flex: none;
 }
@@ -55,6 +67,16 @@ dialog.psm-child-dialog > form:only-child > * {
   margin: 0 calc(var(--inset) * -1);
   padding: env(safe-area-inset-top, 0px) 8px 0 4px;
   background: var(--page);
+}
+/* Song banners run behind the title of the menu's screens. The song screens show their own banner right below. */
+dialog.psm-child-dialog:not(#menuDialog, #songDetailDialog, #manualDialog) .account-dialog-header,
+.banner-heading {
+  background:
+    linear-gradient(90deg, rgba(var(--veil), 0.95) 0 45%, rgba(var(--veil), 0.4) 100%),
+    var(--header-banner-1, none) right 0 bottom 1px / 244px 58px no-repeat,
+    var(--header-banner-2, none) right 247px bottom 1px / 244px 58px no-repeat,
+    var(--header-banner-3, none) right 494px bottom 1px / 244px 58px no-repeat,
+    var(--page);
 }
 .account-dialog-header :is(h1, h2) {
   flex: 1;
@@ -172,11 +194,15 @@ dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])
   color: var(--text);
   font-size: 1rem;
 }
+dialog textarea {
+  min-height: 110px !important;
+}
 dialog .error:empty {
   display: none;
 }
-.admin-master-filters select,
-.default-level-row select {
+/* One arrow for every list to choose from. */
+dialog.psm-child-dialog select,
+.admin-master-filters select {
   appearance: none;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),

@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231019";
-import { popClassSelection } from "../lib/rating.js?v=20261231019";
+import { requireDb } from "./supabase.js?v=20261231020";
+import { popClassSelection } from "../lib/rating.js?v=20261231020";
 
 const selectRows = (rows) => {
   const { current, other, total } = popClassSelection(rows);
@@ -29,7 +29,7 @@ const selectRows = (rows) => {
 export async function listPsrSnapshots() {
   const { data, error } = await requireDb()
     .from("psr_snapshots")
-    .select("id,created_at,total,official_popn_class,rows")
+    .select("id,created_at,total,official_popn_class,automatic,rows")
     .order("created_at", { ascending: false })
     .limit(100);
   if (error) throw error;

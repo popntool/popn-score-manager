@@ -1,5 +1,5 @@
-import { fillBannerWall } from "./random-banners.js?v=20261231019";
-import { $ } from "../lib/dom.js?v=20261231019";
+import { changeHeaderBanners, fillBannerWall, randomBanners } from "./random-banners.js?v=20261231020";
+import { $ } from "../lib/dom.js?v=20261231020";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {
@@ -12,8 +12,10 @@ export function lockPageScroll(scrollY) {
 function syncDialogLock() {
   const open = Boolean(document.querySelector("dialog[open]")),
     locked = document.body.classList.contains("modal-open");
-  if (open && !locked) lockPageScroll(window.scrollY);
-  else if (!open && locked) {
+  if (open && !locked) {
+    lockPageScroll(window.scrollY);
+    changeHeaderBanners();
+  } else if (!open && locked) {
     document.body.classList.remove("modal-open");
     document.body.style.top = "";
     window.scrollTo(0, lockedScroll);
@@ -68,7 +70,7 @@ function openMenu() {
   $("#menuPlayerName").textContent = $("#playerName").textContent;
   $("#menuPlayerPsr").textContent = $("#totalPopClass").textContent;
   $("#menuPlayerClass").textContent = $("#officialPopnClass").textContent;
-  fillBannerWall($("#menuPlayerWall"), 6);
+  fillBannerWall($("#menuPlayerWall"), randomBanners(6));
   $("#menuDialog").showModal();
 }
 

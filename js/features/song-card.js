@@ -1,7 +1,7 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231019";
-import { escapeHtml } from "../lib/dom.js?v=20261231019";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231019";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231019";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231020";
+import { escapeHtml } from "../lib/dom.js?v=20261231020";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231020";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231020";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
@@ -72,4 +72,16 @@ export function songRecords(row) {
   const line = (label, record, className = "") =>
     `<div class="song-record${className}"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
   return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row), " is-current")}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
+}
+
+export const icon = (name) => `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#psm-icon-${name}"></use></svg>`;
+
+// A saved record in the shape of a song row. `banner` stands for the save: its best song.
+export function historyRow({ banner, noBanner = "NO IMAGE", topHtml, figureHtml, note, title, openHtml, actionsHtml }) {
+  return `<article class="score-card history-row">
+ ${banner ? bannerHtml({ banner_url: banner }) : `<div class="card-banner is-empty">${noBanner}</div>`}
+ <div class="card-record"><div class="card-record-top">${topHtml}</div><div class="card-current">${figureHtml}</div></div>
+ <div class="card-foot"><div class="card-names"><span class="card-genre">${escapeHtml(note)}</span><h2 class="card-title">${escapeHtml(title)}</h2></div></div>
+ ${openHtml}<div class="history-row-actions">${actionsHtml}</div>
+</article>`;
 }

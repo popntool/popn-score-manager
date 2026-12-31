@@ -4,42 +4,43 @@
   background: var(--surface);
   color: var(--text);
 }
-.sync-kicker {
-  font-weight: 900;
-  color: var(--muted);
+#syncDialog .sync-lead {
+  margin: 0;
 }
-.sync-status,
-.sync-step {
-  padding: 11px;
-  border-radius: 8px;
+#syncDialog .sync-lead strong {
+  color: var(--text);
 }
 .sync-status {
-  font-weight: 900;
+  margin: 4px calc(var(--inset) * -1) 0;
+  padding: 12px var(--inset);
+  background: var(--surface-2);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 .sync-step {
   display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 10px;
-  border: 0;
-  border-radius: 0;
-  padding: 13px 0;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 calc(var(--inset) * -1);
+  padding: 16px var(--inset);
   border-bottom: 1px solid var(--line);
 }
+/* The step number is a figure like the scores. */
 .sync-step > b {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--button);
-  color: var(--on-button);
+  font-family: var(--number-font);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: center;
 }
 .sync-step h3 {
   margin: 0 0 5px;
+  font-size: 1rem;
 }
 .sync-step p {
   margin: 0 0 9px;
-  font-size: 0.8rem;
+  color: var(--muted);
+  font-size: 0.84rem;
   line-height: 1.6;
 }
 .sync-step button,
@@ -47,18 +48,11 @@
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 42px;
+  min-height: 48px;
   border-radius: 8px;
-  font-weight: 900;
-}
-.sync-status {
-  background: var(--surface-2);
-}
-.sync-step button {
-  border: 1px solid var(--line);
+  font-weight: 700;
 }
 .official-link {
-  border: 1px solid var(--line);
   background: var(--button);
   color: var(--on-button);
 }
@@ -216,10 +210,9 @@
   font-size: 0.72rem;
 }
 
-/* Text, section rules and the small heading stripe. */
+/* Explanations at the top of a screen. */
 dialog.psm-child-dialog
   :is(
-    .account-settings-lead,
     .update-history-help,
     .psr-history-help,
     .image-share-lead,
@@ -231,7 +224,4 @@ dialog.psm-child-dialog
   color: var(--muted);
   font-size: 0.84rem;
   line-height: 1.6;
-}
-#syncDialog .sync-step {
-  box-shadow: none;
 }

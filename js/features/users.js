@@ -1,9 +1,9 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231019";
-import { loadUsers, searchUsers } from "../api/users.js?v=20261231019";
-import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231019";
-import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231019";
-import { rankUsers } from "../lib/user-ranking.js?v=20261231019";
-import { state } from "../state.js?v=20261231019";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231020";
+import { loadUsers, searchUsers } from "../api/users.js?v=20261231020";
+import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231020";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231020";
+import { rankUsers } from "../lib/user-ranking.js?v=20261231020";
+import { state } from "../state.js?v=20261231020";
 
 const PAGE_SIZE = 50;
 export const refreshUserSortLabels = () => updateSortDirectionLabels($("#userSortField"), $("#userSortOrder"));
@@ -33,6 +33,22 @@ export async function refreshUsers(reset = false) {
 
 const scrollUserListTop = () =>
   scrollPageTo($("#usersPanel"), () => ($("header")?.getBoundingClientRect().height || 0) + 8);
+
+// One user: name and figures, with the rank before the name and a button on the right.
+export const userRow = (x, rankHtml, buttonHtml) =>
+  `<article class="user-row"><strong class="user-row-name">${rankHtml}${escapeHtml(x.username)}</strong>${buttonHtml}<div class="user-row-metrics"><span class="user-row-metric"><small>最高クリア</small><strong>${x.highest_clear_level ? `Lv.${x.highest_clear_level}` : "－"}</strong></span><span class="user-row-metric"><small>ポップンクラス</small><strong>${x.official_popn_class == null ? "－" : Number(x.official_popn_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>PSR</small><strong>${x.pop_class == null ? "－" : Number(x.pop_class) < 0 ? "未集計" : Number(x.pop_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>ポプともID</small><strong>${x.poptomo_id ? `<button class="poptomo-copy" type="button" data-copy-poptomo="${escapeHtml(x.poptomo_id)}" aria-label="ポプともID ${escapeHtml(x.poptomo_id)} をコピー">${escapeHtml(x.poptomo_id)}</button>` : "－"}</strong></span></div></article>`;
+
+export async function copyPoptomo(event) {
+  const button = event.target.closest("[data-copy-poptomo]");
+  if (!button) return false;
+  try {
+    await writeClipboard(button.dataset.copyPoptomo);
+    alert("ポプともIDをコピーしました。");
+  } catch (error) {
+    alert(`コピーできませんでした：${error.message || error}`);
+  }
+  return true;
+}
 
 function renderUsers(rows, page = 1, rivalIds = new Set(), myId = null) {
   const list = document.querySelector("#userList");
@@ -68,7 +84,13 @@ function renderUsers(rows, page = 1, rivalIds = new Set(), myId = null) {
       .slice(start, start + PAGE_SIZE)
       .map(
         (x) =>
-          `<article class="user-row"><strong class="user-row-name">${rankLabel(x)}${escapeHtml(x.username)}</strong>${x.user_id !== myId ? `<button type="button" class="rival-star ${rivalIds.has(x.user_id) ? "is-active" : ""}" data-rival-id="${escapeHtml(x.user_id)}" aria-label="${rivalIds.has(x.user_id) ? "ライバル解除" : "ライバル登録"}" aria-pressed="${rivalIds.has(x.user_id)}">${rivalIds.has(x.user_id) ? "★" : "☆"}</button>` : ""}<div class="user-row-metrics"><span class="user-row-metric"><small>最高クリア</small><strong>${x.highest_clear_level ? `Lv.${x.highest_clear_level}` : "－"}</strong></span><span class="user-row-metric"><small>ポップンクラス</small><strong>${x.official_popn_class == null ? "－" : Number(x.official_popn_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>PSR</small><strong>${x.pop_class == null ? "－" : Number(x.pop_class) < 0 ? "未集計" : Number(x.pop_class).toFixed(2)}</strong></span><span class="user-row-metric"><small>ポプともID</small><strong>${x.poptomo_id ? `<button class="poptomo-copy" type="button" data-copy-poptomo="${escapeHtml(x.poptomo_id)}" aria-label="ポプともID ${escapeHtml(x.poptomo_id)} をコピー">${escapeHtml(x.poptomo_id)}</button>` : "－"}</strong></span></div></article>`,
+          userRow(
+            x,
+            rankLabel(x),
+            x.user_id === myId
+              ? ""
+              : `<button type="button" class="rival-star ${rivalIds.has(x.user_id) ? "is-active" : ""}" data-rival-id="${escapeHtml(x.user_id)}" aria-label="${rivalIds.has(x.user_id) ? "ライバル解除" : "ライバル登録"}" aria-pressed="${rivalIds.has(x.user_id)}">${rivalIds.has(x.user_id) ? "★" : "☆"}</button>`,
+          ),
       )
       .join("") +
     `<nav class="score-pager"><span>${sorted.length.toLocaleString("ja-JP")}人</span>${pagerControls(current, pages, "user-page")}</nav>`;
@@ -93,16 +115,7 @@ export function initUsers() {
       }
       return;
     }
-    const copyButton = event.target.closest("[data-copy-poptomo]");
-    if (copyButton) {
-      try {
-        await writeClipboard(copyButton.dataset.copyPoptomo);
-        alert("ポプともIDをコピーしました。");
-      } catch (error) {
-        alert(`コピーできませんでした：${error.message || error}`);
-      }
-      return;
-    }
+    if (await copyPoptomo(event)) return;
     const pageButton = event.target.closest("[data-user-page]");
     if (pageButton && !pageButton.disabled) {
       renderUserPage(Number(pageButton.dataset.userPage));

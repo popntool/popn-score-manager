@@ -156,7 +156,7 @@
 <dialog aria-labelledby="displaySettingsTitle" class="menu-dialog display-settings-dialog psm-child-dialog" id="displaySettingsDialog">
 <div class="account-dialog-header"><h2 id="displaySettingsTitle">表示設定</h2><button class="dialog-back" data-menu-back="" type="button">戻る</button></div>
 <div class="display-settings-content">
-<button class="setting-row" id="settingsThemeButton" type="button"><span><strong>表示テーマ</strong><small>ライト／ダークを切り替えます</small></span><b id="themeLabel">ライト</b></button>
+<button class="setting-row" id="settingsThemeButton" type="button"><span><strong>表示テーマ</strong><small>ライト／ダークを切り替えます</small></span><b class="visually-hidden" id="themeLabel">ライト</b><span aria-hidden="true" class="theme-choice"><i data-choice="light">ライト</i><i data-choice="dark">ダーク</i></span></button>
 <label class="setting-row default-level-row"><span><strong>デフォルト表示レベル</strong><small>起動時に表示するレベルを選びます</small></span><select aria-label="デフォルト表示レベル" id="defaultLevelFilter"><option value="ALL">全レベル</option></select></label>
 <label class="setting-row game-version-row"><span><strong>ゲームバージョン</strong><small>今作スコア・クリア状況の表示先を切り替えます</small></span><select aria-label="表示するゲームバージョン" id="gameVersionSelect"><option value="">読み込み中…</option></select></label>
 </div>

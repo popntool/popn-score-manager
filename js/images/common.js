@@ -1,8 +1,8 @@
-import { canvasToBlob } from "../lib/canvas.js?v=20261231019";
-import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231019";
-import { HASHTAG, downloadBlob, shareFile } from "../lib/files.js?v=20261231019";
-import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231019";
-import { rankFromScore, rankImageUrl } from "../lib/rating.js?v=20261231019";
+import { canvasToBlob } from "../lib/canvas.js?v=20261231020";
+import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231020";
+import { HASHTAG, downloadBlob, shareFile } from "../lib/files.js?v=20261231020";
+import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231020";
+import { rankFromScore, rankImageUrl } from "../lib/rating.js?v=20261231020";
 
 // Share images repeat the look of the site: edge-to-edge banner rows in the user's light or dark theme.
 // Same values as css/base.css and css/score-card.css (canvas images cannot read CSS variables).
