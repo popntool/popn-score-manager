@@ -1,3 +1,4 @@
+import { setSearchOpen } from "./header-search.js?v=20261231006";
 import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231006";
 import { storedSyncRow } from "./sync-results.js?v=20261231006";
 import { $, debounce, escapeHtml } from "../lib/dom.js?v=20261231006";
@@ -52,9 +53,9 @@ function getPreferredLevelFilterValue() {
 
 const PANEL_FILTERS = ["#versionFilter", "#medalFilter", "#rankFilter", "#currentMedalFilter", "#currentRankFilter"];
 const countActiveScoreFilters = () => PANEL_FILTERS.filter((selector) => $(selector).value !== "ALL").length;
-function appendScoreChip(container, label, { muted = false, clear = "" } = {}) {
+function appendScoreChip(container, label, { clear = "" } = {}) {
   const chip = document.createElement(clear ? "button" : "span");
-  chip.className = `score-active-chip${muted ? " is-muted" : ""}${clear ? " is-removable" : ""}`;
+  chip.className = `score-active-chip${clear ? " is-removable" : ""}`;
   chip.textContent = label;
   if (clear) {
     chip.type = "button";
@@ -91,10 +92,12 @@ function updateScoreFilterSummary() {
     countEl = $("#scoreFilterActiveCount");
   if (!chips || !countEl) return;
   chips.innerHTML = "";
+  $("#scoreSortToggle .score-quick-toggle-label").textContent = `${scoreFieldText("#scoreSortField")}の${scoreFieldText("#scoreSortOrder")}`;
   const activeCount = countActiveScoreFilters();
   countEl.textContent = String(activeCount);
   countEl.hidden = !activeCount;
   const searchValue = $("#searchInput")?.value?.trim() || "";
+  if (searchValue) setSearchOpen(true);
   if (searchValue) appendScoreChip(chips, `検索：${shortenScoreSummary(searchValue, 16)}`, { clear: "search" });
   const levelValue = $("#levelFilter")?.value || "ALL";
   if (levelValue !== "ALL") appendScoreChip(chips, `Lv.${levelValue}`, { clear: "level" });
@@ -118,9 +121,7 @@ function updateScoreFilterSummary() {
     appendScoreChip(chips, `今作ランク：${currentRankValue === "UNPLAYED" ? "NO PLAY" : currentRankValue}`, {
       clear: "currentRank",
     });
-  appendScoreChip(chips, `並び替え：${scoreFieldText("#scoreSortField")} / ${scoreFieldText("#scoreSortOrder")}`, {
-    muted: true,
-  });
+  chips.parentElement.hidden = !chips.children.length;
 }
 
 function setScoreDetailPanelState(which, open) {

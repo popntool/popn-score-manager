@@ -81,7 +81,6 @@ async function performRefreshAuth(resetPage = true) {
     $("#officialPopnClass").textContent = "－";
     state.isAdmin = false;
     adminCheckedUserId = null;
-    document.body.classList.remove("score-card-responsive");
     state.scores = [];
     scoreLoadKey = "";
     state.scoreDataDirty = true;
@@ -128,10 +127,7 @@ async function performRefreshAuth(resetPage = true) {
       state.isAdmin = await adminTask;
       adminCheckedUserId = user.id;
     }
-    $("#adminTabButton").hidden = !state.isAdmin;
     document.querySelectorAll(".admin-only").forEach((x) => (x.hidden = !state.isAdmin));
-    document.querySelector(".tabs").classList.toggle("has-admin", state.isAdmin);
-    document.body.classList.add("score-card-responsive");
     const nextScoreKey = `${user.id}|${state.selectedGameVersion?.id || ""}`;
     if (isConfigured && (state.scoreDataDirty || scoreLoadKey !== nextScoreKey || !state.scores.length)) {
       window.psmLoading?.status("曲データを読み込んでいます", 58);

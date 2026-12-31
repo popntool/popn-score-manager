@@ -1,11 +1,13 @@
 import { rivalSongScores } from "../api/rivals.js?v=20261231006";
 import { lockPageScroll } from "./dialogs.js?v=20261231006";
+import { songHero, songRecords } from "./song-card.js?v=20261231006";
 import { $, escapeHtml } from "../lib/dom.js?v=20261231006";
 import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231006";
 import { state } from "../state.js?v=20261231006";
 
 async function openSongDetail(row) {
-  $("#songDetailTitle").textContent = `${row.title} / ${row.chart} Lv.${row.level}`;
+  $("#songDetailHero").innerHTML = songHero(row) + songRecords(row);
+  $("#songDetailEdit").dataset.editScore = row.id;
   const box = $("#songDetailContent"),
     dialog = $("#songDetailDialog"),
     returnScrollY = window.scrollY;
@@ -67,11 +69,8 @@ async function openSongDetail(row) {
 export function initSongDetail() {
   for (const id of ["#scoreList", "#popclassContent"])
     $(id).addEventListener("click", (event) => {
-      if (event.target.closest("button,a,select,input")) return;
-      const card = event.target.closest(".score-card-v300");
-      if (!card) return;
-      const edit = card.querySelector("[data-edit-score]");
-      const row = state.scores.find((x) => String(x.id) === edit?.dataset.editScore);
+      const id = event.target.closest("[data-open-song]")?.dataset.openSong,
+        row = id && state.scores.find((x) => String(x.id) === id);
       if (row) openSongDetail(row);
     });
 }

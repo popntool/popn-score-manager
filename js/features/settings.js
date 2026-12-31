@@ -18,6 +18,7 @@ export function setTheme(theme) {
   const v = theme === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = v;
   document.querySelector("#themeLabel").textContent = v === "light" ? "ライト" : "ダーク";
+  document.querySelector('meta[name="theme-color"]').content = v === "dark" ? "#0c0e13" : "#ffffff";
   localStorage.setItem("popn-theme", v);
 }
 

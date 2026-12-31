@@ -71,8 +71,8 @@ export function initDialogs() {
   document.querySelectorAll("dialog").forEach(bindDialog);
   window.alert = showNotice;
   $("#menuButton").addEventListener("click", () => $("#menuDialog").showModal());
-  $("#reloadButton").addEventListener("click", (event) => {
-    event.currentTarget.classList.add("is-loading");
-    location.reload();
+  $("#adminOpenButton").addEventListener("click", () => {
+    $("#menuDialog").close();
+    $("#adminTabButton").click();
   });
 }

@@ -65,7 +65,7 @@ export function restoreViewState() {
 
 export function openRestoredTab(tab) {
   if (tab === activeTab()) return;
-  [...document.querySelectorAll(".tabs button")].find((button) => button.dataset.tab === tab)?.click();
+  [...document.querySelectorAll(".tabs button[data-tab]")].find((button) => button.dataset.tab === tab)?.click();
 }
 
 // Signing out: the next person on this device must not see these conditions.

@@ -9,6 +9,7 @@ import { initBackNavigation } from "./features/back-navigation.js?v=20261231006"
 import { initDialogs } from "./features/dialogs.js?v=20261231006";
 import { initFilterPickers } from "./features/filter-pickers.js?v=20261231006";
 import { initGuide } from "./features/guide.js?v=20261231006";
+import { initHeaderSearch } from "./features/header-search.js?v=20261231006";
 import { initImageShare } from "./features/image-share.js?v=20261231006";
 import { initMyPage } from "./features/my-page.js?v=20261231006";
 import { initPsrHistory } from "./features/psr-history.js?v=20261231006";
@@ -16,6 +17,7 @@ import { initRequests } from "./features/requests.js?v=20261231006";
 import { initRivals } from "./features/rivals.js?v=20261231006";
 import { initScoreEditor } from "./features/score-editor.js?v=20261231006";
 import { initScoreFilters } from "./features/score-filters.js?v=20261231006";
+import { initMedalBar } from "./features/score-list.js?v=20261231006";
 import { initSettings } from "./features/settings.js?v=20261231006";
 import { initSongDetail } from "./features/song-detail.js?v=20261231006";
 import { initSyncGuide } from "./features/sync-guide.js?v=20261231006";
@@ -31,6 +33,8 @@ import { initSession, refreshAuth } from "./session.js?v=20261231006";
 for (const init of [
   initSession,
   initScoreFilters,
+  initMedalBar,
+  initHeaderSearch,
   initAverageScores,
   initSettings,
   initDialogs,

@@ -2,7 +2,8 @@
 
 /* The header stays in view; reserve space so the content never slides underneath. */
 body.auth-user {
-  padding-top: 58px;
+  padding-top: var(--header-height);
+  padding-bottom: var(--nav-height);
 }
 #authMount,
 #appMount {
@@ -23,15 +24,10 @@ body.auth-user #authMount {
   display: grid;
   place-items: center;
   padding: 24px 14px;
-  background: linear-gradient(180deg, var(--header) 0 132px, var(--page) 132px 100%);
 }
 .auth-gate-card {
   width: min(460px, 100%);
   padding: 28px;
-  border: 2px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
 }
 .auth-gate-brand {
   display: flex;
@@ -42,7 +38,7 @@ body.auth-user #authMount {
 }
 .auth-gate-brand h1 {
   font-size: 1.35rem;
-  color: var(--navy);
+  color: var(--text);
   width: min(320px, 100%);
   margin: 0;
 }
@@ -58,8 +54,7 @@ body.auth-user #authMount {
   grid-template-columns: 1fr 1fr;
   margin-bottom: 18px;
   padding: 4px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--surface-2);
 }
 .auth-gate-tabs button {
@@ -71,9 +66,8 @@ body.auth-user #authMount {
   font-weight: 900;
 }
 .auth-gate-tabs button.active {
-  background: var(--navy);
-  color: var(--surface);
-  box-shadow: 0 2px 6px #0002;
+  background: var(--button);
+  color: var(--on-button);
 }
 .auth-gate-form {
   display: grid;
@@ -92,8 +86,7 @@ body.auth-user #authMount {
   width: 100%;
   min-height: 46px;
   padding: 9px 11px;
-  border-width: 2px;
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--text);
 }
 .auth-gate-form .error {
@@ -121,15 +114,14 @@ body.auth-user #authMount {
   display: grid;
   gap: 7px;
   padding: 12px 14px;
-  border: 2px solid #e6a400;
-  border-radius: 10px;
-  background: #fff6d7;
+  border-left: 4px solid var(--chart-hyper);
+  background: var(--surface-2);
   color: var(--text);
   font-size: 0.78rem;
   line-height: 1.55;
 }
 .auth-password-notice strong {
-  color: #bb7600;
+  color: var(--gold);
   font-size: 0.86rem;
 }
 .auth-password-notice p {
@@ -140,14 +132,6 @@ body.auth-user #authMount {
   font-weight: 900;
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-[data-theme="dark"] .auth-password-notice {
-  background: #2d2d2d;
-  border-color: #e6a400;
-  color: #f2f4f8;
-}
-[data-theme="dark"] .auth-password-notice strong {
-  color: #ffbf27;
 }
 .psm-wordmark-login {
   width: 260px;
@@ -162,8 +146,6 @@ body.auth-user #authMount {
   display: grid;
   gap: 5px;
   padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
   background: var(--surface-2);
   color: var(--text);
   font-size: 0.78rem;
@@ -179,11 +161,10 @@ body.auth-user #authMount {
 @media (max-width: 520px) {
   .auth-gate {
     padding: 14px 10px;
-    background: linear-gradient(180deg, var(--header) 0 96px, var(--page) 96px 100%);
   }
   .auth-gate-card {
     padding: 20px 16px;
-    border-radius: 16px;
+    border-radius: 8px;
   }
   .auth-gate-brand h1 {
     font-size: 1.12rem;
@@ -200,5 +181,11 @@ body.auth-user #authMount {
   }
   .auth-password-notice strong {
     font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 900px) {
+  body.auth-user {
+    padding-bottom: 0;
   }
 }
