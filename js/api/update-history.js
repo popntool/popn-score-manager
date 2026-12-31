@@ -1,6 +1,6 @@
-import { requireDb } from "./supabase.js?v=20270101002";
-import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20270101002";
-import { rankFromScore } from "../lib/rating.js?v=20270101002";
+import { requireDb } from "./supabase.js?v=20270101003";
+import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20270101003";
+import { rankFromScore } from "../lib/rating.js?v=20270101003";
 
 const key = (r) => `${r.song_id || r.master_key || r.id}|${r.chart}`;
 const valid = (r) =>

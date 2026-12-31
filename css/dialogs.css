@@ -248,51 +248,52 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   color: var(--text);
 }
 
-/* Menu: four whole song banners, the player below them, then one line per screen. */
-.menu-player {
+/* Four whole song banners as a dimmed background, with a name and a figure over them:
+   the top of the menu and each choice of the share screen. */
+:is(.menu-player, .share-cover) {
+  display: grid;
+  position: relative;
   margin: 0 calc(var(--inset) * -1);
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--card-text);
 }
-.menu-player > .menu-player-wall {
-  position: static;
+:is(.menu-player, .share-cover) > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.menu-player-wall {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: auto;
-  margin: 0;
+  gap: 3px;
 }
-.menu-player > .menu-player-wall img {
+.menu-player-wall img {
   width: 100%;
   height: auto;
 }
-/* Behind the covers of the share screen: larger than the cover, cut at its edges. */
-.menu-player-wall {
+:is(.menu-player, .share-cover)::after {
+  content: "";
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 3px;
-  width: 738px;
-  margin-left: -90px;
+  background: linear-gradient(90deg, rgba(var(--veil), 0.95) 0 40%, rgba(var(--veil), 0.35) 100%);
 }
-.menu-player-wall img {
-  width: 244px;
-  height: 58px;
-}
-.menu-player-body {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px 0;
+:is(.menu-player-body, .share-cover-body) {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 0 var(--inset);
 }
 .menu-player-name {
-  min-width: 0;
   overflow: hidden;
   font-size: 1.05rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.menu-player .player-rating strong {
+:is(.menu-player, .share-cover) small {
+  color: var(--card-muted);
+}
+:is(.menu-player, .share-cover) .player-rating strong {
   font-size: 36px;
   line-height: 36px;
 }
