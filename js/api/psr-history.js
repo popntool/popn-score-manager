@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231024";
-import { popClassSelection } from "../lib/rating.js?v=20261231024";
+import { requireDb } from "./supabase.js?v=20261231025";
+import { popClassSelection } from "../lib/rating.js?v=20261231025";
 
 const selectRows = (rows) => {
   const { current, other, total } = popClassSelection(rows);

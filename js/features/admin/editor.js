@@ -1,10 +1,13 @@
-import { loadVersions, saveSong, saveVersion, uploadSongBanner } from "../../api/admin.js?v=20261231024";
-import { invalidateUserCache } from "../../api/users.js?v=20261231024";
-import { currentAdminTab, renderAdmin } from "./list.js?v=20261231024";
-import { CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231024";
-import { $, escapeHtml } from "../../lib/dom.js?v=20261231024";
-import { refreshGameVersions } from "../../session.js?v=20261231024";
-import { state } from "../../state.js?v=20261231024";
+import { loadVersions, saveSong, saveVersion, uploadSongBanner } from "../../api/admin.js?v=20261231025";
+import { invalidateUserCache } from "../../api/users.js?v=20261231025";
+import { currentAdminTab, renderAdmin } from "./list.js?v=20261231025";
+import { CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231025";
+import { $, escapeHtml } from "../../lib/dom.js?v=20261231025";
+import { refreshGameVersions } from "../../session.js?v=20261231025";
+import { state } from "../../state.js?v=20261231025";
+
+// The banners that come with the site are registered by their path, not a full address.
+const BANNER_URL_PATTERN = "\\s*(https?://|\\./assets/).+";
 
 let adminEdit = null;
 function versionSlug(name) {
@@ -48,18 +51,19 @@ export async function openAdminEditor(kind, item = {}) {
     const versions = await loadVersions(),
       generated = [...crypto.getRandomValues(new Uint8Array(32))].map((x) => x.toString(16).padStart(2, "0")).join("");
     $("#adminEditTitle").textContent = item.id ? "曲マスター編集" : "曲マスター追加";
-    fields.innerHTML = `<label>曲ID<input name="master_key" readonly value="${escapeHtml(item.master_key || generated)}"><small>新規追加時は自動設定されます。</small></label><label>バナー画像URL（任意）<input name="banner_url" type="url" value="${escapeHtml(item.banner_url)}" placeholder="https://..."></label><label class="banner-upload">バナー画像をアップロード（任意）<input name="banner_file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>画像を選ぶとURLより優先します（2MB以下）。</small></label><div class="form-grid"><label>ジャンル<input name="genre" required value="${escapeHtml(item.genre)}"></label><label>曲名<input name="title" required value="${escapeHtml(item.title)}"></label></div><label>アーティスト<input name="artist" required value="${escapeHtml(item.artist)}"></label>${(() => {
+    fields.innerHTML = `<label>曲ID<input name="master_key" readonly value="${escapeHtml(item.master_key || generated)}"><small>新規追加時は自動設定されます。</small></label><label><span>バナー画像URL<span class="optional">任意</span></span><input name="banner_url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" pattern="${BANNER_URL_PATTERN}" title="https:// または ./assets/ で始まる形で入力してください。" value="${escapeHtml(item.banner_url)}" placeholder="例：https://…"></label><label class="banner-upload"><span>バナー画像をアップロード<span class="optional">任意</span></span><input name="banner_file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>画像を選ぶとURLより優先します（2MB以下）。</small></label><div class="form-grid"><label>ジャンル<input name="genre" required value="${escapeHtml(item.genre)}"></label><label>曲名<input name="title" required value="${escapeHtml(item.title)}"></label></div><label>アーティスト<input name="artist" required value="${escapeHtml(item.artist)}"></label>${(() => {
       const wiki = new Map(
         (item.wiki_difficulties || []).map((row) => [String(row.chart || "").toUpperCase(), row.difficulty_text || ""]),
       );
-      return `<div class="master-levels master-levels-with-wiki">${CHART_LEVEL_FIELDS.map(
+      return `<div class="master-levels chart-levels">${CHART_LEVEL_FIELDS.map(
         ([label, key]) =>
-          `<label>${label}<input name="${key}" type="number" min="1" max="50" value="${item[key] || ""}" placeholder="なし">${item.id ? `<small class="master-wiki-value">Wiki：${escapeHtml(wiki.get(label) || "－")}</small>` : ""}</label>`,
+          `<label><span class="chart-tag ${label.toLowerCase()}">${CHART_LABELS[label]}</span><input name="${key}" aria-label="${CHART_LABELS[label]}のレベル" type="number" min="1" max="50" value="${item[key] || ""}" placeholder="なし">${item.id ? `<small class="master-wiki-value">Wiki：${escapeHtml(wiki.get(label) || "－")}</small>` : ""}</label>`,
       ).join(
         "",
       )}</div>${item.id ? `<small class="master-wiki-note">Wiki難易度はwiki同期で自動更新されます。</small>` : ""}`;
     })()}<label>カテゴリ<select name="version_id"><option value="">未設定</option>${versions.map((x) => `<option value="${x.id}" ${x.id === item.version_id ? "selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}</select></label>`;
   }
+  $("#adminEditForm .error").textContent = "";
   $("#adminEditDialog").showModal();
 }
 

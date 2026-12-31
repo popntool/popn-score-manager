@@ -159,7 +159,7 @@ dialog input::file-selector-button {
 #songRequestForm input {
   width: 100%;
 }
-.request-levels {
+.chart-levels {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
@@ -168,16 +168,16 @@ dialog input::file-selector-button {
   padding: 0;
   border: 0;
 }
-.request-levels legend {
+.chart-levels legend {
   padding: 0 0 8px;
   color: var(--muted);
   font-size: 0.83rem;
   font-weight: 700;
 }
-.request-levels label {
+.chart-levels label {
   gap: 0;
 }
-.request-levels input {
+.chart-levels input {
   border-radius: 0 0 8px 8px !important;
   font-family: var(--number-font);
   font-size: 1.3rem !important;

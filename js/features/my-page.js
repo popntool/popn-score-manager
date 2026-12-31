@@ -1,7 +1,7 @@
-import { changePassword, changeUsername, currentUser, loadMyProfile } from "../api/auth.js?v=20261231024";
-import { invalidateUserCache } from "../api/users.js?v=20261231024";
-import { $ } from "../lib/dom.js?v=20261231024";
-import { state } from "../state.js?v=20261231024";
+import { changePassword, changeUsername, currentUser, loadMyProfile } from "../api/auth.js?v=20261231025";
+import { invalidateUserCache } from "../api/users.js?v=20261231025";
+import { $ } from "../lib/dom.js?v=20261231025";
+import { state } from "../state.js?v=20261231025";
 
 export function initMyPage() {
   $("#myPageButton").addEventListener("click", async () => {
