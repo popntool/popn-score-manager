@@ -1,5 +1,5 @@
-import { $ } from "../lib/dom.js?v=20261231008";
-import { state } from "../state.js?v=20261231008";
+import { $ } from "../lib/dom.js?v=20261231009";
+import { state } from "../state.js?v=20261231009";
 
 function populateAverageLevelOptions() {
   for (const id of ["#averageLevelFrom", "#averageLevelTo"]) {

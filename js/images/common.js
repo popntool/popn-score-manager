@@ -1,6 +1,6 @@
-import { FONT, canvasToBlob, roundedRect } from "../lib/canvas.js?v=20261231008";
-import { HASHTAG, downloadBlob, shareFile } from "../lib/files.js?v=20261231008";
-import { COOL_PERFECT, isCoolPerfect, isNoPlay, medalInfo, storedCurrentMedalCode } from "../lib/medals.js?v=20261231008";
+import { FONT, canvasToBlob, roundedRect } from "../lib/canvas.js?v=20261231009";
+import { HASHTAG, downloadBlob, shareFile } from "../lib/files.js?v=20261231009";
+import { COOL_PERFECT, isCoolPerfect, isNoPlay, medalInfo, storedCurrentMedalCode } from "../lib/medals.js?v=20261231009";
 
 export const BG = "#fffaf0",
   PANEL = "#fffdf6",
