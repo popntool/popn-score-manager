@@ -1,8 +1,8 @@
-import { currentUser } from "../api/auth.js?v=20261231004";
-import { saveScore } from "../api/scores.js?v=20261231004";
-import { invalidateUserCache } from "../api/users.js?v=20261231004";
-import { applyFilters } from "./score-filters.js?v=20261231004";
-import { $ } from "../lib/dom.js?v=20261231004";
+import { currentUser } from "../api/auth.js?v=20261231005";
+import { saveScore } from "../api/scores.js?v=20261231005";
+import { invalidateUserCache } from "../api/users.js?v=20261231005";
+import { applyFilters } from "./score-filters.js?v=20261231005";
+import { $ } from "../lib/dom.js?v=20261231005";
 import {
   COOL_PERFECT,
   MEDALS,
@@ -12,10 +12,10 @@ import {
   isCoolPerfect,
   medalFromClearStatus,
   medalInfo,
-} from "../lib/medals.js?v=20261231004";
-import { rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231004";
-import { refreshAuth } from "../session.js?v=20261231004";
-import { state } from "../state.js?v=20261231004";
+} from "../lib/medals.js?v=20261231005";
+import { rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231005";
+import { refreshAuth } from "../session.js?v=20261231005";
+import { state } from "../state.js?v=20261231005";
 
 let selectedSong = null;
 function resizeManualTitle() {

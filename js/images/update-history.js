@@ -1,10 +1,10 @@
-import { currentChanges } from "../api/update-history.js?v=20261231004";
-import { FONT, canvasToBlob, roundedRect } from "../lib/canvas.js?v=20261231004";
-import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231004";
-import { downloadBlob, shareFile } from "../lib/files.js?v=20261231004";
-import { formatDateTime } from "../lib/format.js?v=20261231004";
-import { medalInfo } from "../lib/medals.js?v=20261231004";
-import { rankImageUrl } from "../lib/rating.js?v=20261231004";
+import { currentChanges } from "../api/update-history.js?v=20261231005";
+import { FONT, canvasToBlob, roundedRect } from "../lib/canvas.js?v=20261231005";
+import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231005";
+import { downloadBlob, shareFile } from "../lib/files.js?v=20261231005";
+import { formatDateTime } from "../lib/format.js?v=20261231005";
+import { medalInfo } from "../lib/medals.js?v=20261231005";
+import { rankImageUrl } from "../lib/rating.js?v=20261231005";
 
 const fmt = (n) => Number(n || 0).toLocaleString("ja-JP");
 const setText = (ctx, size = 20, bold = false, color = "#172953") => {
