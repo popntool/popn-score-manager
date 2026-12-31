@@ -1,4 +1,4 @@
-import{currentMedalCode,rankFromScore,popClassSelection,songPopClass}from"./scores.js?v=3.2.49";
+import{currentMedalCode,rankFromScore,popClassSelection,songPopClass}from"./scores.js?v=20261231003";
 
 const currentRankForRow=row=>rankFromScore(Number(row?.version_score)||0,currentMedalCode(row));
 

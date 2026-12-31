@@ -31,7 +31,12 @@ function loginError(error){
 export async function register(username,password){const client=requireDb(),name=clean(username);if(!name||Array.from(name).length>32)throw new Error("ユーザー名は1～32文字で入力してください。");if(String(password||"").length<8)throw new Error("パスワードは8文字以上で入力してください。");const{data,error}=await client.auth.signUp({email:await usernameToEmail(name),password,options:{data:{username:name}}});if(error)throw registrationError(error);return data;}
 export async function login(username,password){const client=requireDb();const{data,error}=await client.auth.signInWithPassword({email:await usernameToEmail(username),password});if(error)throw loginError(error);return data;}
 export async function logout(){if(!db)return;const{error}=await db.auth.signOut();if(error)throw error;}
-export async function currentUser(){if(!db)return null;const{data}=await db.auth.getUser();return data.user||null;}
+// Reads the signed-in session saved on this device (no server round trip while it is valid).
+// The database still checks the token on every request.
+export async function currentUser(){if(!db)return null;const{data}=await db.auth.getSession();return data.session?.user||null;}
+// True only when the server definitively rejects the saved session (deleted account,
+// signed out from another device). Network failures return false.
+export async function discardRejectedSession(){if(!db)return false;const{data,error}=await db.auth.getUser();if(data?.user||![401,403].includes(Number(error?.status)))return false;await db.auth.signOut({scope:"local"});return true;}
 export async function currentUsername(user){if(!db||!user)return"";const{data}=await db.from("profiles").select("username").eq("id",user.id).maybeSingle();return String(data?.username||user.user_metadata?.username||"PLAYER");}
 export async function changeUsername(username){const client=requireDb(),name=clean(username);if(!name||Array.from(name).length>32)throw new Error("ユーザー名は1～32文字で入力してください。");const{error}=await client.rpc("change_my_username",{p_username:name,p_login_email:await usernameToEmail(name)});if(error)throw error;return name;}
 export async function changePassword(password){if(String(password||"").length<8)throw new Error("パスワードは8文字以上で入力してください。");const{error}=await requireDb().auth.updateUser({password});if(error)throw error;}

@@ -1,7 +1,7 @@
-import{SHARE_TEXT}from'./share-text.js?v=3.4.6';
+import{SHARE_TEXT}from'./share-text.js?v=20261231003';
 import {requireDb} from './supabase.js';
-import {popClassSelection,rankFromScore} from './scores.js?v=3.3.79';
-import {medalInfo} from './ui.js?v=3.2.49';
+import {popClassSelection,rankFromScore} from './scores.js?v=20261231003';
+import {medalInfo} from './ui.js?v=20261231003';
 
 const fmt=n=>Number(n||0).toLocaleString('ja-JP');
 const chartLabels={LIGHT:'L',NORMAL:'N',HYPER:'H',EX:'EX'};

@@ -15,26 +15,68 @@ export function currentMedalCode(row){
  return status==="perfect"?"perfect":status==="full_combo"?"fc_21_plus":status==="clear"?"clear_bad_21_plus":status==="easy"?"easy":status==="long_off"?"long_off":status==="failed"?"failed_0_11":"none";
 }
 
-async function loadWikiDifficultyMetadata(db){const rows=[];for(let from=0;;from+=1000){const{data,error}=await db.from("song_wiki_difficulties").select("song_id,chart,difficulty_text,difficulty_value").order("song_id").range(from,from+999);if(error){console.warn("Wiki難易度を読み込めませんでした。",error);return new Map();}rows.push(...(data||[]));if(!data||data.length<1000)break;}return new Map(rows.map(row=>[`${row.song_id}|${String(row.chart||"").toUpperCase()}`,{wiki_difficulty_text:row.difficulty_text||"",wiki_difficulty_value:row.difficulty_value==null?null:Number(row.difficulty_value)}]));}
-async function loadVersionMetadata(db){const {data,error}=await db.from("game_versions").select("id,name,sort_order,is_current");if(error)throw error;return new Map((data||[]).map(version=>[version.id,version]));}
-export async function loadMyScores(userId,selectedVersion=null,versionMetadata=null){if(!userId)return[];const db=requireDb(),versions=versionMetadata||await loadVersionMetadata(db),all=[];for(let from=0;;from+=1000){const{data,error}=await db.from("user_scores").select("id,chart,score,official_score,manual_history_score,version_score,current_clear_status,current_medal_code,medal_code,rank_code,source,updated_at,songs!inner(id,master_key,genre,title,artist,banner_url,light_level,normal_level,hyper_level,ex_level,version_id)").eq("user_id",userId).or("score.gt.0,version_score.gt.0,medal_code.neq.none,current_medal_code.neq.none,current_clear_status.neq.unplayed").order("updated_at",{ascending:false}).range(from,from+999);if(error)throw error;all.push(...(data||[]));if(!data||data.length<1000)break;}const high=selectedVersion?.slug==="master_cdbb557d24080162a681ae5c";
- const slotMap=new Map();
- if(selectedVersion&&!high){for(let from=0;;from+=1000){const{data,error}=await db.from("user_version_scores")
-  .select("song_id,chart,version_score,current_clear_status,current_medal_code").eq("user_id",userId)
-  .eq("game_version_id",selectedVersion.id).range(from,from+999);
-  if(error)throw error;for(const x of data||[])slotMap.set(`${x.song_id}|${x.chart}`,x);
-  if(!data||data.length<1000)break;}}
- return all.map(row=>{const slot=selectedVersion&&!high?slotMap.get(`${row.songs.id}|${row.chart}`):null;
- return currentMedalForNewSong({...row,...row.songs,song_id:row.songs.id,id:row.id,
-  version_name:versions.get(row.songs.version_id)?.name||"未設定",
-  version_order:versions.get(row.songs.version_id)?.sort_order??9999,
-  version_is_current:selectedVersion?row.songs.version_id===selectedVersion.id:Boolean(versions.get(row.songs.version_id)?.is_current),
-  release_is_current:selectedVersion?Boolean(selectedVersion.is_current):Boolean(versions.get(row.songs.version_id)?.is_current),
-  version_score:selectedVersion&&!high?slot?.version_score||0:row.version_score,
-  current_clear_status:selectedVersion&&!high?slot?.current_clear_status||"failed":row.current_clear_status,
-  current_medal_code:selectedVersion&&!high?slot?.current_medal_code||"none":row.current_medal_code||"none",
-  level:row.songs[`${row.chart.toLowerCase()}_level`]});});}
-export async function loadScoreCatalog(userId,selectedVersion=null){const db=requireDb(),[versions,wikiMap]=await Promise.all([loadVersionMetadata(db),loadWikiDifficultyMetadata(db)]),songs=[];for(let from=0;;from+=1000){const{data,error}=await db.from("songs").select("id,master_key,genre,title,artist,banner_url,light_level,normal_level,hyper_level,ex_level,version_id").order("title").range(from,from+999);if(error)throw error;songs.push(...(data||[]));if(!data||data.length<1000)break;}const registered=userId?await loadMyScores(userId,selectedVersion,versions):[],scoreMap=new Map(registered.map(row=>[`${row.song_id}|${row.chart}`,row]));return songs.flatMap(song=>[["LIGHT","light_level"],["NORMAL","normal_level"],["HYPER","hyper_level"],["EX","ex_level"]].filter(([,key])=>Number(song[key])>0).map(([chart,key])=>{const wiki=wikiMap.get(`${song.id}|${chart}`)||{wiki_difficulty_text:"",wiki_difficulty_value:null},saved=scoreMap.get(`${song.id}|${chart}`);return saved?{...saved,...wiki}:{...song,...wiki,id:`catalog:${song.id}:${chart}`,song_id:song.id,chart,level:song[key],version_name:versions.get(song.version_id)?.name||"未設定",version_order:versions.get(song.version_id)?.sort_order??9999,version_is_current:selectedVersion?song.version_id===selectedVersion.id:Boolean(versions.get(song.version_id)?.is_current),score:0,official_score:0,manual_history_score:0,version_score:0,current_clear_status:"unplayed",current_medal_code:"none",medal_code:"none",rank_code:"none",source:"catalog"};}));}
+// Supabase returns at most 1,000 rows per request. Ask for the expected pages at the
+// same time instead of one after another; continue only while the last page is full.
+const PAGE_ROWS=1000;
+async function fetchAllPages(expectedPages,query){
+ const rows=[];
+ for(let first=0;;first+=expectedPages){
+  const pages=await Promise.all(Array.from({length:expectedPages},(_,i)=>{
+   const from=(first+i)*PAGE_ROWS;
+   return query().range(from,from+PAGE_ROWS-1);
+  }));
+  for(const{data,error}of pages){if(error)throw error;rows.push(...(data||[]));}
+  if((pages.at(-1).data||[]).length<PAGE_ROWS)return rows;
+ }
+}
+const CHART_LEVELS=[["LIGHT","light_level"],["NORMAL","normal_level"],["HYPER","hyper_level"],["EX","ex_level"]];
+const chartKey=(songId,chart)=>`${songId}|${String(chart||"").toUpperCase()}`;
+
+// Data shared by every user: it changes only when the song master is edited.
+// wikiComplete=false means the difficulty table failed to load and must not be cached.
+export async function loadCatalogBase(){
+ const db=requireDb();
+ const [versionResult,songs,wiki]=await Promise.all([
+  db.from("game_versions").select("id,name,sort_order,is_current"),
+  fetchAllPages(3,()=>db.from("songs").select("id,master_key,genre,title,artist,banner_url,light_level,normal_level,hyper_level,ex_level,version_id").order("title").order("id")),
+  fetchAllPages(5,()=>db.from("song_wiki_difficulties").select("song_id,chart,difficulty_text,difficulty_value").order("song_id").order("chart")).catch(error=>{console.warn("Wiki難易度を読み込めませんでした。",error);return null;})
+ ]);
+ if(versionResult.error)throw versionResult.error;
+ return{versions:versionResult.data||[],songs,wiki:wiki||[],wikiComplete:Boolean(wiki)};
+}
+
+const HIGH_CHEERS_VERSION="master_cdbb557d24080162a681ae5c";
+export async function loadUserScoreRows(userId,selectedVersion=null){
+ if(!userId)return{scores:[],slots:[]};
+ const db=requireDb(),useSlots=selectedVersion&&selectedVersion.slug!==HIGH_CHEERS_VERSION;
+ const [scores,slots]=await Promise.all([
+  fetchAllPages(4,()=>db.from("user_scores").select("id,song_id,chart,score,official_score,manual_history_score,version_score,current_clear_status,current_medal_code,medal_code,rank_code,source,updated_at").eq("user_id",userId).or("score.gt.0,version_score.gt.0,medal_code.neq.none,current_medal_code.neq.none,current_clear_status.neq.unplayed").order("song_id").order("chart")),
+  useSlots?fetchAllPages(2,()=>db.from("user_version_scores").select("song_id,chart,version_score,current_clear_status,current_medal_code").eq("user_id",userId).eq("game_version_id",selectedVersion.id).order("song_id").order("chart")):[]
+ ]);
+ return{scores,slots};
+}
+
+export function buildScoreCatalog(base,userRows,selectedVersion=null){
+ const useSlots=selectedVersion&&selectedVersion.slug!==HIGH_CHEERS_VERSION;
+ const versions=new Map(base.versions.map(version=>[version.id,version]));
+ const wikiMap=new Map(base.wiki.map(row=>[chartKey(row.song_id,row.chart),{wiki_difficulty_text:row.difficulty_text||"",wiki_difficulty_value:row.difficulty_value==null?null:Number(row.difficulty_value)}]));
+ const scoreMap=new Map(userRows.scores.map(row=>[chartKey(row.song_id,row.chart),row]));
+ const slotMap=new Map(userRows.slots.map(row=>[chartKey(row.song_id,row.chart),row]));
+ return base.songs.flatMap(song=>CHART_LEVELS.filter(([,key])=>Number(song[key])>0).map(([chart,key])=>{
+  const id=chartKey(song.id,chart),version=versions.get(song.version_id),saved=scoreMap.get(id);
+  const wiki=wikiMap.get(id)||{wiki_difficulty_text:"",wiki_difficulty_value:null};
+  const common={...song,...wiki,song_id:song.id,chart,level:song[key],
+   version_name:version?.name||"未設定",version_order:version?.sort_order??9999,
+   version_is_current:selectedVersion?song.version_id===selectedVersion.id:Boolean(version?.is_current)};
+  if(!saved)return{...common,id:`catalog:${song.id}:${chart}`,score:0,official_score:0,manual_history_score:0,version_score:0,current_clear_status:"unplayed",current_medal_code:"none",medal_code:"none",rank_code:"none",source:"catalog"};
+  const slot=useSlots?slotMap.get(id):null;
+  return currentMedalForNewSong({...common,...saved,
+   release_is_current:selectedVersion?Boolean(selectedVersion.is_current):Boolean(version?.is_current),
+   version_score:useSlots?slot?.version_score||0:saved.version_score,
+   current_clear_status:useSlots?slot?.current_clear_status||"failed":saved.current_clear_status,
+   current_medal_code:useSlots?slot?.current_medal_code||"none":saved.current_medal_code||"none"});
+ }));
+}
 const FAILED_MEDALS=new Set(["h","i","j","l","m","n","failed_15_16","failed_12_14","failed_0_11"]);
 const truncate2=value=>Math.floor((Number(value)||0)*100+Number.EPSILON)/100;
 export function songPopClass(row,score=row?.version_score,currentClearStatus=row?.current_clear_status){const n=Math.max(0,Math.min(100000,Number(score)||0)),level=Math.max(0,Number(row?.level)||0),status=String(currentClearStatus||"failed").toLowerCase();if(status==="unplayed")return 0;const bonus=status==="perfect"?3000:status==="full_combo"?2000:status==="clear"?1000:status==="long_off"?300:status==="easy"?200:0;return truncate2((level*level*n/6000+bonus)/200);}
