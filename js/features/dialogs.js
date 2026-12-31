@@ -1,5 +1,5 @@
-import { fillBannerWall } from "./random-banners.js?v=20261231011";
-import { $ } from "../lib/dom.js?v=20261231011";
+import { fillBannerWall } from "./random-banners.js?v=20261231012";
+import { $ } from "../lib/dom.js?v=20261231012";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {

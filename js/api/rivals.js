@@ -1,4 +1,4 @@
-import { requireDb } from "./supabase.js?v=20261231011";
+import { requireDb } from "./supabase.js?v=20261231012";
 
 export async function loadRivals() {
   const { data, error } = await requireDb().rpc("my_rivals");

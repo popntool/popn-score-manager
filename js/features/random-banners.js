@@ -1,8 +1,9 @@
 // Random song banners for the wall behind the loading screen and the top of the menu.
-import { state } from "../state.js?v=20261231011";
+import { state } from "../state.js?v=20261231012";
 
 const STORAGE_KEY = "psm-loading-banners";
-const LOADING_COUNT = 12;
+const FETCH_COUNT = 16;
+const KEEP_COUNT = 96;
 
 function randomBanners(count) {
   const urls = [...new Set(state.scores.map((row) => row.banner_url).filter(Boolean))],
@@ -24,11 +25,11 @@ export function fillBannerWall(wall, count) {
 }
 
 // The next loading screen cannot wait for downloads, so its banners are fetched during this visit
-// and remembered only once the browser has them.
+// and remembered only once the browser has them. The oldest ones make room for the new.
 export function prepareNextLoadingBanners() {
   if (navigator.connection?.saveData) return;
   setTimeout(async () => {
-    const urls = randomBanners(LOADING_COUNT),
+    const urls = randomBanners(FETCH_COUNT),
       loaded = await Promise.all(
         urls.map(
           (url) =>
@@ -42,9 +43,9 @@ export function prepareNextLoadingBanners() {
         ),
       ),
       ready = loaded.filter(Boolean);
-    if (ready.length < 8) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(ready));
+      const known = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...new Set([...ready, ...known])].slice(0, KEEP_COUNT)));
     } catch {
       // Storage unavailable: the loading screen uses its own set.
     }

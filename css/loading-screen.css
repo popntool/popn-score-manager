@@ -28,15 +28,16 @@
   display: flex;
   gap: 3px;
   width: max-content;
-  animation: psm-banner-drift 26s linear infinite alternate;
+  animation: psm-banner-drift 12s linear infinite alternate;
 }
 .psm-loading-row:nth-child(even) {
   animation-direction: alternate-reverse;
 }
 .psm-loading-row img {
   display: block;
-  width: 244px;
-  height: 58px;
+  width: var(--banner-width);
+  height: auto;
+  aspect-ratio: 244 / 58;
   background: var(--surface-2);
 }
 .psm-loading-wall::after {
@@ -127,11 +128,8 @@
   animation: none;
 }
 @keyframes psm-banner-drift {
-  from {
-    transform: translateX(-60px);
-  }
   to {
-    transform: translateX(-420px);
+    transform: translateX(calc(100vw - 100%));
   }
 }
 @keyframes psm-bar-fill {
@@ -148,6 +146,5 @@
 @media (prefers-reduced-motion: reduce) {
   .psm-loading-row {
     animation: none;
-    transform: translateX(-120px);
   }
 }
