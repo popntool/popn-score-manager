@@ -1,19 +1,18 @@
-import { saveOfficialPopnClass } from "../api/auth.js?v=20261231025";
-import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231025";
-import { savePsrSnapshot } from "../api/psr-history.js?v=20261231025";
-import { loadMyPendingScores, syncScores } from "../api/scores.js?v=20261231025";
-import { requireDb } from "../api/supabase.js?v=20261231025";
-import { saveUpdateHistory } from "../api/update-history.js?v=20261231025";
-import { invalidateUserCache } from "../api/users.js?v=20261231025";
+import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231026";
+import { saveClassSnapshot } from "../api/class-history.js?v=20261231026";
+import { loadMyPendingScores, syncScores } from "../api/scores.js?v=20261231026";
+import { requireDb } from "../api/supabase.js?v=20261231026";
+import { saveUpdateHistory } from "../api/update-history.js?v=20261231026";
+import { invalidateUserCache } from "../api/users.js?v=20261231026";
 import {
   collectSyncUpdates,
   showSyncFailures,
   showSyncUpdates,
   snapshotRegisteredSyncRows,
   storedSyncRow,
-} from "./sync-results.js?v=20261231025";
-import { refreshAuth } from "../session.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+} from "./sync-results.js?v=20261231026";
+import { refreshAuth } from "../session.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 function syncNotice() {
   let box = document.querySelector("#syncSaveNotice");
@@ -142,12 +141,6 @@ export async function importHash() {
         : await loadScoreCatalogCached(state.myUserId, syncVersion);
     const syncBefore = snapshotRegisteredSyncRows(syncBeforeRows);
     const safeRecords = protectRegisteredSyncValues(payload.records, syncBeforeRows);
-    const syncedOfficialPopnClass = Number(payload.popn_class),
-      hasOfficialPopnClass =
-        payload.popn_class !== null &&
-        payload.popn_class !== undefined &&
-        Number.isFinite(syncedOfficialPopnClass) &&
-        syncedOfficialPopnClass >= 0;
     history.replaceState(null, "", location.pathname + location.search);
     progress.max = Math.max(
       1,
@@ -180,9 +173,8 @@ export async function importHash() {
         })
       : [];
     invalidateUserCache();
-    if (hasOfficialPopnClass && syncVersion.is_current) await saveOfficialPopnClass(syncedOfficialPopnClass);
     progress.value = progress.max;
-    status.textContent = `${syncVersion.name}へ保存完了：${result.saved}譜面・承認待ち ${result.unmatched}譜面${hasOfficialPopnClass ? `・ポップンクラス ${syncedOfficialPopnClass.toFixed(2)}` : ""}`;
+    status.textContent = `${syncVersion.name}へ保存完了：${result.saved}譜面・承認待ち ${result.unmatched}譜面`;
     try {
       if (result.saved > 0) {
         state.selectedGameVersion = syncVersion;
@@ -190,6 +182,7 @@ export async function importHash() {
         state.scoreDataDirty = true;
       }
       await refreshAuth();
+      if (state.popnClass != null) status.textContent += `・ポップンクラス ${state.popnClass.toFixed(2)}`;
     } catch (refreshError) {
       console.error("Score reload after sync failed", refreshError);
       status.textContent += "・画面の更新に失敗しました（再読み込みしてください）";
@@ -199,7 +192,7 @@ export async function importHash() {
         await saveUpdateHistory({
           rows: state.scores,
           version: syncVersion,
-          official: syncedOfficialPopnClass,
+          popnClass: state.popnClass,
           source: "sync",
         });
         status.textContent += "・更新履歴を保存しました";
@@ -210,11 +203,11 @@ export async function importHash() {
     }
     if (!result.failed && result.saved && state.selectedGameVersion?.id === syncVersion.id) {
       try {
-        const saved = await savePsrSnapshot(state.scores, syncedOfficialPopnClass, { automatic: true });
-        if (saved === "saved") status.textContent += "・PSR履歴を自動保存しました";
+        const saved = await saveClassSnapshot(state.scores, { automatic: true });
+        if (saved === "saved") status.textContent += "・ポップンクラスの履歴を自動保存しました";
       } catch (snapshotError) {
-        console.error("PSR snapshot save failed", snapshotError);
-        status.textContent += "・PSR履歴の保存に失敗しました";
+        console.error("Class snapshot save failed", snapshotError);
+        status.textContent += "・ポップンクラスの履歴の保存に失敗しました";
       }
     }
     notice.querySelector("strong").textContent = result.failed ? "スコアの一部を保存しました" : "同期完了";
@@ -227,7 +220,7 @@ export async function importHash() {
       const updates = collectSyncUpdates(syncBefore, state.scores);
       if (!showSyncUpdates(updates, pending))
         alert(
-          `同期完了：${syncVersion.name}へ${result.saved}譜面を保存しました。${result.unmatched ? `承認待ち ${result.unmatched}譜面（管理者の承認後に登録されます）。` : ""}${hasOfficialPopnClass ? ` ポップンクラス ${syncedOfficialPopnClass.toFixed(2)}。` : ""}`,
+          `同期完了：${syncVersion.name}へ${result.saved}譜面を保存しました。${result.unmatched ? `承認待ち ${result.unmatched}譜面（管理者の承認後に登録されます）。` : ""}${state.popnClass == null ? "" : ` ポップンクラス ${state.popnClass.toFixed(2)}。`}`,
         );
     }
     notice.remove();

@@ -1,8 +1,8 @@
-import { $, escapeHtml } from "../lib/dom.js?v=20261231025";
-import { initLevelRange } from "../lib/level-range.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231026";
+import { initLevelRange } from "../lib/level-range.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
-// Compute from the full, unfiltered catalog, not the visible song list or PSR selection.
+// Compute from the full, unfiltered catalog, not the visible song list or class targets.
 // The backdrop of a level is the banner of its best song.
 function showLevelAverages() {
   const start = Number($("#averageLevelFrom").value),

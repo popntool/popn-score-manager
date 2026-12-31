@@ -15,7 +15,7 @@ pop'n musicのスコア・メダルを管理する非公式Webアプリです。
 - `js/features/`：画面ごとの処理（一覧、絞り込み、スコア編集、同期、ユーザー一覧、各メニューなど）。管理者画面は`js/features/admin/`
 - `js/api/`：Supabaseとのやり取り。接続設定は`js/api/config.js`
 - `js/images/`：共有用画像の作成
-- `js/lib/`：メダル、ランクとPSRの計算、日付、ファイル保存などの共通処理
+- `js/lib/`：メダル、ランクとポップンクラスの計算、日付、ファイル保存などの共通処理
 - `js/eamusement-sync/`：e-amusementの画面で動く同期スクリプト。利用者のブックマークから読み込まれるため、場所とファイル名は変更しない
 - `supabase/schema.sql`：初期データベース
 - `tools/`：e-amusement用の抽出・同期スクリプトと管理用の道具

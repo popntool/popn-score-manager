@@ -1,24 +1,24 @@
-import { currentUser } from "../api/auth.js?v=20261231025";
+import { currentUser } from "../api/auth.js?v=20261231026";
 import {
   currentChanges,
   deleteUpdateHistory,
   getUpdateHistory,
   listUpdateHistory,
   saveUpdateHistory,
-} from "../api/update-history.js?v=20261231025";
-import { askConfirm } from "./dialogs.js?v=20261231025";
-import { historyRow, icon } from "./song-card.js?v=20261231025";
-import { syncUpdateCard } from "./sync-results.js?v=20261231025";
+} from "../api/update-history.js?v=20261231026";
+import { askConfirm } from "./dialogs.js?v=20261231026";
+import { historyRow, icon } from "./song-card.js?v=20261231026";
+import { syncUpdateCard } from "./sync-results.js?v=20261231026";
 import {
   HISTORY_IMAGE_PAGE_SIZE,
   downloadHistoryImage,
   renderUpdateHistoryImage,
   shareHistoryImage,
-} from "../images/update-history.js?v=20261231025";
-import { withCurrentBanners } from "../lib/banners.js?v=20261231025";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231025";
-import { formatDateTime } from "../lib/format.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+} from "../images/update-history.js?v=20261231026";
+import { withCurrentBanners } from "../lib/banners.js?v=20261231026";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231026";
+import { formatDateTime } from "../lib/format.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 // The list and the updated songs of one save are separate dialogs. The image is made from the same save.
 let updateHistoryRows = [],
@@ -35,14 +35,14 @@ const signed = (value) => `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
 // The banner is that of the updated song with the highest score.
 function updateHistoryRow(row) {
   const isFirst = !row.previous_saved_at,
-    psrChange = isFirst ? 0 : changeOf(row.psr_before, row.psr_after),
+    classChange = isFirst ? 0 : changeOf(row.official_before, row.official_after),
     id = escapeHtml(row.id),
     time = formatDateTime(row.created_at);
   return historyRow({
     quiet: row.changed_count ? "" : isFirst ? "初回保存" : "今作の更新なし",
     banner: withCurrentBanners(row.songs, state.scores).find((song) => song.banner_url)?.banner_url,
-    topHtml: psrChange
-      ? `<span>PSR</span><b class="${psrChange > 0 ? "is-up" : "is-down"}">${signed(psrChange)}</b>`
+    topHtml: classChange
+      ? `<span>ポップンクラス</span><b class="${classChange > 0 ? "is-up" : "is-down"}">${signed(classChange)}</b>`
       : "",
     figureHtml: `<strong class="card-score">${Number(row.changed_count) || 0}</strong><span class="history-row-unit">譜面更新</span>`,
     note: `${row.source === "sync" ? "公式同期" : "手動保存"}　${row.game_version_name || ""}`,
@@ -80,7 +80,6 @@ function renderSavedChanges() {
   $("#updateHistoryImageTitle").textContent = formatDateTime(history.created_at);
   $("#updateHistorySummary").innerHTML =
     figure("更新", changes.length) +
-    withChange("PSR", history.psr_before, history.psr_after) +
     withChange("ポップンクラス", history.official_before, history.official_after);
   $("#updateHistoryChanges").innerHTML =
     changes
@@ -192,7 +191,7 @@ export function initUpdateHistory() {
       const id = await saveUpdateHistory({
         rows: state.scores,
         version: state.selectedGameVersion,
-        official: state.officialPopnClass,
+        popnClass: state.popnClass,
         source: "manual",
       });
       await openUpdateHistoryImage(id);

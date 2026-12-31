@@ -233,7 +233,7 @@ body.auth-user #authMount {
 .site-intro .medal-bar {
   padding-inline: var(--inset);
 }
-.site-intro .psr-tabs {
+.site-intro .class-tabs {
   position: static;
 }
 .site-intro :is(.song-hero, .rival-comparison-labels, .rival-comparison) {

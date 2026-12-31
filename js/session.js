@@ -1,20 +1,21 @@
-import { isAdmin, loadVersions } from "./api/admin.js?v=20261231025";
-import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231025";
-import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231025";
-import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231025";
-import { loadRivals } from "./api/rivals.js?v=20261231025";
-import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231025";
-import { isConfigured } from "./api/supabase.js?v=20261231025";
-import { invalidateUserCache } from "./api/users.js?v=20261231025";
-import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231025";
-import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231025";
-import { renderSiteIntro } from "./features/site-intro.js?v=20261231025";
-import { setTheme } from "./features/settings.js?v=20261231025";
-import { activeTab } from "./features/tabs.js?v=20261231025";
-import { refreshUsers } from "./features/users.js?v=20261231025";
-import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231025";
-import { $, escapeHtml } from "./lib/dom.js?v=20261231025";
-import { state } from "./state.js?v=20261231025";
+import { isAdmin, loadVersions } from "./api/admin.js?v=20261231026";
+import { currentUser, discardRejectedSession, loadMyProfile, savePopnClass } from "./api/auth.js?v=20261231026";
+import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231026";
+import { saveMyClassSummary } from "./api/class-summary.js?v=20261231026";
+import { loadRivals } from "./api/rivals.js?v=20261231026";
+import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231026";
+import { isConfigured } from "./api/supabase.js?v=20261231026";
+import { invalidateUserCache } from "./api/users.js?v=20261231026";
+import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231026";
+import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231026";
+import { renderSiteIntro } from "./features/site-intro.js?v=20261231026";
+import { setTheme } from "./features/settings.js?v=20261231026";
+import { activeTab } from "./features/tabs.js?v=20261231026";
+import { refreshUsers } from "./features/users.js?v=20261231026";
+import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231026";
+import { $, escapeHtml } from "./lib/dom.js?v=20261231026";
+import { popClassSelection } from "./lib/rating.js?v=20261231026";
+import { state } from "./state.js?v=20261231026";
 
 let preferenceUserId = null,
   scoreLoadKey = "",
@@ -67,10 +68,9 @@ async function performRefreshAuth(resetPage = true) {
     state.userRows = [];
     state.userRequest++;
     preferenceUserId = null;
-    state.officialPopnClass = null;
+    state.popnClass = null;
     clearViewState();
     $("#playerName").textContent = "";
-    $("#officialPopnClass").textContent = "－";
     state.isAdmin = false;
     adminCheckedUserId = null;
     state.scores = [];
@@ -98,10 +98,6 @@ async function performRefreshAuth(resetPage = true) {
     throw error;
   }
   $("#playerName").textContent = String(profile?.username || user.user_metadata?.username || "PLAYER");
-  state.officialPopnClass = profile?.official_popn_class == null ? null : Number(profile.official_popn_class);
-  $("#officialPopnClass").textContent = Number.isFinite(state.officialPopnClass)
-    ? state.officialPopnClass.toFixed(2)
-    : "－";
   if (preferenceUserId !== user.id) {
     setTheme(profile.theme);
     const level = profile.default_level == null ? "ALL" : String(profile.default_level);
@@ -118,8 +114,14 @@ async function performRefreshAuth(resetPage = true) {
   if (isConfigured && (state.scoreDataDirty || scoreLoadKey !== nextScoreKey || !state.scores.length)) {
     window.psmLoading?.status("曲データを読み込んでいます", 58);
     state.scores = await loadScoreCatalogCached(user.id, state.selectedGameVersion, revisionTask);
-    // Only the user list reads this summary, so the score list does not wait for it.
-    saveMyPsrSummary(state.scores, state.selectedGameVersion)
+    state.popnClass = popClassSelection(state.scores).total;
+    // Only the user list reads these, so the score list does not wait for them.
+    const { popnClass, selectedGameVersion } = state,
+      isNewClass = selectedGameVersion?.is_current && popnClass !== Number(profile?.official_popn_class ?? 0);
+    Promise.all([
+      saveMyClassSummary(popnClass, selectedGameVersion),
+      isNewClass ? savePopnClass(popnClass) : null,
+    ])
       .catch((error) => console.error(error))
       .finally(invalidateUserCache);
     scoreLoadKey = nextScoreKey;

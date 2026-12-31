@@ -1,7 +1,7 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231025";
-import { escapeHtml } from "../lib/dom.js?v=20261231025";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231025";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231025";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231026";
+import { escapeHtml } from "../lib/dom.js?v=20261231026";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231026";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231026";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
@@ -71,7 +71,7 @@ export function songCard(row) {
   const label = `${row.title} ${CHART_LABELS[row.chart] || row.chart} ${row.level} の詳細を開く`;
   return `<article class="score-card">
  ${bannerHtml(row)}
- <div class="card-record"><div class="card-record-top"><span class="card-psr">${unplayed ? "" : `PSR <b>${songPopClass(row).toFixed(2)}</b>`}</span><span class="card-history">歴代 ${historyValue}</span></div>
+ <div class="card-record"><div class="card-record-top"><span class="card-class">${unplayed ? "" : `ポックラ <b>${songPopClass(row).toFixed(2)}</b>`}</span><span class="card-history">歴代 ${historyValue}</span></div>
  <div class="card-current">${unplayed ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(current)}${rankHtml(current)}<strong class="card-score">${current.score}</strong>`}</div></div>
  ${cardFoot(row)}
  <button class="card-open" type="button" data-open-song="${escapeHtml(row.id)}" aria-label="${escapeHtml(label)}"></button>
@@ -85,7 +85,7 @@ export const songHero = (row) =>
 export function songRecords(row) {
   const line = (label, record, className = "") =>
     `<div class="song-record${className}"><span>${label}</span>${isUnplayed(record) ? '<span class="card-no-play">NO PLAY</span>' : `${medalHtml(record)}${rankHtml(record)}<strong>${record.score}</strong>`}</div>`;
-  return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row), " is-current")}<div class="song-record-foot"><span class="card-psr">PSR <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
+  return `<div class="song-records">${line("歴代", historyRecord(row))}${line("今作", currentRecord(row), " is-current")}<div class="song-record-foot"><span class="card-class">ポックラ <b>${songPopClass(row).toFixed(2)}</b></span>${gaugeHtml(currentRecord(row))}</div></div>`;
 }
 
 export const icon = (name) => `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#psm-icon-${name}"></use></svg>`;

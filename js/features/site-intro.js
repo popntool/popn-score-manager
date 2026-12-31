@@ -1,11 +1,11 @@
 // Sample screens of the introduction shown before login. They use the markup of the real screens, so they follow the
 // current design and theme. Drawn for guests only: signed-in users download none of these images.
-import { medalBarHtml } from "./score-list.js?v=20261231025";
-import { songCard, songHero } from "./song-card.js?v=20261231025";
-import { rivalComparison } from "./rival-comparison.js?v=20261231025";
-import { syncUpdateCard } from "./sync-results.js?v=20261231025";
-import { $ } from "../lib/dom.js?v=20261231025";
-import { clearStatusFromMedal } from "../lib/medals.js?v=20261231025";
+import { medalBarHtml } from "./score-list.js?v=20261231026";
+import { songCard, songHero } from "./song-card.js?v=20261231026";
+import { rivalComparison } from "./rival-comparison.js?v=20261231026";
+import { syncUpdateCard } from "./sync-results.js?v=20261231026";
+import { $ } from "../lib/dom.js?v=20261231026";
+import { clearStatusFromMedal } from "../lib/medals.js?v=20261231026";
 
 // Sample records. Never put a player name here: anyone can open this page.
 const song = (title, genre, level, banner, medal, score, currentMedal = medal, currentScore = score) => ({
@@ -56,7 +56,7 @@ const SYNCED = [
     oldCurrentMedal: "clear_bad_21_plus",
   },
 ];
-const PSR_TARGETS = [
+const CLASS_TARGETS = [
   song("ちくたく²ちく²ぱ", "デンパズルビート", 48, "5ed99a2b7adaca759c260fa8ccb1fa281ffaa09603568689c0e5540bca233d4a", "clear_bad_21_plus", 92016),
   song("初音ミクの消失", "初音ミクの消失", 48, "f2cbf204d8e428a05449103af0795d32b786a215cb969110ea2e7eb2e192639f", "clear_bad_21_plus", 90117),
 ];
@@ -69,13 +69,13 @@ const RIVALS = [
 const rating = (label, value) => `<span class="player-rating"><small>${label}</small><strong>${value}</strong></span>`;
 const rows = (cards) => `<div class="site-intro-rows">${cards.join("")}</div>`;
 const shareImage = (theme) =>
-  `<img class="site-intro-image is-${theme}" src="./assets/intro/psr-${theme}-20261231.webp" width="1000" height="1102" alt="" loading="lazy">`;
+  `<img class="site-intro-image is-${theme}" src="./assets/intro/class-${theme}-20261231.webp" width="1000" height="1102" alt="" loading="lazy">`;
 
 const FIGURES = {
   list: () => `<div class="medal-bar">${medalBarHtml(MEDAL_GROUPS)}</div>${rows(LIST.map(songCard))}`,
   sync: () => `<div class="sync-update-list">${SYNCED.map(syncUpdateCard).join("")}</div>`,
-  psr: () =>
-    `<div class="player-ratings">${rating("PSR", "172.50")}${rating("ポップンクラス", "167.19")}</div><div class="psr-tabs"><button type="button" aria-selected="true">新曲枠<span>20/20曲</span></button><button type="button">旧曲枠<span>40/40曲</span></button></div>${rows(PSR_TARGETS.map(songCard))}`,
+  class: () =>
+    `<div class="player-ratings">${rating("ポップンクラス", "167.19")}</div><div class="class-tabs"><button type="button" aria-selected="true">新曲枠<span>20/20曲</span></button><button type="button">旧曲枠<span>40/40曲</span></button></div>${rows(CLASS_TARGETS.map(songCard))}`,
   rivals: () =>
     songHero(COMPARED) +
     rivalComparison({ username: "自分", score: COMPARED.score, medal_code: COMPARED.medal_code }, RIVALS),

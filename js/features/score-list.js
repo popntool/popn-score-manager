@@ -1,6 +1,6 @@
-import { songCard } from "./song-card.js?v=20261231025";
-import { compareCharts } from "../lib/charts.js?v=20261231025";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231025";
+import { songCard } from "./song-card.js?v=20261231026";
+import { compareCharts } from "../lib/charts.js?v=20261231026";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231026";
 import {
   COOL_PERFECT,
   canonicalMedalCode,
@@ -11,9 +11,9 @@ import {
   isNoPlay,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231025";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231025";
-import { state } from "../state.js?v=20261231025";
+} from "../lib/medals.js?v=20261231026";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231026";
+import { state } from "../state.js?v=20261231026";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.
@@ -109,31 +109,31 @@ export function renderPopClass(rows) {
     ];
   document.querySelector("#totalPopClass").textContent = total.toFixed(2);
   document.querySelector("#popclassContent").innerHTML =
-    `<div class="psr-tabs" role="tablist" aria-label="対象曲の枠">${groups.map(([key, title, items, limit]) => `<button type="button" role="tab" id="psrTab-${key}" aria-controls="psrGroup-${key}" data-psr-group="${key}">${title}<span>${items.length}/${limit}曲</span></button>`).join("")}</div>` +
+    `<div class="class-tabs" role="tablist" aria-label="対象曲の枠">${groups.map(([key, title, items, limit]) => `<button type="button" role="tab" id="classTab-${key}" aria-controls="classGroup-${key}" data-class-group="${key}">${title}<span>${items.length}/${limit}曲</span></button>`).join("")}</div>` +
     groups
       .map(
         ([key, , items]) =>
-          `<div class="score-list" role="tabpanel" id="psrGroup-${key}" aria-labelledby="psrTab-${key}">${items.length ? items.map((item) => songCard(item)).join("") : '<div class="empty">対象曲がありません。</div>'}</div>`,
+          `<div class="score-list" role="tabpanel" id="classGroup-${key}" aria-labelledby="classTab-${key}">${items.length ? items.map((item) => songCard(item)).join("") : '<div class="empty">対象曲がありません。</div>'}</div>`,
       )
       .join("");
-  showPsrGroup(state.psrGroup);
+  showClassGroup(state.classGroup);
   return total;
 }
 
-function showPsrGroup(group) {
-  state.psrGroup = group;
-  for (const tab of document.querySelectorAll("[data-psr-group]")) {
-    const selected = tab.dataset.psrGroup === group;
+function showClassGroup(group) {
+  state.classGroup = group;
+  for (const tab of document.querySelectorAll("[data-class-group]")) {
+    const selected = tab.dataset.classGroup === group;
     tab.setAttribute("aria-selected", String(selected));
-    document.querySelector(`#psrGroup-${tab.dataset.psrGroup}`).hidden = !selected;
+    document.querySelector(`#classGroup-${tab.dataset.classGroup}`).hidden = !selected;
   }
 }
 
-export function initPsrTabs() {
+export function initClassTabs() {
   document.querySelector("#popclassContent").addEventListener("click", (event) => {
-    const group = event.target.closest("[data-psr-group]")?.dataset.psrGroup;
-    if (!group || group === state.psrGroup) return;
-    showPsrGroup(group);
+    const group = event.target.closest("[data-class-group]")?.dataset.classGroup;
+    if (!group || group === state.classGroup) return;
+    showClassGroup(group);
     window.scrollTo(0, 0);
   });
 }

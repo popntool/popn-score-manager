@@ -1,6 +1,6 @@
 // The two screens before login: the introduction and the login/registration form.
 // bootstrap.js starts this before the rest of the app, so it must not import anything that needs Supabase.
-import { $ } from "../lib/dom.js?v=20261231025";
+import { $ } from "../lib/dom.js?v=20261231026";
 
 export let authMode = "login";
 export function setAuthMode(mode) {

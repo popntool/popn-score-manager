@@ -30,7 +30,7 @@ const MEDAL_ALIASES = {
   g: "clear_bad_21_plus",
   k: "easy",
   h: "failed_15_16",
-  l: "failed_15_16",
+  l: "long_off",
   i: "failed_12_14",
   m: "failed_12_14",
   j: "failed_0_11",

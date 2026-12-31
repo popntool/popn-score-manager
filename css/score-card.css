@@ -1,4 +1,4 @@
-/* Song row of the score list and the PSR target list, and the matching heading of the song dialogs.
+/* Song row of the score list and the class target list, and the matching heading of the song dialogs.
    The song banner is the main visual: shown in full, and enlarged behind the row under a veil. */
 :root {
   --veil: 255, 255, 255;
@@ -103,8 +103,15 @@ html[data-theme="dark"] {
   color: var(--card-text);
   font-size: 14px;
 }
-.card-psr b {
+/* Set tight: this line also has to hold the all-time medal and a six-digit score. */
+.card-record-top .card-class {
+  font-size: 10px;
+  font-feature-settings: "palt";
+  letter-spacing: -0.06em;
+}
+.card-class b {
   font-weight: 600;
+  letter-spacing: 0;
 }
 .card-history {
   display: flex;
@@ -381,11 +388,11 @@ html[data-theme="dark"] {
   justify-content: space-between;
   padding: 2px 0 12px;
 }
-.song-record-foot .card-psr {
+.song-record-foot .card-class {
   color: var(--muted);
   font-size: 0.82rem;
 }
-.song-record-foot .card-psr b {
+.song-record-foot .card-class b {
   margin-left: 4px;
   color: var(--text);
   font-size: 28px;
