@@ -1,6 +1,6 @@
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231007";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231007";
-import { currentMedalCode } from "../lib/medals.js?v=20261231007";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231008";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231008";
+import { currentMedalCode } from "../lib/medals.js?v=20261231008";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";

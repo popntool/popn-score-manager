@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231007";
-import { bannerExtension } from "../lib/files.js?v=20261231007";
+import { requireDb } from "./supabase.js?v=20261231008";
+import { bannerExtension } from "../lib/files.js?v=20261231008";
 
 export async function submitSongRequest(values) {
   const client = requireDb(),

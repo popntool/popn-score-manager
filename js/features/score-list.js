@@ -1,6 +1,6 @@
-import { songCard } from "./song-card.js?v=20261231007";
-import { compareCharts } from "../lib/charts.js?v=20261231007";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231007";
+import { songCard } from "./song-card.js?v=20261231008";
+import { compareCharts } from "../lib/charts.js?v=20261231008";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231008";
 import {
   COOL_PERFECT,
   canonicalMedalCode,
@@ -11,8 +11,9 @@ import {
   isNoPlay,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231007";
-import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231007";
+} from "../lib/medals.js?v=20261231008";
+import { popClassSelection, songPopClass } from "../lib/rating.js?v=20261231008";
+import { state } from "../state.js?v=20261231008";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.
@@ -102,11 +103,39 @@ export function renderScores(rows, page = 1) {
 
 export function renderPopClass(rows) {
   const { current, other, total } = popClassSelection(rows),
-    section = (title, items, limit) =>
-      `<section class="popclass-group"><div class="popclass-group-title"><h2>${title}</h2><span>${items.length}/${limit}曲</span></div><div class="score-list">${items.length ? items.map((item) => songCard(item)).join("") : '<div class="empty">対象曲がありません。</div>'}</div></section>`;
+    groups = [
+      ["current", "新曲枠", current, 20],
+      ["other", "旧曲枠", other, 40],
+    ];
   document.querySelector("#totalPopClass").textContent = total.toFixed(2);
-  document.querySelector("#popclassContent").innerHTML = section("新曲枠", current, 20) + section("旧曲枠", other, 40);
+  document.querySelector("#popclassContent").innerHTML =
+    `<div class="psr-tabs" role="tablist" aria-label="対象曲の枠">${groups.map(([key, title, items, limit]) => `<button type="button" role="tab" id="psrTab-${key}" aria-controls="psrGroup-${key}" data-psr-group="${key}">${title}<span>${items.length}/${limit}曲</span></button>`).join("")}</div>` +
+    groups
+      .map(
+        ([key, , items]) =>
+          `<div class="score-list" role="tabpanel" id="psrGroup-${key}" aria-labelledby="psrTab-${key}">${items.length ? items.map((item) => songCard(item)).join("") : '<div class="empty">対象曲がありません。</div>'}</div>`,
+      )
+      .join("");
+  showPsrGroup(state.psrGroup);
   return total;
+}
+
+function showPsrGroup(group) {
+  state.psrGroup = group;
+  for (const tab of document.querySelectorAll("[data-psr-group]")) {
+    const selected = tab.dataset.psrGroup === group;
+    tab.setAttribute("aria-selected", String(selected));
+    document.querySelector(`#psrGroup-${tab.dataset.psrGroup}`).hidden = !selected;
+  }
+}
+
+export function initPsrTabs() {
+  document.querySelector("#popclassContent").addEventListener("click", (event) => {
+    const group = event.target.closest("[data-psr-group]")?.dataset.psrGroup;
+    if (!group || group === state.psrGroup) return;
+    showPsrGroup(group);
+    window.scrollTo(0, 0);
+  });
 }
 
 // The five groups of the folded medal bar.

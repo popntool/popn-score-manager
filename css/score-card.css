@@ -169,15 +169,18 @@ html[data-theme="dark"] {
   gap: 8px;
   height: 32px;
 }
+/* Wide enough for "EX 50", so the names after it line up in every row. */
 .chart-tag {
   flex: none;
-  padding: 0 6px;
+  min-width: 50px;
+  padding: 0 4px;
   background: var(--chart-ex);
   color: #141414;
   font-family: var(--number-font);
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
+  text-align: center;
   white-space: nowrap;
 }
 .chart-tag.hyper {

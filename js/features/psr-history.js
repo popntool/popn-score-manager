@@ -1,16 +1,16 @@
-import { currentUser } from "../api/auth.js?v=20261231007";
+import { currentUser } from "../api/auth.js?v=20261231008";
 import {
   comparePsrSnapshot,
   deletePsrSnapshot,
   listPsrSnapshots,
   savePsrSnapshot,
-} from "../api/psr-history.js?v=20261231007";
-import { askConfirm } from "./dialogs.js?v=20261231007";
-import { runImageShare } from "./image-share.js?v=20261231007";
-import { sharePopClassImage } from "../images/psr.js?v=20261231007";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231007";
-import { formatDateTime } from "../lib/format.js?v=20261231007";
-import { state } from "../state.js?v=20261231007";
+} from "../api/psr-history.js?v=20261231008";
+import { askConfirm } from "./dialogs.js?v=20261231008";
+import { runImageShare } from "./image-share.js?v=20261231008";
+import { sharePopClassImage } from "../images/psr.js?v=20261231008";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231008";
+import { formatDateTime } from "../lib/format.js?v=20261231008";
+import { state } from "../state.js?v=20261231008";
 
 let psrHistoryRows = [];
 async function renderPsrHistory() {
