@@ -1,7 +1,7 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231022";
-import { escapeHtml } from "../lib/dom.js?v=20261231022";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231022";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231022";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231023";
+import { escapeHtml } from "../lib/dom.js?v=20261231023";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231023";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231023";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });
@@ -26,6 +26,20 @@ export function bannerHtml(row) {
   const url = escapeHtml(row.banner_url);
   return `<img class="card-backdrop" src="${url}" alt="" aria-hidden="true" loading="lazy"><img class="card-banner" src="${url}" alt="" loading="lazy">`;
 }
+
+// A banner that cannot be loaded gives way to the empty frame, never to the browser's broken picture.
+document.addEventListener(
+  "error",
+  ({ target }) => {
+    if (!(target instanceof HTMLImageElement)) return;
+    if (target.matches(".card-backdrop")) target.remove();
+    else if (target.matches(".card-banner"))
+      target.replaceWith(
+        Object.assign(document.createElement("div"), { className: "card-banner is-empty", textContent: "NO IMAGE" }),
+      );
+  },
+  true,
+);
 
 export const chartTag = (row) =>
   `<span class="chart-tag ${escapeHtml(String(row.chart || "").toLowerCase())}">${CHART_LABELS[row.chart] || escapeHtml(row.chart)} ${Number(row.level) || "－"}</span>`;
@@ -77,11 +91,13 @@ export function songRecords(row) {
 export const icon = (name) => `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#psm-icon-${name}"></use></svg>`;
 
 // A saved record in the shape of a song row. `banner` stands for the save: its best song.
-export function historyRow({ banner, noBanner = "NO IMAGE", topHtml, figureHtml, note, title, openHtml, actionsHtml }) {
-  return `<article class="score-card history-row">
- ${banner ? bannerHtml({ banner_url: banner }) : `<div class="card-banner is-empty">${noBanner}</div>`}
- <div class="card-record"><div class="card-record-top">${topHtml}</div><div class="card-current">${figureHtml}</div></div>
- <div class="card-foot"><div class="card-names"><span class="card-genre">${escapeHtml(note)}</span><h2 class="card-title">${escapeHtml(title)}</h2></div></div>
+// With `quiet`, a save without updates, it is a low row with that word in place of banner and figures.
+export function historyRow({ quiet, banner, topHtml, figureHtml, note, title, openHtml, actionsHtml }) {
+  const record = `${bannerHtml({ banner_url: banner })}
+ <div class="card-record"><div class="card-record-top">${topHtml}</div><div class="card-current">${figureHtml}</div></div>`;
+  return `<article class="score-card history-row${quiet ? " is-quiet" : ""}">
+ ${quiet ? "" : record}
+ <div class="card-foot"><div class="card-names"><span class="card-genre">${escapeHtml(note)}</span><h2 class="card-title">${escapeHtml(title)}</h2></div>${quiet ? `<span class="history-row-quiet">${quiet}</span>` : ""}</div>
  ${openHtml}<div class="history-row-actions">${actionsHtml}</div>
 </article>`;
 }

@@ -1,6 +1,6 @@
-import { requireDb } from "./supabase.js?v=20261231022";
-import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231022";
-import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231022";
+import { requireDb } from "./supabase.js?v=20261231023";
+import { isSameMedal, storedCurrentMedalCode } from "../lib/medals.js?v=20261231023";
+import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231023";
 
 const key = (r) => `${r.song_id || r.master_key || r.id}|${r.chart}`;
 const valid = (r) =>
@@ -127,7 +127,7 @@ export async function listUpdateHistory() {
     return {
       ...row,
       changed_count: changes.length,
-      banner_url: changes.find((change) => change.banner_url)?.banner_url || "",
+      songs: changes.map(({ song_id, banner_url }) => ({ song_id, banner_url })),
       changes: undefined,
     };
   });

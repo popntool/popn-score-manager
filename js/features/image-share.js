@@ -1,31 +1,19 @@
-import { currentUser } from "../api/auth.js?v=20261231022";
-import { fillBannerWall } from "./random-banners.js?v=20261231022";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231022";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231022";
-import { sharePopClassImage } from "../images/psr.js?v=20261231022";
-import { $ } from "../lib/dom.js?v=20261231022";
-import { popClassSelection } from "../lib/rating.js?v=20261231022";
-import { state } from "../state.js?v=20261231022";
+import { currentUser } from "../api/auth.js?v=20261231023";
+import { fillBannerWall } from "./random-banners.js?v=20261231023";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231023";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231023";
+import { sharePopClassImage } from "../images/psr.js?v=20261231023";
+import { $ } from "../lib/dom.js?v=20261231023";
+import { initLevelRange } from "../lib/level-range.js?v=20261231023";
+import { popClassSelection } from "../lib/rating.js?v=20261231023";
+import { state } from "../state.js?v=20261231023";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),
-    start = $("#shareRangeStartSelect"),
-    end = $("#shareRangeEndSelect"),
     levels = [...new Set(state.scores.map((x) => Number(x.level)).filter(Boolean))].sort((a, b) => b - a),
-    current = select.value,
-    currentStart = start?.value,
-    currentEnd = end?.value,
-    options = levels.map((level) => `<option value="${level}">Lv.${level}</option>`).join("");
-  select.innerHTML = options;
-  if (start) start.innerHTML = options;
-  if (end) end.innerHTML = options;
+    current = select.value;
+  select.innerHTML = levels.map((level) => `<option value="${level}">Lv.${level}</option>`).join("");
   if (levels.includes(Number(current))) select.value = current;
-  if (start && levels.includes(Number(currentStart))) start.value = currentStart;
-  if (end && levels.includes(Number(currentEnd))) end.value = currentEnd;
-  if (start && end && !currentStart && !currentEnd && levels.length) {
-    start.value = String(Math.max(...levels));
-    end.value = String(Math.min(...levels));
-  }
 }
 
 export async function runImageShare(button, task) {
@@ -69,9 +57,9 @@ function fillLevelCover() {
   fillBannerWall($("#shareLevelWall"), bannersOf(songsBetween(level, level)));
 }
 function fillRangeCover() {
-  const ends = [Number($("#shareRangeStartSelect").value), Number($("#shareRangeEndSelect").value)],
-    [low, high] = [Math.min(...ends), Math.max(...ends)];
-  $("#shareRangeFigure").textContent = low === high ? low : `${low}–${high}`;
+  const low = Number($("#shareRangeStartSelect").value),
+    high = Number($("#shareRangeEndSelect").value);
+  $("#shareRangeFigure").textContent = low === high ? low : `${low}～${high}`;
   fillBannerWall($("#shareRangeWall"), bannersOf(songsBetween(low, high)));
 }
 function fillShareCovers() {
@@ -84,8 +72,7 @@ function fillShareCovers() {
 
 export function initImageShare() {
   $("#shareLevelSelect").addEventListener("change", fillLevelCover);
-  $("#shareRangeStartSelect").addEventListener("change", fillRangeCover);
-  $("#shareRangeEndSelect").addEventListener("change", fillRangeCover);
+  initLevelRange($("#shareRangeStartSelect"), $("#shareRangeEndSelect"), fillRangeCover);
   $("#imageShareButton").addEventListener("click", async () => {
     if (!(await currentUser())) {
       alert("画像共有を利用するにはログインしてください。");

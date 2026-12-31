@@ -11,9 +11,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231022";
-import { canvasToBlob } from "../lib/canvas.js?v=20261231022";
-import { medalStats } from "../lib/medals.js?v=20261231022";
+} from "./common.js?v=20261231023";
+import { canvasToBlob } from "../lib/canvas.js?v=20261231023";
+import { medalStats } from "../lib/medals.js?v=20261231023";
 
 const LEVEL_W = 72,
   TOTAL_W = 76,
@@ -24,7 +24,7 @@ const LEVEL_W = 72,
 export async function shareMedalDistributionImage(rows, startLevel, endLevel, username) {
   const start = Math.min(Number(startLevel), Number(endLevel)),
     end = Math.max(Number(startLevel), Number(endLevel));
-  if (!Number.isFinite(start) || !Number.isFinite(end)) throw new Error("開始レベルと終了レベルを選択してください。");
+  if (!Number.isFinite(start) || !Number.isFinite(end)) throw new Error("下限と上限のレベルを選択してください。");
   const target = rows.filter((row) => Number(row.level) >= start && Number(row.level) <= end);
   if (!target.length) throw new Error(`Lv.${start}〜${end} の譜面がありません。`);
   const levels = [];
