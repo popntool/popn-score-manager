@@ -1,0 +1,478 @@
+/* Content of the smaller menu screens: account, display settings, image sharing, requests, guide and support. */
+#myPageDialog > form + form {
+  padding-top: 0;
+}
+.default-level-row select {
+  height: 38px;
+  padding: 5px 28px 5px 8px;
+}
+.feedback-card-title {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.feedback-history {
+  display: grid;
+  gap: 7px;
+}
+.feedback-history-card {
+  display: grid;
+  gap: 5px;
+  padding: 9px;
+}
+.feedback-history-card p {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.feedback-history-card small,
+.feedback-history-card time {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+/* Song request: keep every descendant inside the dialog's inner width. */
+#songRequestDialog {
+  box-sizing: border-box;
+  width: min(520px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#songRequestDialog #songRequestForm {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  gap: 12px;
+  padding: 20px;
+}
+#songRequestForm > *,
+#songRequestForm .form-grid > label,
+#songRequestForm .request-levels > label {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+#songRequestForm .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  gap: 10px;
+}
+#songRequestForm :is(input, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#songRequestForm .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+#songRequestForm .dialog-actions > button {
+  min-width: 0;
+}
+.request-levels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 11px;
+}
+.request-levels legend {
+  padding: 0 5px;
+  font-weight: 900;
+}
+.request-levels label {
+  gap: 5px;
+  text-align: center;
+  font-size: 0.76rem;
+}
+.request-levels input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.request-levels .light {
+  color: #1762b8;
+}
+.request-levels .normal {
+  color: #1b8b38;
+}
+.request-levels .hyper {
+  color: #8a7100;
+}
+.request-levels .ex {
+  color: #b50064;
+}
+.banner-request-dialog select,
+.banner-request-dialog input[type="file"] {
+  width: 100%;
+  padding: 7px 9px;
+}
+.banner-request-dialog label small {
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+.banner-request-preview {
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+}
+.banner-request-preview img {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  background: var(--page);
+}
+.image-share-dialog .image-share-shell {
+  display: grid;
+  gap: 10px;
+}
+.image-share-dialog h2,
+.image-share-dialog h3,
+.image-share-dialog p {
+  margin: 0;
+}
+.image-share-section p {
+  font-size: 0.72rem;
+}
+.image-share-section label {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.image-share-section select {
+  width: 100%;
+  padding: 6px 10px;
+  font-weight: 800;
+}
+.image-share-hashtag {
+  padding: 2px 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.image-share-hashtag strong {
+  color: var(--text);
+}
+.image-share-status {
+  min-height: 1.3em;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-align: center;
+}
+.image-share-dialog .main-button[disabled] {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Usage guide. */
+.guide-intro {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.guide-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.guide-map a {
+  display: block;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.guide-map a:active {
+  transform: scale(0.99);
+}
+.guide-sections {
+  display: grid;
+  gap: 12px;
+}
+.guide-sections section {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  scroll-margin-top: 12px;
+}
+.guide-sections h3 {
+  margin: 0 0 9px;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+.guide-sections p,
+.guide-sections li {
+  font-size: 0.89rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.guide-sections p {
+  margin: 8px 0 0;
+}
+.guide-sections ol {
+  padding-left: 1.4em;
+  margin: 8px 0;
+}
+.guide-formula {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--page);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.game-version-row select {
+  padding: 8px 5px;
+}
+
+/* Support page. */
+.support-dialog-content {
+  display: grid;
+  line-height: 1.65;
+}
+.support-dialog-content p {
+  color: var(--text);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.image-share-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: -18px;
+  z-index: 4;
+  min-height: 42px;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) :is(h1, h2) {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+}
+dialog.psm-child-dialog :is(.mypage-section, .image-share-section, .feedback-history, .support-dialog-content) {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+dialog.psm-child-dialog :is(.mypage-section, .image-share-section) {
+  display: grid;
+  gap: 9px;
+}
+dialog.psm-child-dialog :is(.mypage-section h3, .image-share-section h3, .feedback-history h3) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 800;
+}
+dialog.psm-child-dialog :is(.mypage-section h3, .image-share-section h3, .feedback-history h3)::before {
+  content: "";
+  flex: none;
+  display: block;
+  width: 4px;
+  height: 18px;
+  background: var(--blue);
+  border-radius: 3px;
+}
+dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+#myPageDialog > form {
+  margin: 0;
+  padding: 0;
+}
+#myPageDialog .mypage-section {
+  grid-template-columns: minmax(0, 1fr);
+}
+#myPageDialog .mypage-section label:not(.check-row) {
+  display: grid;
+  gap: 5px;
+}
+#myPageDialog .mypage-section input {
+  width: 100%;
+  padding: 7px 11px;
+  font-weight: 800;
+}
+#myPageDialog .account-logout-section {
+  border-bottom: 0;
+}
+#myPageDialog #logoutButton {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 800;
+}
+#imageShareDialog .image-share-section label {
+  display: grid;
+  gap: 5px;
+}
+#displaySettingsDialog .display-settings-content {
+  display: grid;
+  gap: 0;
+  padding: 0;
+}
+#displaySettingsDialog .setting-row {
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  min-height: 62px;
+  margin: 0;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#displaySettingsDialog .setting-row > span {
+  min-width: 0;
+  flex: 1;
+}
+#displaySettingsDialog .setting-row > span > strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+#displaySettingsDialog .setting-row > span > small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+#displaySettingsDialog .setting-row select {
+  width: min(205px, 45%);
+  max-width: 45%;
+  min-width: 0;
+  min-height: 40px;
+}
+#bannerRequestDialog form,
+#feedbackDialog form {
+  display: grid;
+  gap: 12px;
+}
+#bannerRequestDialog form > label,
+#feedbackDialog form > label {
+  display: grid;
+  gap: 6px;
+}
+#supportDialog .support-dialog-content {
+  gap: 12px;
+}
+#supportDialog .support-dialog-content p {
+  margin: 0;
+}
+#supportDialog .support-ofuse-link {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+#supportDialog .support-ofuse-link:hover {
+  filter: brightness(1.08);
+}
+#supportDialog .support-ofuse-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 540px) {
+  #myPageDialog #usernameForm .mypage-section {
+    grid-template-columns: minmax(0, 1fr) 172px;
+    column-gap: 12px;
+    align-items: end;
+  }
+  #myPageDialog #usernameForm .mypage-section :is(h3, .error) {
+    grid-column: 1/-1;
+  }
+  #myPageDialog #passwordForm .mypage-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  #myPageDialog #passwordForm .mypage-section :is(h3, .error) {
+    grid-column: 1/-1;
+  }
+  #myPageDialog #passwordForm .mypage-section .main-button {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  #songRequestDialog #songRequestForm {
+    padding: 16px;
+    gap: 11px;
+  }
+  #songRequestForm .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #songRequestForm .request-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #songRequestForm .dialog-actions > button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .guide-sections section {
+    padding: 13px;
+  }
+}

@@ -1,0 +1,367 @@
+/* Dialog shell and menu. This file owns the frame, header, shared controls and spacing of every menu screen;
+   content that belongs to one screen is styled in that screen's file. */
+.score-list,
+.user-list {
+  display: grid;
+  gap: 7px;
+}
+dialog {
+  width: min(520px, calc(100% - 24px));
+  padding: 0;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(12, 25, 57, 0.22);
+}
+dialog form {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+}
+dialog label {
+  display: grid;
+  gap: 5px;
+  font-weight: 800;
+}
+.dialog-close {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  z-index: 2;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(31, 53, 112, 0.06);
+}
+.dialog-actions {
+  justify-content: flex-end;
+}
+.menu-section-title {
+  padding: 4px 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  border-bottom: 1px solid var(--line);
+  border-color: var(--line);
+  letter-spacing: 0.07em;
+}
+.menu-dialog,
+.menu-modal,
+.menu-modal > * {
+  max-width: 100%;
+}
+.menu-modal .setting-row {
+  min-width: 0;
+  padding: 12px 14px;
+  transition:
+    background-color 0.16s,
+    transform 0.16s;
+}
+.menu-modal .setting-row > span {
+  min-width: 0;
+}
+.menu-modal .setting-row small {
+  overflow-wrap: anywhere;
+}
+#noticeMessage {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+body > .psm-floating-medal-picker > .compact-medal-option img,
+body > .psm-floating-medal-picker > .compact-medal-option .compact-medal-empty {
+  display: block;
+  width: 28px;
+  height: 28px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.admin-master-filters select,
+.default-level-row select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 13px) 50%,
+    calc(100% - 8px) 50%;
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+  padding-right: 25px;
+}
+.dialog-back {
+  justify-self: end;
+  place-items: center;
+}
+.menu-modal .setting-row:active {
+  transform: scale(0.995);
+}
+dialog::backdrop {
+  background: rgba(14, 25, 52, 0.52);
+  backdrop-filter: blur(5px);
+}
+#usersPanel .search,
+#usersPanel .search input,
+#usersPanel .list-sort-controls select,
+#manualDialog input:not([type="hidden"]),
+#manualDialog .manual-popclass,
+#manualDialog .rank-badge,
+#manualDialog .medal-picker-button,
+#imageShareDialog select {
+  background-color: var(--field-fill) !important;
+  color: var(--text);
+}
+#menuDialog .setting-row {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Menu: two-column tiles at every width. */
+#menuDialog .menu-tile-group {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+#menuDialog .menu-tile-group + .menu-tile-group {
+  margin-top: 22px;
+}
+#menuDialog .menu-tile-group > .menu-section-title {
+  margin: 0;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+#menuDialog .menu-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#menuDialog .menu-tile {
+  min-width: 0;
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+#menuDialog .menu-tile:is(:hover, :focus-visible) {
+  border-color: var(--focus);
+  background: var(--surface);
+}
+#menuDialog .menu-tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+#menuDialog .menu-tile-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  color: var(--navy);
+}
+#menuDialog .menu-icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#menuDialog .menu-tile-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  overflow: visible;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
+}
+#menuDialog .menu-tile strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#menuDialog #adminMenuMount:not(:empty) {
+  display: grid;
+  gap: 8px;
+}
+#menuDialog #adminMenuMount .menu-section-title {
+  margin: 3px 2px 0;
+}
+#menuDialog .menu-version-footer {
+  margin: 18px 2px 2px;
+  padding: 0;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+dialog.psm-child-dialog {
+  box-sizing: border-box;
+  width: min(570px, calc(100% - 18px));
+  max-width: calc(100% - 18px);
+  height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* Forms placed directly inside a dialog do not add a second inset. */
+dialog.psm-child-dialog > form,
+dialog.psm-child-dialog > .image-share-shell {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menu and child screens share one scroll container, header geometry and title. */
+#menuDialog .menu-modal {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+#menuDialog .menu-scroll-body {
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow: visible;
+}
+dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) :is(.dialog-back, .dialog-close) {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 36px;
+  width: auto;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: none;
+  line-height: 1.2;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+dialog.psm-child-dialog .menu-fixed-header .dialog-close {
+  width: 36px;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+/* Shared fields and actions. */
+dialog.psm-child-dialog label:not(.check-row) {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+dialog.psm-child-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text);
+  font-size: 1rem;
+}
+dialog.psm-child-dialog :is(.main-button, .sub-button) {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+dialog.psm-child-dialog .main-button {
+  background: var(--navy);
+  color: #fff;
+}
+dialog.psm-child-dialog .sub-button {
+  background: var(--surface-2);
+  color: var(--text);
+}
+dialog.psm-child-dialog .error:empty {
+  display: none;
+}
+dialog.psm-child-dialog .check-row {
+  min-width: 0;
+  line-height: 1.45;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  dialog .dialog-close:focus,
+  dialog .dialog-back:focus,
+  .menu-modal .dialog-close:focus,
+  .menu-modal .dialog-back:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs button,
+  .menu-modal .setting-row {
+    transition: none;
+  }
+  #menuDialog .menu-tile {
+    transition: none;
+  }
+}
