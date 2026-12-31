@@ -1,5 +1,5 @@
 // Random song banners for the loading screen, the top of the menu and the headers of its screens.
-import { state } from "../state.js?v=20261231027";
+import { state } from "../state.js?v=20261231028";
 
 const STORAGE_KEY = "psm-loading-banners";
 const FETCH_COUNT = 16;

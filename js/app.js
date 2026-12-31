@@ -1,35 +1,36 @@
-import { onAuthChange } from "./api/auth.js?v=20261231027";
-import { initAdminCorrections } from "./features/admin/corrections.js?v=20261231027";
-import { initAdminEditor } from "./features/admin/editor.js?v=20261231027";
-import { initAdmin } from "./features/admin/index.js?v=20261231027";
-import { initAdminTools } from "./features/admin/tools.js?v=20261231027";
-import { initAuthGate } from "./features/auth-gate.js?v=20261231027";
-import { initAverageScores } from "./features/average-scores.js?v=20261231027";
-import { initBackNavigation } from "./features/back-navigation.js?v=20261231027";
-import { initDialogs } from "./features/dialogs.js?v=20261231027";
-import { initFilterPickers } from "./features/filter-pickers.js?v=20261231027";
-import { initGuide } from "./features/guide.js?v=20261231027";
-import { initHeaderSearch } from "./features/header-search.js?v=20261231027";
-import { initImageShare } from "./features/image-share.js?v=20261231027";
-import { initMyPage } from "./features/my-page.js?v=20261231027";
-import { initClassHistory } from "./features/class-history.js?v=20261231027";
-import { initRequests } from "./features/requests.js?v=20261231027";
-import { initRivals } from "./features/rivals.js?v=20261231027";
-import { initScoreEditor } from "./features/score-editor.js?v=20261231027";
-import { initScoreFilters } from "./features/score-filters.js?v=20261231027";
-import { prepareNextLoadingBanners } from "./features/random-banners.js?v=20261231027";
-import { initMedalBar, initClassTabs } from "./features/score-list.js?v=20261231027";
-import { initSettings } from "./features/settings.js?v=20261231027";
-import { initSongDetail } from "./features/song-detail.js?v=20261231027";
-import { initSyncGuide } from "./features/sync-guide.js?v=20261231027";
-import { importHash } from "./features/sync-import.js?v=20261231027";
-import { initSyncResults } from "./features/sync-results.js?v=20261231027";
-import { initTabs } from "./features/tabs.js?v=20261231027";
-import { initUpdateHistory } from "./features/update-history.js?v=20261231027";
-import { initUsers } from "./features/users.js?v=20261231027";
-import { initViewState } from "./features/view-state.js?v=20261231027";
-import { initVisibility } from "./features/visibility.js?v=20261231027";
-import { initSession, refreshAuth } from "./session.js?v=20261231027";
+import { onAuthChange } from "./api/auth.js?v=20261231028";
+import { initAdminCorrections } from "./features/admin/corrections.js?v=20261231028";
+import { initAdminEditor } from "./features/admin/editor.js?v=20261231028";
+import { initAdmin } from "./features/admin/index.js?v=20261231028";
+import { initAdminTools } from "./features/admin/tools.js?v=20261231028";
+import { initAuthGate } from "./features/auth-gate.js?v=20261231028";
+import { initAverageScores } from "./features/average-scores.js?v=20261231028";
+import { initBackNavigation } from "./features/back-navigation.js?v=20261231028";
+import { initDialogs } from "./features/dialogs.js?v=20261231028";
+import { initFilterPickers } from "./features/filter-pickers.js?v=20261231028";
+import { initGuide } from "./features/guide.js?v=20261231028";
+import { initHeaderSearch } from "./features/header-search.js?v=20261231028";
+import { initImageShare } from "./features/image-share.js?v=20261231028";
+import { initMyPage } from "./features/my-page.js?v=20261231028";
+import { initClassHistory } from "./features/class-history.js?v=20261231028";
+import { initPolicy } from "./features/policy.js?v=20261231028";
+import { initRequests } from "./features/requests.js?v=20261231028";
+import { initRivals } from "./features/rivals.js?v=20261231028";
+import { initScoreEditor } from "./features/score-editor.js?v=20261231028";
+import { initScoreFilters } from "./features/score-filters.js?v=20261231028";
+import { prepareNextLoadingBanners } from "./features/random-banners.js?v=20261231028";
+import { initMedalBar, initClassTabs } from "./features/score-list.js?v=20261231028";
+import { initSettings } from "./features/settings.js?v=20261231028";
+import { initSongDetail } from "./features/song-detail.js?v=20261231028";
+import { initSyncGuide } from "./features/sync-guide.js?v=20261231028";
+import { importHash } from "./features/sync-import.js?v=20261231028";
+import { initSyncResults } from "./features/sync-results.js?v=20261231028";
+import { initTabs } from "./features/tabs.js?v=20261231028";
+import { initUpdateHistory } from "./features/update-history.js?v=20261231028";
+import { initUsers } from "./features/users.js?v=20261231028";
+import { initViewState } from "./features/view-state.js?v=20261231028";
+import { initVisibility } from "./features/visibility.js?v=20261231028";
+import { initSession, refreshAuth } from "./session.js?v=20261231028";
 
 for (const init of [
   initSession,
@@ -52,6 +53,7 @@ for (const init of [
   initUpdateHistory,
   initClassHistory,
   initGuide,
+  initPolicy,
   initFilterPickers,
   initMyPage,
   initAdmin,

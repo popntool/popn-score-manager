@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20261231027";
+import { currentUser } from "../api/auth.js?v=20261231028";
 import {
   compareClassSnapshot,
   deleteClassSnapshot,
   listClassSnapshots,
   saveClassSnapshot,
-} from "../api/class-history.js?v=20261231027";
-import { askConfirm } from "./dialogs.js?v=20261231027";
-import { runImageShare } from "./image-share.js?v=20261231027";
+} from "../api/class-history.js?v=20261231028";
+import { askConfirm } from "./dialogs.js?v=20261231028";
+import { runImageShare } from "./image-share.js?v=20261231028";
 import {
   bannerHtml,
   cardFoot,
@@ -16,13 +16,13 @@ import {
   isUnplayed,
   medalHtml,
   rankHtml,
-} from "./song-card.js?v=20261231027";
-import { sharePopClassImage } from "../images/class-targets.js?v=20261231027";
-import { withCurrentBanners } from "../lib/banners.js?v=20261231027";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231027";
-import { formatDateTime } from "../lib/format.js?v=20261231027";
-import { songPopClass } from "../lib/rating.js?v=20261231027";
-import { state } from "../state.js?v=20261231027";
+} from "./song-card.js?v=20261231028";
+import { sharePopClassImage } from "../images/class-targets.js?v=20261231028";
+import { withCurrentBanners } from "../lib/banners.js?v=20261231028";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231028";
+import { formatDateTime } from "../lib/format.js?v=20261231028";
+import { songPopClass } from "../lib/rating.js?v=20261231028";
+import { state } from "../state.js?v=20261231028";
 
 let classHistoryRows = [];
 const signed = (value, text) => (value > 0 ? `+${text}` : text);

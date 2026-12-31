@@ -325,6 +325,18 @@ dialog input::file-selector-button {
   padding-left: 1.4em;
   margin: 8px 0;
 }
+.policy-sections ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.3em;
+}
+.policy-sections a {
+  color: var(--focus);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .guide-formula {
   margin: 12px 0;
   padding: 12px;

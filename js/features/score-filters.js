@@ -1,12 +1,12 @@
-import { setSearchOpen } from "./header-search.js?v=20261231027";
-import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231027";
-import { storedSyncRow } from "./sync-results.js?v=20261231027";
-import { $, debounce, escapeHtml } from "../lib/dom.js?v=20261231027";
-import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231027";
-import { rankFromScore } from "../lib/rating.js?v=20261231027";
-import { createMatcher, songSearchText } from "../lib/search-text.js?v=20261231027";
-import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231027";
-import { state } from "../state.js?v=20261231027";
+import { setSearchOpen } from "./header-search.js?v=20261231028";
+import { DEFAULT_SCORE_SORT_ORDER, renderPopClass, renderScores, renderStats } from "./score-list.js?v=20261231028";
+import { storedSyncRow } from "./sync-results.js?v=20261231028";
+import { $, debounce, escapeHtml } from "../lib/dom.js?v=20261231028";
+import { canonicalMedalCode, currentMedalCode, isCoolPerfect } from "../lib/medals.js?v=20261231028";
+import { rankFromScore } from "../lib/rating.js?v=20261231028";
+import { createMatcher, songSearchText } from "../lib/search-text.js?v=20261231028";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231028";
+import { state } from "../state.js?v=20261231028";
 
 export function populateVersionFilter() {
   const select = $("#versionFilter"),

@@ -254,6 +254,34 @@ html[data-theme="dark"] .site-intro-image.is-light {
   font-size: 0.8rem;
   line-height: 1.7;
 }
+/* Terms of use and privacy policy, for guests. */
+.policy-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.policy-links .policy-link {
+  min-height: 44px;
+}
+.auth-policy-notice {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.auth-policy-notice[hidden] {
+  display: none;
+}
 .site-intro-more {
   margin-top: 48px;
 }
