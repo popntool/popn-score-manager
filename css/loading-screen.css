@@ -5,7 +5,8 @@
   z-index: 2147483646;
   display: grid;
   place-items: center;
-  padding: calc(22px + env(safe-area-inset-top, 0px)) 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  /* No safe-area insets here: Safari reports only the bottom one, which moved the logo off the centre. */
+  padding: 22px 20px;
   overflow: hidden;
   background: var(--page);
   color: var(--text);
@@ -137,9 +138,24 @@
     opacity: 0.25;
   }
 }
-/* The bar keeps showing that work is going on; only the large movement stops. */
+@keyframes psm-banner-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+/* With motion reduced on the device the rows stand still, centred, and the banners glow in turn instead. */
 @media (prefers-reduced-motion: reduce) {
+  .psm-loading-wall {
+    justify-content: center;
+  }
   .psm-loading-row {
     animation: none;
+  }
+  .psm-loading-row img {
+    animation: psm-banner-glow 3.6s ease-in-out var(--glow-delay, 0s) infinite;
   }
 }

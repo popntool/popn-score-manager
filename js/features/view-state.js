@@ -1,12 +1,12 @@
 // Keeps the open tab, search conditions and page across reloads of the same browser
 // tab. sessionStorage is deliberate: a newly opened tab starts from the user's
 // default level instead of conditions left over from another day.
-import { setFilterPicker } from "./filter-pickers.js?v=20261231030";
-import { refreshScoreSortLabels } from "./score-filters.js?v=20261231030";
-import { activeTab } from "./tabs.js?v=20261231030";
-import { refreshUserSortLabels } from "./users.js?v=20261231030";
-import { $ } from "../lib/dom.js?v=20261231030";
-import { state } from "../state.js?v=20261231030";
+import { setFilterPicker } from "./filter-pickers.js?v=20270101001";
+import { refreshScoreSortLabels } from "./score-filters.js?v=20270101001";
+import { activeTab } from "./tabs.js?v=20270101001";
+import { refreshUserSortLabels } from "./users.js?v=20270101001";
+import { $ } from "../lib/dom.js?v=20270101001";
+import { state } from "../state.js?v=20270101001";
 
 const KEY = "psm-view-state";
 const TEXTS = ["#searchInput", "#userSearchInput"];
