@@ -1,7 +1,7 @@
-import { CHART_LABELS } from "../lib/charts.js?v=20261231017";
-import { escapeHtml } from "../lib/dom.js?v=20261231017";
-import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231017";
-import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231017";
+import { CHART_LABELS } from "../lib/charts.js?v=20261231018";
+import { escapeHtml } from "../lib/dom.js?v=20261231018";
+import { COOL_PERFECT, currentMedalCode, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231018";
+import { rankFromScore, rankImageUrl, rankProgress, songPopClass } from "../lib/rating.js?v=20261231018";
 
 const codeOf = (code) => String(code || "none").toLowerCase();
 const historyRecord = (row) => ({ score: Number(row.score) || 0, code: codeOf(row.medal_code) });

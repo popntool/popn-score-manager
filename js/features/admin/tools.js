@@ -1,12 +1,12 @@
-import { clearMyRegisteredScores } from "../../api/admin.js?v=20261231017";
-import { downloadSongMaster, importSongMaster } from "../../api/songs.js?v=20261231017";
-import { invalidateUserCache } from "../../api/users.js?v=20261231017";
-import { syncWikiDifficultyRange } from "../../api/wiki-sync.js?v=20261231017";
-import { currentAdminTab, renderAdmin } from "./list.js?v=20261231017";
-import { askConfirm } from "../dialogs.js?v=20261231017";
-import { $, writeClipboard } from "../../lib/dom.js?v=20261231017";
-import { refreshAuth } from "../../session.js?v=20261231017";
-import { state } from "../../state.js?v=20261231017";
+import { clearMyRegisteredScores } from "../../api/admin.js?v=20261231018";
+import { downloadSongMaster, importSongMaster } from "../../api/songs.js?v=20261231018";
+import { invalidateUserCache } from "../../api/users.js?v=20261231018";
+import { syncWikiDifficultyRange } from "../../api/wiki-sync.js?v=20261231018";
+import { currentAdminTab, renderAdmin } from "./list.js?v=20261231018";
+import { askConfirm } from "../dialogs.js?v=20261231018";
+import { $, writeClipboard } from "../../lib/dom.js?v=20261231018";
+import { refreshAuth } from "../../session.js?v=20261231018";
+import { state } from "../../state.js?v=20261231018";
 
 async function copyMasterExtractor() {
   const response = await fetch("./tools/popn-master-extractor.txt", { cache: "no-store" });

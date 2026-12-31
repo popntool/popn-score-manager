@@ -1,9 +1,9 @@
-import { currentUser } from "../api/auth.js?v=20261231017";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231017";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231017";
-import { sharePopClassImage } from "../images/psr.js?v=20261231017";
-import { $ } from "../lib/dom.js?v=20261231017";
-import { state } from "../state.js?v=20261231017";
+import { currentUser } from "../api/auth.js?v=20261231018";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231018";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231018";
+import { sharePopClassImage } from "../images/psr.js?v=20261231018";
+import { $ } from "../lib/dom.js?v=20261231018";
+import { state } from "../state.js?v=20261231018";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),

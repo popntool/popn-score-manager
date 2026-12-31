@@ -1,20 +1,20 @@
-import { isAdmin, loadVersions } from "./api/admin.js?v=20261231017";
-import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231017";
-import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231017";
-import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231017";
-import { loadRivals } from "./api/rivals.js?v=20261231017";
-import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231017";
-import { isConfigured } from "./api/supabase.js?v=20261231017";
-import { invalidateUserCache } from "./api/users.js?v=20261231017";
-import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231017";
-import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231017";
-import { renderSiteIntro } from "./features/site-intro.js?v=20261231017";
-import { setTheme } from "./features/settings.js?v=20261231017";
-import { activeTab } from "./features/tabs.js?v=20261231017";
-import { refreshUsers } from "./features/users.js?v=20261231017";
-import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231017";
-import { $, escapeHtml } from "./lib/dom.js?v=20261231017";
-import { state } from "./state.js?v=20261231017";
+import { isAdmin, loadVersions } from "./api/admin.js?v=20261231018";
+import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231018";
+import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231018";
+import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231018";
+import { loadRivals } from "./api/rivals.js?v=20261231018";
+import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231018";
+import { isConfigured } from "./api/supabase.js?v=20261231018";
+import { invalidateUserCache } from "./api/users.js?v=20261231018";
+import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231018";
+import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231018";
+import { renderSiteIntro } from "./features/site-intro.js?v=20261231018";
+import { setTheme } from "./features/settings.js?v=20261231018";
+import { activeTab } from "./features/tabs.js?v=20261231018";
+import { refreshUsers } from "./features/users.js?v=20261231018";
+import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231018";
+import { $, escapeHtml } from "./lib/dom.js?v=20261231018";
+import { state } from "./state.js?v=20261231018";
 
 let preferenceUserId = null,
   scoreLoadKey = "",
@@ -43,15 +43,6 @@ export async function refreshGameVersions(force = false) {
     if (state.selectedGameVersion.sync_path)
       link.href = `https://p.eagate.573.jp${state.selectedGameVersion.sync_path}playdata/mu_top.html?page=0&version=-1&bemani=0&category=0&keyword=&sort=music&sort_type=up`;
   }
-}
-
-function setScoreLoading(loading) {
-  const panel = $("#scoresPanel"),
-    loader = $("#scoreLoading"),
-    overview = $("#scoreOverview");
-  panel?.classList.toggle("is-score-loading", loading);
-  if (loader) loader.hidden = !loading;
-  if (overview && loading) overview.hidden = true;
 }
 
 async function performRefreshAuth(resetPage = true) {
@@ -86,7 +77,6 @@ async function performRefreshAuth(resetPage = true) {
     state.scores = [];
     scoreLoadKey = "";
     state.scoreDataDirty = true;
-    setScoreLoading(false);
     $("#scoreOverview").hidden = true;
     return;
   }
@@ -100,60 +90,55 @@ async function performRefreshAuth(resetPage = true) {
     state.rivals = await rivalsTask;
     rivalsLoadedUserId = user.id;
   }
+  $("#logoutButton").hidden = false;
+  let profile;
+  try {
+    profile = await profileTask;
+  } catch (error) {
+    if (await discardRejectedSession()) return performRefreshAuth(resetPage);
+    throw error;
+  }
+  $("#playerName").textContent = String(profile?.username || user.user_metadata?.username || "PLAYER");
+  state.officialPopnClass = profile?.official_popn_class == null ? null : Number(profile.official_popn_class);
+  $("#officialPopnClass").textContent = Number.isFinite(state.officialPopnClass)
+    ? state.officialPopnClass.toFixed(2)
+    : "－";
+  if (preferenceUserId !== user.id) {
+    setTheme(profile.theme);
+    const level = profile.default_level == null ? "ALL" : String(profile.default_level);
+    $("#defaultLevelFilter").value = level;
+    $("#levelFilter").value = level;
+    preferenceUserId = user.id;
+  }
+  if (adminTask) {
+    state.isAdmin = await adminTask;
+    adminCheckedUserId = user.id;
+  }
+  document.querySelectorAll(".admin-only").forEach((x) => (x.hidden = !state.isAdmin));
+  const nextScoreKey = `${user.id}|${state.selectedGameVersion?.id || ""}`;
+  if (isConfigured && (state.scoreDataDirty || scoreLoadKey !== nextScoreKey || !state.scores.length)) {
+    window.psmLoading?.status("曲データを読み込んでいます", 58);
+    state.scores = await loadScoreCatalogCached(user.id, state.selectedGameVersion, revisionTask);
+    // Only the user list reads this summary, so the score list does not wait for it.
+    saveMyPsrSummary(state.scores, state.selectedGameVersion)
+      .catch((error) => console.error(error))
+      .finally(invalidateUserCache);
+    scoreLoadKey = nextScoreKey;
+    state.scoreDataDirty = false;
+  } else if (!isConfigured) {
+    state.scores = [];
+    scoreLoadKey = "";
+  }
+  // Everything is loaded: show the app now, with its numbers, never half-filled.
   document.body.classList.remove("auth-pending", "auth-guest", "auth-user");
   document.body.classList.add("auth-user");
-  $("#logoutButton").hidden = false;
-  const showLoading = !state.scores.length;
-  try {
-    if (showLoading) setScoreLoading(true);
-    let profile;
-    try {
-      profile = await profileTask;
-    } catch (error) {
-      if (await discardRejectedSession()) return performRefreshAuth(resetPage);
-      throw error;
-    }
-    $("#playerName").textContent = String(profile?.username || user.user_metadata?.username || "PLAYER");
-    state.officialPopnClass = profile?.official_popn_class == null ? null : Number(profile.official_popn_class);
-    $("#officialPopnClass").textContent = Number.isFinite(state.officialPopnClass)
-      ? state.officialPopnClass.toFixed(2)
-      : "－";
-    if (preferenceUserId !== user.id) {
-      setTheme(profile.theme);
-      const level = profile.default_level == null ? "ALL" : String(profile.default_level);
-      $("#defaultLevelFilter").value = level;
-      $("#levelFilter").value = level;
-      preferenceUserId = user.id;
-    }
-    if (adminTask) {
-      state.isAdmin = await adminTask;
-      adminCheckedUserId = user.id;
-    }
-    document.querySelectorAll(".admin-only").forEach((x) => (x.hidden = !state.isAdmin));
-    const nextScoreKey = `${user.id}|${state.selectedGameVersion?.id || ""}`;
-    if (isConfigured && (state.scoreDataDirty || scoreLoadKey !== nextScoreKey || !state.scores.length)) {
-      window.psmLoading?.status("曲データを読み込んでいます", 58);
-      state.scores = await loadScoreCatalogCached(user.id, state.selectedGameVersion, revisionTask);
-      // Only the user list reads this summary, so the score list does not wait for it.
-      saveMyPsrSummary(state.scores, state.selectedGameVersion)
-        .catch((error) => console.error(error))
-        .finally(invalidateUserCache);
-      scoreLoadKey = nextScoreKey;
-      state.scoreDataDirty = false;
-    } else if (!isConfigured) {
-      state.scores = [];
-      scoreLoadKey = "";
-    }
-    populateVersionFilter();
-    if (state.isAdmin) populateAdminMasterFilters().catch((error) => console.error(error));
-    // Only the first load of the page restores; later refreshes find nothing to restore.
-    const restored = restoreViewState();
-    applyFilters(restored ? false : resetPage);
-    if (activeTab() === "scores") $("#scoreOverview").hidden = false;
-    if (restored) openRestoredTab(restored.tab);
-  } finally {
-    if (showLoading) setScoreLoading(false);
-  }
+  populateVersionFilter();
+  if (state.isAdmin) populateAdminMasterFilters().catch((error) => console.error(error));
+  // Only the first load of the page restores; later refreshes find nothing to restore.
+  const restored = restoreViewState();
+  applyFilters(restored ? false : resetPage);
+  if (activeTab() === "scores") $("#scoreOverview").hidden = false;
+  if (restored) openRestoredTab(restored.tab);
   // Confirm once per user, after the screen is ready, that the server still accepts the session.
   if (sessionCheckedUserId !== user.id) {
     sessionCheckedUserId = user.id;
