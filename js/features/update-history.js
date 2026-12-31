@@ -1,20 +1,20 @@
-import { currentUser } from "../api/auth.js?v=20261231017";
+import { currentUser } from "../api/auth.js?v=20261231018";
 import {
   currentChanges,
   deleteUpdateHistory,
   getUpdateHistory,
   listUpdateHistory,
   saveUpdateHistory,
-} from "../api/update-history.js?v=20261231017";
+} from "../api/update-history.js?v=20261231018";
 import {
   HISTORY_IMAGE_PAGE_SIZE,
   downloadHistoryImage,
   renderUpdateHistoryImage,
   shareHistoryImage,
-} from "../images/update-history.js?v=20261231017";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231017";
-import { formatDateTime } from "../lib/format.js?v=20261231017";
-import { state } from "../state.js?v=20261231017";
+} from "../images/update-history.js?v=20261231018";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231018";
+import { formatDateTime } from "../lib/format.js?v=20261231018";
+import { state } from "../state.js?v=20261231018";
 
 // The list and the PNG preview are separate dialogs. Only a saved snapshot is shown in the preview.
 let updateHistoryRows = [],

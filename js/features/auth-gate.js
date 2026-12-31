@@ -1,7 +1,7 @@
-import { login, logout, register } from "../api/auth.js?v=20261231017";
-import { invalidateUserCache } from "../api/users.js?v=20261231017";
-import { $ } from "../lib/dom.js?v=20261231017";
-import { refreshAuth } from "../session.js?v=20261231017";
+import { login, logout, register } from "../api/auth.js?v=20261231018";
+import { invalidateUserCache } from "../api/users.js?v=20261231018";
+import { $ } from "../lib/dom.js?v=20261231018";
+import { refreshAuth } from "../session.js?v=20261231018";
 
 let authMode = "login";
 function setAuthMode(mode) {
@@ -54,6 +54,8 @@ export function initAuthGate() {
       }
       formElement.reset();
       setAuthMode("login");
+      // The app replaces this form once the scores are loaded.
+      submit.textContent = "スコアを読み込んでいます…";
       await refreshAuth();
       // The introduction can leave the page scrolled down.
       window.scrollTo(0, 0);
@@ -61,6 +63,7 @@ export function initAuthGate() {
       $("#authGateError").textContent = error.message || error;
     } finally {
       submit.disabled = false;
+      submit.textContent = authMode === "login" ? "ログイン" : "新規登録";
     }
   });
   $("#logoutButton").addEventListener("click", async () => {

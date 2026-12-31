@@ -19,9 +19,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231017";
-import { CHART_COLORS, compareCharts } from "../lib/charts.js?v=20261231017";
-import { clearCounts, clearGroups, medalStats } from "../lib/medals.js?v=20261231017";
+} from "./common.js?v=20261231018";
+import { CHART_COLORS, compareCharts } from "../lib/charts.js?v=20261231018";
+import { clearCounts, clearGroups, medalStats } from "../lib/medals.js?v=20261231018";
 
 const COLUMNS = 4,
   LABEL_W = 64,

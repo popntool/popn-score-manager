@@ -11,11 +11,6 @@
   color: var(--text);
   text-align: center;
 }
-/* A quick start never shows it. */
-#psmStartupLoading.psm-loading-pending {
-  visibility: hidden;
-  pointer-events: none;
-}
 .psm-loading-wall {
   position: absolute;
   inset: 0;
