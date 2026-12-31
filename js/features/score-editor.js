@@ -1,9 +1,9 @@
-import { currentUser } from "../api/auth.js?v=20261231028";
-import { saveScore } from "../api/scores.js?v=20261231028";
-import { invalidateUserCache } from "../api/users.js?v=20261231028";
-import { applyFilters } from "./score-filters.js?v=20261231028";
-import { gaugeHtml, isUnplayed, medalHtml, rankHtml, songHero } from "./song-card.js?v=20261231028";
-import { $ } from "../lib/dom.js?v=20261231028";
+import { currentUser } from "../api/auth.js?v=20261231029";
+import { saveScore } from "../api/scores.js?v=20261231029";
+import { invalidateUserCache } from "../api/users.js?v=20261231029";
+import { applyFilters } from "./score-filters.js?v=20261231029";
+import { gaugeHtml, isUnplayed, medalHtml, rankHtml, songHero } from "./song-card.js?v=20261231029";
+import { $ } from "../lib/dom.js?v=20261231029";
 import {
   MEDALS,
   clearStatusFromMedal,
@@ -12,10 +12,10 @@ import {
   isCoolPerfect,
   medalFromClearStatus,
   medalInfo,
-} from "../lib/medals.js?v=20261231028";
-import { rankFromScore, songPopClass } from "../lib/rating.js?v=20261231028";
-import { refreshAuth } from "../session.js?v=20261231028";
-import { state } from "../state.js?v=20261231028";
+} from "../lib/medals.js?v=20261231029";
+import { rankFromScore, songPopClass } from "../lib/rating.js?v=20261231029";
+import { refreshAuth } from "../session.js?v=20261231029";
+import { state } from "../state.js?v=20261231029";
 
 const MAX_SCORE = 100000;
 const KINDS = {
