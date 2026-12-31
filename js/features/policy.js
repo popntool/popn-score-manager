@@ -1,7 +1,7 @@
 // Terms of use and privacy policy. Opened from the menu, and by guests from the introduction and the registration form.
-import { bindDialog } from "./dialogs.js?v=20270101001";
-import { $ } from "../lib/dom.js?v=20270101001";
-import { CURRENT_VERSION } from "../version-check.js?v=20270101001";
+import { bindDialog } from "./dialogs.js?v=20270101002";
+import { $ } from "../lib/dom.js?v=20270101002";
+import { CURRENT_VERSION } from "../version-check.js?v=20270101002";
 
 let loading;
 function loadPolicyDialogs() {

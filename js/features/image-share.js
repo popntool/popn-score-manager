@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20270101001";
-import { fillBannerWall } from "./random-banners.js?v=20270101001";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20270101001";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20270101001";
-import { sharePopClassImage } from "../images/class-targets.js?v=20270101001";
-import { $ } from "../lib/dom.js?v=20270101001";
-import { initLevelRange } from "../lib/level-range.js?v=20270101001";
-import { popClassSelection } from "../lib/rating.js?v=20270101001";
-import { state } from "../state.js?v=20270101001";
+import { currentUser } from "../api/auth.js?v=20270101002";
+import { fillBannerWall } from "./random-banners.js?v=20270101002";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20270101002";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20270101002";
+import { sharePopClassImage } from "../images/class-targets.js?v=20270101002";
+import { $ } from "../lib/dom.js?v=20270101002";
+import { initLevelRange } from "../lib/level-range.js?v=20270101002";
+import { popClassSelection } from "../lib/rating.js?v=20270101002";
+import { state } from "../state.js?v=20270101002";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),

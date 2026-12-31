@@ -1,10 +1,10 @@
 // Account deletion, opened from the account page.
-import { deleteMyAccount, forgetSession } from "../api/auth.js?v=20270101001";
-import { deleteUserCache } from "../api/catalog-cache.js?v=20270101001";
-import { invalidateUserCache } from "../api/users.js?v=20270101001";
-import { $ } from "../lib/dom.js?v=20270101001";
-import { refreshAuth } from "../session.js?v=20270101001";
-import { state } from "../state.js?v=20270101001";
+import { deleteMyAccount, forgetSession } from "../api/auth.js?v=20270101002";
+import { deleteUserCache } from "../api/catalog-cache.js?v=20270101002";
+import { invalidateUserCache } from "../api/users.js?v=20270101002";
+import { $ } from "../lib/dom.js?v=20270101002";
+import { refreshAuth } from "../session.js?v=20270101002";
+import { state } from "../state.js?v=20270101002";
 
 export function initDeleteAccount() {
   const dialog = $("#deleteAccountDialog"),

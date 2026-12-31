@@ -1,10 +1,10 @@
-import { loadVersions, saveSong, saveVersion, uploadSongBanner } from "../../api/admin.js?v=20270101001";
-import { invalidateUserCache } from "../../api/users.js?v=20270101001";
-import { currentAdminTab, renderAdmin } from "./list.js?v=20270101001";
-import { CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20270101001";
-import { $, escapeHtml } from "../../lib/dom.js?v=20270101001";
-import { refreshGameVersions } from "../../session.js?v=20270101001";
-import { state } from "../../state.js?v=20270101001";
+import { loadVersions, saveSong, saveVersion, uploadSongBanner } from "../../api/admin.js?v=20270101002";
+import { invalidateUserCache } from "../../api/users.js?v=20270101002";
+import { currentAdminTab, renderAdmin } from "./list.js?v=20270101002";
+import { CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20270101002";
+import { $, escapeHtml } from "../../lib/dom.js?v=20270101002";
+import { refreshGameVersions } from "../../session.js?v=20270101002";
+import { state } from "../../state.js?v=20270101002";
 
 // The banners that come with the site are registered by their path, not a full address.
 const BANNER_URL_PATTERN = "\\s*(https?://|\\./assets/).+";
