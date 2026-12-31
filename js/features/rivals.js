@@ -1,8 +1,8 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231014";
-import { openMenuChild } from "./dialogs.js?v=20261231014";
-import { renderUserPage } from "./users.js?v=20261231014";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231014";
-import { state } from "../state.js?v=20261231014";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231015";
+import { openMenuChild } from "./dialogs.js?v=20261231015";
+import { renderUserPage } from "./users.js?v=20261231015";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231015";
+import { state } from "../state.js?v=20261231015";
 
 function showRivals() {
   const list = $("#rivalListContent");

@@ -1,8 +1,8 @@
-import { canvasToBlob } from "../lib/canvas.js?v=20261231014";
-import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231014";
-import { HASHTAG, downloadBlob, shareFile } from "../lib/files.js?v=20261231014";
-import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231014";
-import { rankFromScore, rankImageUrl } from "../lib/rating.js?v=20261231014";
+import { canvasToBlob } from "../lib/canvas.js?v=20261231015";
+import { CHART_COLORS, CHART_LABELS } from "../lib/charts.js?v=20261231015";
+import { HASHTAG, downloadBlob, shareFile } from "../lib/files.js?v=20261231015";
+import { COOL_PERFECT, isCoolPerfect, medalInfo } from "../lib/medals.js?v=20261231015";
+import { rankFromScore, rankImageUrl } from "../lib/rating.js?v=20261231015";
 
 // Share images repeat the look of the site: edge-to-edge banner rows in the user's light or dark theme.
 // Same values as css/base.css and css/score-card.css (canvas images cannot read CSS variables).
@@ -13,6 +13,8 @@ const THEMES = {
     text: "#111318",
     muted: "#5d6370",
     line: "#e3e5ea",
+    noMedal: "#b3b8c2",
+    noPlay: "#dcdfe5",
     veil: "255, 255, 255",
     veilStops: [0.6, 0.7, 0.93],
     veilFoot: 0.86,
@@ -25,6 +27,8 @@ const THEMES = {
     text: "#f4f5f7",
     muted: "#a3a9b6",
     line: "#2b303b",
+    noMedal: "#6f7685",
+    noPlay: "#3a404d",
     veil: "8, 10, 16",
     veilStops: [0.62, 0.72, 0.9],
     veilFoot: 0.62,
@@ -246,7 +250,7 @@ const CLEAR_COLORS = {
   failed: "#41678a",
 };
 function clearFill(ctx, key, x, w) {
-  if (key !== "cool-perfect") return CLEAR_COLORS[key];
+  if (key !== "cool-perfect") return CLEAR_COLORS[key] || (key === "no-play" ? theme().noPlay : theme().noMedal);
   const gradient = ctx.createLinearGradient(x, 0, x + w, 0);
   ["#35c9b5", "#a5d64a", "#f7b13c", "#f2689f", "#8d7bf0"].forEach((color, i) => gradient.addColorStop(i / 4, color));
   return gradient;

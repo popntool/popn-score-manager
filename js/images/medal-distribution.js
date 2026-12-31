@@ -13,9 +13,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231014";
-import { canvasToBlob } from "../lib/canvas.js?v=20261231014";
-import { clearGroups, medalStats } from "../lib/medals.js?v=20261231014";
+} from "./common.js?v=20261231015";
+import { canvasToBlob } from "../lib/canvas.js?v=20261231015";
+import { clearGroups, medalStats } from "../lib/medals.js?v=20261231015";
 
 const LEVEL_W = 72,
   BAR_W = 420,
@@ -34,7 +34,7 @@ export async function shareMedalDistributionImage(rows, startLevel, endLevel, us
   const levels = [];
   for (let level = end; level >= start; level--) {
     const items = target.filter((row) => Number(row.level) === level);
-    levels.push({ level, count: items.length, groups: clearGroups(items), stats: medalStats(items) });
+    levels.push({ level, count: items.length, groups: clearGroups(items, true), stats: medalStats(items) });
   }
   // Medals that nobody holds in this range get no column.
   const columns = medalStats(target)
@@ -54,7 +54,7 @@ export async function shareMedalDistributionImage(rows, startLevel, endLevel, us
     note: username || "PLAYER",
     figures: [["譜面数", target.length.toLocaleString("ja-JP")]],
   });
-  drawClearLegend(ctx, clearGroups(target), PAD, HEADER_H + LEGEND_H / 2);
+  drawClearLegend(ctx, clearGroups(target, true), PAD, HEADER_H + LEGEND_H / 2);
   const headY = HEADER_H + LEGEND_H + HEAD_H / 2;
   text(ctx, "譜面数", tableX - 12, headY, { size: 12, weight: 500, align: "right", color: colors.muted });
   for (let i = 0; i < columns.length; i++)

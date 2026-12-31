@@ -1,13 +1,13 @@
-import { currentUser } from "../api/auth.js?v=20261231014";
+import { currentUser } from "../api/auth.js?v=20261231015";
 import {
   loadBannerRequestSongs,
   loadFeedbackHistory,
   submitBannerRequest,
   submitFeedback,
   submitSongRequest,
-} from "../api/requests.js?v=20261231014";
-import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231014";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231014";
+} from "../api/requests.js?v=20261231015";
+import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231015";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231015";
 
 async function renderFeedbackHistory() {
   const box = $("#feedbackHistory");

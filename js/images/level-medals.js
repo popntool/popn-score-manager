@@ -19,9 +19,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231014";
-import { CHART_COLORS, compareCharts } from "../lib/charts.js?v=20261231014";
-import { clearCounts, clearGroups, medalStats } from "../lib/medals.js?v=20261231014";
+} from "./common.js?v=20261231015";
+import { CHART_COLORS, compareCharts } from "../lib/charts.js?v=20261231015";
+import { clearCounts, clearGroups, medalStats } from "../lib/medals.js?v=20261231015";
 
 const COLUMNS = 4,
   LABEL_W = 64,
@@ -74,7 +74,7 @@ export async function shareLevelMedalImage(rows, level, username) {
     ...target.flatMap((row) => [row.banner_url, recordUrls(best(row))[0]]),
     ...stats.map((item) => item.url),
   ]);
-  const width = LABEL_W + COLUMNS * (TILE_W + GAP) - GAP,
+  const width = LABEL_W + COLUMNS * (TILE_W + GAP) - GAP + PAD,
     groupHeight = ({ items }) => Math.ceil(items.length / COLUMNS) * (TILE_H + GAP) - GAP,
     height = HEADER_H + SUMMARY_H + groups.reduce((sum, group) => sum + groupHeight(group) + GROUP_GAP, 0) + FOOTER_H,
     { played, cleared } = clearCounts(target),
@@ -88,7 +88,7 @@ export async function shareLevelMedalImage(rows, level, username) {
       ["クリア率", `${rate.toFixed(2)}%`],
     ],
   });
-  const medals = clearGroups(target);
+  const medals = clearGroups(target, true);
   drawClearBar(ctx, medals, PAD, HEADER_H, width - PAD * 2, 12, target.length);
   drawClearLegend(ctx, medals, PAD, HEADER_H + 31);
   const cell = (width - PAD * 2) / Math.max(stats.length, 10);
