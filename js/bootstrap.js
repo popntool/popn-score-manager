@@ -7,10 +7,21 @@ async function fetchPartial(name) {
   return await response.text();
 }
 
+const documentReady = new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+
+// Guests see the introduction as soon as it arrives, while the app is still loading behind it.
+async function showAuthGate(html) {
+  document.querySelector("#authMount").innerHTML = html;
+  const [{ initGuestScreens }, { renderSiteIntro }] = await Promise.all([
+    import(`./features/guest-screens.js?v=${VERSION}`),
+    import(`./features/site-intro.js?v=${VERSION}`),
+  ]);
+  initGuestScreens();
+  if (document.body.classList.contains("auth-guest")) renderSiteIntro();
+}
+
 async function boot() {
   try {
-    window.psmLoading?.status("画面を準備しています");
-
     // Runs alongside the HTML downloads, but app.js still waits for its answer:
     // the app must not start saving a sync that a version reload would interrupt.
     const versionCheck = import(`./version-check.js?v=${VERSION}`).then(async (module) => ({
@@ -19,17 +30,18 @@ async function boot() {
     }));
     versionCheck.catch(() => {});
 
+    const authGate = fetchPartial("auth-gate").then(showAuthGate);
+
     // User UI is split from index.html. Admin HTML is isolated in admin-only partials.
-    const [auth, app, dialogs, adminMenu, adminPanel, adminDialog] = await Promise.all([
-      fetchPartial("auth-gate"),
+    const [app, dialogs, adminMenu, adminPanel, adminDialog] = await Promise.all([
       fetchPartial("app-shell"),
       fetchPartial("dialogs"),
       fetchPartial("admin-menu"),
       fetchPartial("admin-panel"),
       fetchPartial("admin-dialog"),
+      authGate,
     ]);
 
-    document.querySelector("#authMount").innerHTML = auth;
     document.querySelector("#appMount").innerHTML = app;
     const versionLabel = document.querySelector("#psmMenuAppVersion");
     if (versionLabel) versionLabel.textContent = VERSION;
@@ -44,6 +56,8 @@ async function boot() {
     const { watchForUpdates, reloading } = await versionCheck;
     if (reloading) return;
     watchForUpdates();
+    // app.js needs the Supabase script, which this one does not wait for.
+    await documentReady;
     await import(`./app.js?v=${VERSION}`);
   } catch (error) {
     console.error("Application bootstrap failed:", error);

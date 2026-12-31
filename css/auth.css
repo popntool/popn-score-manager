@@ -23,7 +23,7 @@ body.auth-user #authMount {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px 14px;
+  padding: calc(60px + env(safe-area-inset-top, 0px)) 14px 24px;
 }
 .auth-gate-card {
   width: min(460px, 100%);
@@ -158,18 +158,49 @@ body.auth-user #authMount {
   margin: 0;
 }
 
-/* What the site offers, below the form on phones and beside it on wide screens. */
+/* What the site offers: the first screen for guests. The buttons stay in view while it scrolls. */
+.psm-wordmark-source {
+  position: absolute;
+}
+.site-intro-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+.site-intro-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1040px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.site-intro-brand {
+  width: 150px;
+  margin-right: auto;
+}
+.site-intro-header button {
+  flex: none;
+  min-height: 44px;
+  font-size: 0.9rem;
+}
 .site-intro {
   --inset: 16px;
-  width: min(560px, 100%);
+  max-width: 592px;
+  margin: 0 auto;
+  padding: 32px 16px calc(40px + env(safe-area-inset-bottom, 0px));
 }
-.site-intro > h2 {
-  font-size: 1.5rem;
+.site-intro > h1 {
+  font-size: 1.6rem;
   line-height: 1.4;
 }
-.site-intro h3 {
-  margin: 0 0 6px;
-  font-size: 1.15rem;
+.site-intro-text > h2 {
+  margin-bottom: 6px;
+  font-size: 1.2rem;
   line-height: 1.45;
 }
 .site-intro p {
@@ -178,6 +209,7 @@ body.auth-user #authMount {
   line-height: 1.75;
 }
 .site-intro > .site-intro-lead {
+  max-width: 592px;
   margin-top: 10px;
 }
 .site-intro section {
@@ -225,58 +257,58 @@ html[data-theme="dark"] .site-intro-image.is-light {
 .site-intro-more {
   margin-top: 48px;
 }
-.site-intro-register {
-  width: 100%;
-  min-height: 48px;
-  margin: 24px 0 8px;
-}
-
-@media (max-width: 899px) {
-  .auth-gate {
-    justify-items: center;
-    align-content: start;
-    gap: 32px;
-  }
-}
 /* Phones: sample screens run from edge to edge, as in the app. */
 @media (max-width: 599px) {
-  .site-intro {
-    padding-inline: 6px;
-  }
   .site-intro-figure {
     margin-inline: -16px;
   }
 }
 @media (min-width: 900px) {
-  .auth-gate {
-    grid-template-columns: minmax(0, 560px) minmax(0, 400px);
-    align-items: start;
-    justify-content: center;
-    gap: clamp(40px, 8vw, 120px);
-    padding: 0 32px;
-  }
   .site-intro {
-    grid-area: 1 / 1;
-    padding: 64px 0;
+    max-width: 1040px;
+    padding-top: 56px;
   }
-  /* The form stays in reach while the introduction scrolls. */
-  .auth-gate-card {
-    grid-area: 1 / 2;
-    position: sticky;
-    top: 0;
-    width: 100%;
-    max-height: 100dvh;
-    padding: 64px 0;
-    overflow-y: auto;
+  .site-intro section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 48px;
+    margin-top: 72px;
   }
-  .site-intro-register {
-    display: none;
+  .site-intro-figure {
+    margin-top: 0;
   }
+}
+
+/* Phones: the form starts at the top, in the same place for both tabs. */
+@media (max-width: 899px) {
+  .auth-gate {
+    align-content: start;
+  }
+}
+
+/* The way back from the form to the introduction. */
+.auth-gate-back {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+#authGateTitle:focus {
+  outline: 0;
 }
 
 @media (max-width: 520px) {
   .auth-gate {
-    padding: 14px 10px;
+    padding-inline: 10px;
   }
   .auth-gate-card {
     padding: 20px 16px;
