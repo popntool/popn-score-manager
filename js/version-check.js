@@ -65,7 +65,7 @@ function displayUpdate(version) {
   const menu = document.getElementById("appUpdateMenu");
   if (menu) {
     menu.hidden = false;
-    menu.querySelector("small").textContent = `最新版 ${version} に更新できます`;
+    menu.querySelector("strong").textContent = `最新版 ${version} に更新する`;
   }
   if (notice && dismissedVersion !== version) {
     notice.hidden = false;

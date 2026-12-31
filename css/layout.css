@@ -77,13 +77,6 @@ footer {
   background: transparent;
   color: var(--text);
 }
-.header-button .reload-done,
-.header-button.is-done .ui-icon {
-  display: none;
-}
-.header-button.is-done .reload-done {
-  display: block;
-}
 .header-button[aria-busy="true"] .ui-icon {
   animation: loading-spin 0.8s linear infinite;
 }

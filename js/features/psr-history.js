@@ -1,17 +1,17 @@
-import { currentUser } from "../api/auth.js?v=20261231012";
+import { currentUser } from "../api/auth.js?v=20261231013";
 import {
   comparePsrSnapshot,
   deletePsrSnapshot,
   listPsrSnapshots,
   savePsrSnapshot,
-} from "../api/psr-history.js?v=20261231012";
-import { askConfirm } from "./dialogs.js?v=20261231012";
-import { runImageShare } from "./image-share.js?v=20261231012";
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231012";
-import { sharePopClassImage } from "../images/psr.js?v=20261231012";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231012";
-import { formatDateTime } from "../lib/format.js?v=20261231012";
-import { state } from "../state.js?v=20261231012";
+} from "../api/psr-history.js?v=20261231013";
+import { askConfirm } from "./dialogs.js?v=20261231013";
+import { runImageShare } from "./image-share.js?v=20261231013";
+import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231013";
+import { sharePopClassImage } from "../images/psr.js?v=20261231013";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231013";
+import { formatDateTime } from "../lib/format.js?v=20261231013";
+import { state } from "../state.js?v=20261231013";
 
 let psrHistoryRows = [];
 async function renderPsrHistory() {
@@ -134,8 +134,12 @@ export function initPsrHistory() {
     button.disabled = true;
     try {
       const saved = await savePsrSnapshot(state.scores, state.officialPopnClass);
-      $("#psrHistoryStatus").textContent = saved ? "現在のPSRを保存しました。" : "対象曲がないため保存できません。";
-      await renderPsrHistory();
+      $("#psrHistoryStatus").textContent = {
+        saved: "現在のPSRを保存しました。",
+        same: "前回の保存から変更がないため、保存しませんでした。",
+        empty: "対象曲がないため保存できません。",
+      }[saved];
+      if (saved === "saved") await renderPsrHistory();
     } catch (e) {
       $("#psrHistoryStatus").textContent = `保存に失敗しました：${e.message || e}`;
     } finally {

@@ -1,19 +1,19 @@
-import { saveOfficialPopnClass } from "../api/auth.js?v=20261231012";
-import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231012";
-import { savePsrSnapshot } from "../api/psr-history.js?v=20261231012";
-import { diagnoseSyncMatches, syncScores } from "../api/scores.js?v=20261231012";
-import { requireDb } from "../api/supabase.js?v=20261231012";
-import { saveUpdateHistory } from "../api/update-history.js?v=20261231012";
-import { invalidateUserCache } from "../api/users.js?v=20261231012";
+import { saveOfficialPopnClass } from "../api/auth.js?v=20261231013";
+import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231013";
+import { savePsrSnapshot } from "../api/psr-history.js?v=20261231013";
+import { diagnoseSyncMatches, syncScores } from "../api/scores.js?v=20261231013";
+import { requireDb } from "../api/supabase.js?v=20261231013";
+import { saveUpdateHistory } from "../api/update-history.js?v=20261231013";
+import { invalidateUserCache } from "../api/users.js?v=20261231013";
 import {
   collectSyncUpdates,
   showSyncFailures,
   showSyncUpdates,
   snapshotRegisteredSyncRows,
   storedSyncRow,
-} from "./sync-results.js?v=20261231012";
-import { refreshAuth } from "../session.js?v=20261231012";
-import { state } from "../state.js?v=20261231012";
+} from "./sync-results.js?v=20261231013";
+import { refreshAuth } from "../session.js?v=20261231013";
+import { state } from "../state.js?v=20261231013";
 
 function syncNotice() {
   let box = document.querySelector("#syncSaveNotice");
@@ -242,8 +242,8 @@ export async function importHash() {
     }
     if (!result.failed && result.saved && state.selectedGameVersion?.id === syncVersion.id) {
       try {
-        await savePsrSnapshot(state.scores, syncedOfficialPopnClass, { automatic: true });
-        status.textContent += "・PSR履歴を自動保存しました";
+        const saved = await savePsrSnapshot(state.scores, syncedOfficialPopnClass, { automatic: true });
+        if (saved === "saved") status.textContent += "・PSR履歴を自動保存しました";
       } catch (snapshotError) {
         console.error("PSR snapshot save failed", snapshotError);
         status.textContent += "・PSR履歴の保存に失敗しました";

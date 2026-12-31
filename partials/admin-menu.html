@@ -1,37 +1,7 @@
-      <h2 class="menu-section-title admin-only" hidden>管理者ツール</h2>
-      <button id="adminOpenButton" class="setting-row admin-only" type="button" hidden>
-<span>
-<strong>管理者画面</strong>
-<small>曲マスター、依頼、要望などを管理します</small>
-</span>
-<b>開く</b>
-</button>
-      <button class="setting-row admin-only" data-copy-tool="master" type="button" hidden>
-<span>
-<strong>曲マスター抽出</strong>
-<small>公式サイトで使う抽出コードをコピーします</small>
-</span>
-<b>コピー</b>
-</button>
-      <label class="setting-row file-row admin-only" hidden>
-<span>
-<strong>曲マスター投入</strong>
-<small>ZIP内のpopn_song_masterテキストを選択</small>
-</span>
-<input id="masterFileInput" type="file" accept=".txt,text/plain">
-<b>選択</b>
-</label>
-      <button id="masterDownloadButton" class="setting-row admin-only" type="button" hidden>
-<span>
-<strong>曲マスターダウンロード</strong>
-<small>カテゴリ・Wiki難易度を含むCSVを保存します</small>
-</span>
-<b>保存</b>
-</button>
-      <button id="adminClearMyScoresButton" class="setting-row admin-only" type="button" hidden>
-<span>
-<strong>登録データ一括削除</strong>
-<small>管理者アカウントのスコア登録データをすべて削除します</small>
-</span>
-<b>削除</b>
-</button>
+<section class="menu-group admin-only" hidden><h2 class="menu-section-title">管理者ツール</h2><div class="menu-list">
+<button class="menu-row" id="adminOpenButton" type="button"><svg aria-hidden="true" class="menu-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-wrench"></use></svg><strong>管理者画面</strong></button>
+<button class="menu-row" data-copy-tool="master" type="button"><svg aria-hidden="true" class="menu-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-copy"></use></svg><strong>曲マスター抽出コードをコピー</strong></button>
+<label class="menu-row"><svg aria-hidden="true" class="menu-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-file-up"></use></svg><strong>曲マスターを投入</strong><input class="visually-hidden" id="masterFileInput" type="file" accept=".txt,text/plain"></label>
+<button class="menu-row" id="masterDownloadButton" type="button"><svg aria-hidden="true" class="menu-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-download"></use></svg><strong>曲マスターをダウンロード</strong></button>
+<button class="menu-row" id="adminClearMyScoresButton" type="button"><svg aria-hidden="true" class="menu-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><use href="#psm-icon-trash"></use></svg><strong>自分のスコア登録データを一括削除</strong></button>
+</div></section>
