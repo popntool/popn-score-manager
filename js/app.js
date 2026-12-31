@@ -17,6 +17,7 @@ import { initRequests } from "./features/requests.js?v=20261231007";
 import { initRivals } from "./features/rivals.js?v=20261231007";
 import { initScoreEditor } from "./features/score-editor.js?v=20261231007";
 import { initScoreFilters } from "./features/score-filters.js?v=20261231007";
+import { prepareNextLoadingBanners } from "./features/random-banners.js?v=20261231007";
 import { initMedalBar } from "./features/score-list.js?v=20261231007";
 import { initSettings } from "./features/settings.js?v=20261231007";
 import { initSongDetail } from "./features/song-detail.js?v=20261231007";
@@ -70,6 +71,7 @@ try {
   await importHash();
   window.psmLoading?.status("表示を仕上げています", 94);
   window.psmLoading?.finish();
+  prepareNextLoadingBanners();
 } catch (error) {
   console.error("Initial loading failed:", error);
   window.psmLoading?.error(error);

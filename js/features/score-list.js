@@ -30,17 +30,6 @@ export const DEFAULT_SCORE_SORT_ORDER = {
   wiki_difficulty: "desc",
 };
 
-// The loading screen shows the banners from the last visit; the browser still has those files.
-function rememberLoadingBanners(rows) {
-  const urls = [...new Set(rows.map((row) => row.banner_url).filter(Boolean))].slice(0, 8);
-  if (urls.length < 8) return;
-  try {
-    localStorage.setItem("psm-loading-banners", JSON.stringify(urls));
-  } catch {
-    // Storage unavailable: the loading screen uses its own set.
-  }
-}
-
 export function renderScores(rows, page = 1) {
   const list = document.querySelector("#scoreList");
   if (!rows.length) {
@@ -102,7 +91,6 @@ export function renderScores(rows, page = 1) {
     pages = Math.ceil(sorted.length / PAGE_SIZE),
     current = Math.min(Math.max(1, Number(page) || 1), pages),
     start = (current - 1) * PAGE_SIZE;
-  rememberLoadingBanners(sorted.slice(start, start + PAGE_SIZE));
   list.innerHTML =
     sorted
       .slice(start, start + PAGE_SIZE)

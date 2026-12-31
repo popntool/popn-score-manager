@@ -126,6 +126,7 @@
   <link rel="modulepreload" href="./js/features/sync-results.js?v=20261231007">
   <link rel="modulepreload" href="./js/features/settings.js?v=20261231007">
   <link rel="modulepreload" href="./js/features/dialogs.js?v=20261231007">
+  <link rel="modulepreload" href="./js/features/random-banners.js?v=20261231007">
   <link rel="modulepreload" href="./js/features/view-state.js?v=20261231007">
   <link rel="modulepreload" href="./js/features/filter-pickers.js?v=20261231007">
   <link rel="modulepreload" href="./js/features/score-editor.js?v=20261231007">
@@ -195,7 +196,7 @@
         'ff286c71f083388038a18a5f7b2eec9e5d56e8840851ae8c0d94b65b168c200d',
       ].map(name => `./assets/song-banners/${name}.png`);
       let finished = false;
-      // Banners from the last visit (already in the browser's cache), or a fixed set the first time.
+      // Random banners fetched during the last visit, or a fixed set the first time, in a new order each time.
       const reveal = () => {
         if (!screen.classList.contains('psm-loading-pending')) return;
         let banners = [];
@@ -203,6 +204,7 @@
           banners = JSON.parse(localStorage.getItem('psm-loading-banners')) || [];
         } catch {}
         if (banners.length < 8) banners = DEFAULT_BANNERS;
+        banners = banners.map(url => [Math.random(), url]).sort((a, b) => a[0] - b[0]).map(([, url]) => url);
         const wall = screen.querySelector('.psm-loading-wall');
         const columns = Math.ceil((window.innerWidth + 480) / 247);
         for (let row = 0; row * 61 < window.innerHeight; row++) {

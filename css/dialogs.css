@@ -216,7 +216,7 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 3px;
-  width: 985px;
+  width: 738px;
   margin-left: -90px;
 }
 .menu-player-wall img {

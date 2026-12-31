@@ -1,3 +1,4 @@
+import { fillBannerWall } from "./random-banners.js?v=20261231007";
 import { $ } from "../lib/dom.js?v=20261231007";
 
 let lockedScroll = 0;
@@ -62,24 +63,12 @@ export function askText(message) {
   });
 }
 
-// The top of the menu: the player's ratings over a wall of the banners from their list.
+// The top of the menu: the player's ratings over song banners that change every time.
 function openMenu() {
   $("#menuPlayerName").textContent = $("#playerName").textContent;
   $("#menuPlayerPsr").textContent = $("#totalPopClass").textContent;
   $("#menuPlayerClass").textContent = $("#officialPopnClass").textContent;
-  const wall = $("#menuPlayerWall");
-  if (!wall.childElementCount) {
-    let banners = [];
-    try {
-      banners = JSON.parse(localStorage.getItem("psm-loading-banners")) || [];
-    } catch {}
-    for (const url of banners.slice(0, 12)) {
-      const image = new Image(244, 58);
-      image.alt = "";
-      image.src = url;
-      wall.append(image);
-    }
-  }
+  fillBannerWall($("#menuPlayerWall"), 9);
   $("#menuDialog").showModal();
 }
 
