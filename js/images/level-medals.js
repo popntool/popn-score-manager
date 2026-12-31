@@ -15,10 +15,10 @@ import {
   preload,
   shareBlob,
   text,
-} from "./common.js?v=20261231009";
-import { roundedRect } from "../lib/canvas.js?v=20261231009";
-import { compareCharts } from "../lib/charts.js?v=20261231009";
-import { clearCounts, medalStats } from "../lib/medals.js?v=20261231009";
+} from "./common.js?v=20261231010";
+import { roundedRect } from "../lib/canvas.js?v=20261231010";
+import { compareCharts } from "../lib/charts.js?v=20261231010";
+import { clearCounts, medalStats } from "../lib/medals.js?v=20261231010";
 
 async function drawMedalSummary(ctx, rows, x, y, w, h) {
   const items = medalStats(rows),

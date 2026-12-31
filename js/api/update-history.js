@@ -1,6 +1,6 @@
-import { requireDb } from "./supabase.js?v=20261231009";
-import { storedCurrentMedalCode } from "../lib/medals.js?v=20261231009";
-import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231009";
+import { requireDb } from "./supabase.js?v=20261231010";
+import { storedCurrentMedalCode } from "../lib/medals.js?v=20261231010";
+import { popClassSelection, rankFromScore } from "../lib/rating.js?v=20261231010";
 
 const key = (r) => `${r.song_id || r.master_key || r.id}|${r.chart}`;
 const valid = (r) =>
