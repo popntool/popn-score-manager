@@ -1,4 +1,4 @@
-/* pop'n music スコア同期 v3.1.4
+/* pop'n music スコア同期 v3.2.0
  * e-amusementへログインし、同期用ブックマークから実行してください。
  * 実行時に「レベル範囲」または「バージョン」を選択して同期します。
  */
@@ -6,8 +6,13 @@
   'use strict';
   const RETURN_URL='https://popntool.github.io/popn-score-manager/';
   const MOBILE_LIKE=/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent||'')||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
-  const LIST_CONCURRENCY=MOBILE_LIKE?2:6,MAX_PAGE=200;
-  const DETAIL_MIN=MOBILE_LIKE?1:2,DETAIL_INITIAL=MOBILE_LIKE?2:4,DETAIL_MAX=MOBILE_LIKE?3:5;
+  const MAX_PAGE=200;
+  // 公式サイトへの同時アクセス数。端末によらず最大6（ブラウザーが1サイトへ同時に開く接続数と同じ）。
+  // 応答が遅いときやエラーのときは、adaptiveMap が自動で減らす。
+  const PARALLEL_MIN=MOBILE_LIKE?1:2,PARALLEL_INITIAL=4,PARALLEL_MAX=6;
+  let parallelLimit=PARALLEL_INITIAL;
+  // 混雑の応答（429・5xx）を受けたら、この時刻まで全体で新しいアクセスを止める。
+  let pauseUntil=0;
   const REQUEST_TIMEOUT_MS=MOBILE_LIKE?15000:18000;
   const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const yieldUi=()=>new Promise(resolve=>{
@@ -26,7 +31,7 @@
   if(window.__POPN_SCORE_SYNC_RUNNING__){alert('同期処理は実行中です。');return;}
   window.__POPN_SCORE_SYNC_RUNNING__=true;
 
-  const state={cancelled:false,failed:false,pages:0,records:[],started:Date.now()};
+  const state={cancelled:false,failed:false,pages:0,played:0,records:[],started:Date.now()};
   const box=document.createElement('div');
   Object.assign(box.style,{position:'fixed',top:'12px',right:'12px',zIndex:2147483647,width:'min(430px,calc(100vw - 24px))',padding:'14px',border:'3px solid #334b93',borderRadius:'14px',background:'#fff9df',color:'#17244d',fontFamily:'Arial, "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif',fontSize:'14px',fontWeight:'700',lineHeight:'1.5',boxShadow:'0 6px 24px #0006'});
   box.className='popn-score-sync-box';
@@ -41,9 +46,10 @@
   async function masterKey({genre,title,artist}){const source=[normalize(genre),normalize(title),normalize(artist)].join('|');const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source));return [...new Uint8Array(bytes)].map(v=>v.toString(16).padStart(2,'0')).join('');}
   function code(img,prefix){const src=img?.getAttribute('src')||'';const file=src.split('/').pop()?.split('?')[0]||'';return file.replace(/\.[^.]+$/,'').replace(new RegExp(`^${prefix}(?:_big)?_`,'i'),'');}
   function number(text){const match=clean(text).replace(/,/g,'').match(/\d{1,6}/);return match?Number(match[0]):0;}
-  async function getDoc(url,label,retry=2,hooks=null){
+  async function getDoc(url,label,retry=3,hooks=null){
     const started=performance.now();
     for(let attempt=0;;attempt++){
+      while(!state.cancelled&&performance.now()<pauseUntil)await sleep(pauseUntil-performance.now());
       const controller=new AbortController();
       const timer=setTimeout(()=>controller.abort('timeout'),REQUEST_TIMEOUT_MS);
       try{
@@ -57,8 +63,8 @@
         const retryable=[429,500,502,503,504].includes(r.status);
         if(attempt>=retry||!retryable)throw new Error(`${label}: HTTP ${r.status}`);
         hooks?.retry?.({status:r.status,attempt,reason:'http'});
-        const retryAfter=Math.min(3000,Math.max(0,Number(r.headers.get('Retry-After'))||0)*1000);
-        await sleep(Math.max(retryAfter,500*(attempt+1)));
+        const retryAfter=Math.min(10000,Math.max(0,Number(r.headers.get('Retry-After'))||0)*1000);
+        pauseUntil=Math.max(pauseUntil,performance.now()+Math.max(retryAfter,1000*(attempt+1)));
       }catch(error){
         const timedOut=error?.name==='AbortError'||controller.signal.aborted;
         const networkError=error instanceof TypeError;
@@ -199,62 +205,86 @@
       signature:anchors.map(a=>a.getAttribute('href')).sort().join('\n')};
   }
 
-  async function scanTarget(target,onPage){
-    const seen=new Set();
-    let completed=false;
-    for(let page=0;page<MAX_PAGE&&!state.cancelled;page++){
-      const parsed=await parseList(await getDoc(listUrl(target,page),`${target.label} page=${page}`));
+  // 最初に各カテゴリの1ページ目を読み、そこで分かった残りのページを全カテゴリまとめて同時に取得する。
+  async function scanTargets(targets,onProgress){
+    const scans=targets.map(target=>({target,seen:new Set(),pages:[],lastPage:null}));
+    let pagesTotal=targets.length,pagesDone=0;
+    const accept=(scan,page,parsed)=>{
+      const {target}=scan;
       // An empty *played* list is expected on pages made up entirely of unplayed songs.
       // Only an empty official song list (or the final pagination option) ends the scan.
       if(parsed.anchorCount===0){
         if(page===0)throw new Error(`${target.label}: 公式一覧の楽曲を取得できませんでした。`);
-        if(parsed.lastPage!==null&&page<=parsed.lastPage)
+        if(scan.lastPage!==null||(parsed.lastPage!==null&&page<=parsed.lastPage))
           throw new Error(`${target.label}: ${page+1}ページ目の曲一覧が空です。`);
-        completed=true;
-        break;
+        return false;
       }
-      if(seen.has(parsed.signature)){
+      if(scan.seen.has(parsed.signature)){
         // The official site may return the final page for an out-of-range request.
-        if(parsed.lastPage!==null&&page<=parsed.lastPage)
+        if(scan.lastPage!==null||(parsed.lastPage!==null&&page<=parsed.lastPage))
           throw new Error(`${target.label}: ${page+1}ページ目に同一の曲一覧が返されました。`);
-        completed=true;
-        break;
+        return false;
       }
-      seen.add(parsed.signature);
-      state.records.push(...parsed.rows);
-      state.pages++;
-      onPage?.();
-      if(parsed.lastPage!==null&&page>=parsed.lastPage){completed=true;break;}
-      await yieldUi();
-    }
-    if(!completed&&!state.cancelled)throw new Error(`${target.label}: 曲一覧が${MAX_PAGE}ページを超えたため、安全のため同期を中止しました。`);
+      scan.seen.add(parsed.signature);
+      scan.pages[page]=parsed.rows;
+      state.pages++;state.played+=parsed.rows.length;
+      return true;
+    };
+    const load=async(scan,page,hooks)=>parseList(await getDoc(listUrl(scan.target,page),`${scan.target.label} page=${page}`,3,hooks));
+    const tooLong=target=>new Error(`${target.label}: 曲一覧が${MAX_PAGE}ページを超えたため、安全のため同期を中止しました。`);
+    const report=()=>onProgress(++pagesDone,pagesTotal);
+    const rest=[];
+    // 後のページで総ページ数が増えて見えた場合も、増えた分を読み残さない。
+    const queuePages=(scan,lastPage)=>{
+      if(lastPage>=MAX_PAGE)throw tooLong(scan.target);
+      while(scan.lastPage<lastPage){rest.push({scan,page:++scan.lastPage});pagesTotal++;}
+    };
+    await adaptiveMap(scans,async(scan,index,hooks)=>{
+      const parsed=await load(scan,0,hooks);
+      accept(scan,0,parsed);
+      if(parsed.lastPage!==null){
+        scan.lastPage=0;
+        queuePages(scan,parsed.lastPage);
+        return;
+      }
+      // ページ数が分からない一覧だけは、終わりが見つかるまで1ページずつ読む。
+      for(let page=1;!state.cancelled;page++){
+        if(page>=MAX_PAGE)throw tooLong(scan.target);
+        const next=await load(scan,page,hooks);
+        if(!accept(scan,page,next)||(next.lastPage!==null&&page>=next.lastPage))return;
+      }
+    },report);
+    if(state.cancelled)return;
+    await adaptiveMap(rest,async({scan,page},index,hooks)=>{const parsed=await load(scan,page,hooks);accept(scan,page,parsed);queuePages(scan,parsed.lastPage??0);},report);
+    // 取得が終わった順ではなく、カテゴリ・ページの順に並べる。
+    for(const scan of scans)for(const rows of scan.pages)state.records.push(...rows);
   }
   function hasExplicitNoPlayMessage(doc){
     const detail=doc.querySelector("#mu_detail");
     return Boolean(detail?.querySelector("#title") && detail?.querySelector("#artist") && /プレーデータがありません[。．]?/.test(detail.textContent||""));
   }
   function parseDetail(doc){const result=new Map(),ids={LIGHT:'light',NORMAL:'normal',HYPER:'hyper',EX:'ex'};for(const [chart,id] of Object.entries(ids)){const section=doc.querySelector(`#${id}`);if(!section)continue;const tables=[...section.querySelectorAll('table')];if(tables.length<2)continue;const versionTable=tables.find(table=>/VERSION/i.test(table.previousElementSibling?.textContent||''))||tables[1],versionRow=versionTable?.querySelector('tr.score td.play_value')?.closest('tr'),counts={play:0,clear:0,full_combo:0,perfect:0};let hasPlayCount=false;for(const tr of versionTable?.querySelectorAll('tr')||[]){const label=clean(tr.querySelector('th,td')?.textContent).replace(/[ 　]/g,''),value=number(tr.querySelector('td.play_value')?.textContent||tr.lastElementChild?.textContent);if(/PERFECT回数/i.test(label))counts.perfect=value;else if(/FULLCOMBO回数/i.test(label))counts.full_combo=value;else if(/クリア回数/.test(label))counts.clear=value;else if(/プレー回数/.test(label)){counts.play=value;hasPlayCount=true;}}if(!versionRow||!hasPlayCount)continue;const current_clear_status=counts.perfect>0?'perfect':counts.full_combo>0?'full_combo':counts.clear>0?'clear':counts.play===0?'unplayed':'failed';result.set(chart,{version_score:number(versionRow.querySelector('td.play_value')?.textContent),current_clear_status,version_counts:counts});}return result;}
-  async function adaptiveDetailMap(items,worker,onDone,onRetry){
-    let cursor=0,active=0,done=0,limit=Math.min(DETAIL_INITIAL,Math.max(1,items.length));
+  async function adaptiveMap(items,worker,onDone,onRetry){
+    let cursor=0,active=0,done=0,lastYield=performance.now();
     let ewma=0,cleanSuccesses=0,settled=false;
-    const clampLimit=value=>Math.max(Math.min(DETAIL_MIN,items.length||1),Math.min(DETAIL_MAX,items.length||1,value));
+    const clampLimit=value=>Math.max(PARALLEL_MIN,Math.min(PARALLEL_MAX,value));
     const hooks={
       retry(info){
-        if(!state.failed)onRetry?.(info,done,items.length,limit);
+        if(!state.failed)onRetry?.(info,done,items.length,parallelLimit);
         const status=info.status;
         if(status===0||status===429||status>=500){
-          limit=clampLimit(Math.max(DETAIL_MIN,Math.floor(limit/2)));
+          parallelLimit=clampLimit(Math.floor(parallelLimit/2));
           cleanSuccesses=0;
         }
       },
       success({elapsed,attempt}){
         ewma=ewma?ewma*.75+elapsed*.25:elapsed;
         if(attempt===0&&elapsed<1800)cleanSuccesses++;else cleanSuccesses=0;
-        if(ewma>4200&&limit>DETAIL_MIN){
-          limit=clampLimit(limit-1);
+        if(ewma>4200&&parallelLimit>PARALLEL_MIN){
+          parallelLimit=clampLimit(parallelLimit-1);
           cleanSuccesses=0;
-        }else if(cleanSuccesses>=8&&limit<DETAIL_MAX){
-          limit=clampLimit(limit+1);
+        }else if(cleanSuccesses>=8&&parallelLimit<PARALLEL_MAX){
+          parallelLimit=clampLimit(parallelLimit+1);
           cleanSuccesses=0;
         }
       }
@@ -265,15 +295,15 @@
       const pump=()=>{
         if(settled)return;
         if((state.cancelled||cursor>=items.length)&&active===0){finish();return;}
-        while(!state.cancelled&&active<limit&&cursor<items.length){
+        while(!state.cancelled&&active<parallelLimit&&cursor<items.length){
           const index=cursor++,item=items[index];
           active++;
           (async()=>{
             try{
               await worker(item,index,hooks);
               done++;
-              if(!state.failed)onDone?.(done,items.length,limit,ewma);
-              if(MOBILE_LIKE||done%2===0)await yieldUi();
+              if(!state.failed)onDone?.(done,items.length,parallelLimit,ewma);
+              if(performance.now()-lastYield>50){lastYield=performance.now();await yieldUi();}
               if(MOBILE_LIKE&&done%40===0)await sleep(120);
             }catch(error){
               fail(error);
@@ -293,8 +323,7 @@
   try{
     const scope=await chooseScope();if(!scope)return;
     // レベル帯・バージョンのどちらで同期しても、公式ステータス画面からポップンクラスを同時取得する。
-    let popn_class=null;
-    try{popn_class=await fetchPopnClass();}catch(error){console.warn('公式ポップンクラスの取得を省略しました',error);}
+    const popnClassRequest=fetchPopnClass().catch(error=>{console.warn('公式ポップンクラスの取得を省略しました',error);return null;});
     let targets;
     if(scope.mode==='level')targets=Array.from({length:scope.max-scope.min+1},(_,i)=>({kind:'level',lv:scope.min+i,version:-1,bemani:0,label:`Lv.${scope.min+i}`}));
     else if(scope.value==='BEMANI')targets=Array.from({length:10},(_,i)=>({kind:'filter',version:-1,bemani:i+1,label:`BEMANI ${i+1}`}));
@@ -304,8 +333,7 @@
     const status=box.querySelector('[data-status]'),progress=box.querySelector('progress'),cancel=box.querySelector('[data-cancel]');
     cancel.onclick=()=>{state.cancelled=true;cancel.disabled=true;};
     progress.max=Math.max(1,targets.length);
-    let cursor=0,done=0;
-    await Promise.all(Array.from({length:Math.min(LIST_CONCURRENCY,targets.length)},async()=>{while(!state.cancelled){const i=cursor++;if(i>=targets.length)return;await scanTarget(targets[i],()=>{status.textContent=`一覧 ${done}/${targets.length}カテゴリ・${state.pages}ページ・プレー済み${state.records.length}譜面`;});done++;progress.value=done;status.textContent=`一覧 ${done}/${targets.length}カテゴリ・${state.pages}ページ・プレー済み${state.records.length}譜面`;}}));
+    await scanTargets(targets,(count,total)=>{progress.max=total;progress.value=count;if(!state.failed)status.textContent=`一覧 ${count}/${total}ページ・プレー済み${state.played}譜面`;});
     if(state.cancelled)throw new Error('中止しました。');
 
     const base=[...new Map(state.records.map(r=>[`${r.master_key}|${r.chart}`,r])).values()];
@@ -317,10 +345,10 @@
     const detailGroups=allDetailGroups;
     progress.max=Math.max(1,detailGroups.length);progress.value=0;
     status.textContent=`プレー済み${base.length}譜面を確認・詳細取得 ${detailGroups.length}曲`;
-    await adaptiveDetailMap(detailGroups,async(group,index,hooks)=>{
+    await adaptiveMap(detailGroups,async(group,index,hooks)=>{
       let values;
       try{
-        const doc=await getDoc(group.url,'曲詳細',2,hooks);
+        const doc=await getDoc(group.url,'曲詳細',3,hooks);
         // The official detail page explicitly states that this song has no current-play data.
         // Its historical medal/score from the list must still be transmitted unchanged.
         values=hasExplicitNoPlayMessage(doc)
@@ -346,6 +374,7 @@
       .map(({detail_url,...row})=>row);
     status.textContent=`${rows.length}譜面・ポップンクラスを確認中…`;
     await yieldUi();
+    const popn_class=await popnClassRequest;
     const raw=new TextEncoder().encode(JSON.stringify({type:'POPN_SCORE_SYNC',version:5,source_url:location.origin+SOURCE_PATH,popn_class,records:rows}));
     await yieldUi();
     const compressed=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
