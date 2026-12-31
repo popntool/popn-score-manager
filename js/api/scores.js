@@ -1,7 +1,7 @@
-import { requireDb } from "./supabase.js?v=20261231023";
-import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231023";
-import { currentMedalForNewSong } from "../lib/medals.js?v=20261231023";
-import { rankFromScore } from "../lib/rating.js?v=20261231023";
+import { requireDb } from "./supabase.js?v=20261231024";
+import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231024";
+import { currentMedalForNewSong } from "../lib/medals.js?v=20261231024";
+import { rankFromScore } from "../lib/rating.js?v=20261231024";
 
 // The current-version columns of user_scores hold this version's records; others use user_version_scores.
 export const HIGH_CHEERS_SLUG = "master_cdbb557d24080162a681ae5c";
@@ -285,9 +285,9 @@ export async function syncScores(records, onProgress, gameVersion) {
   return { saved, unmatched, failed, failed_details: failedDetails, retries };
 }
 
-// Read-only matching diagnosis; does not send scores to any service other than the configured Supabase project.
-export async function diagnoseSyncMatches(records) {
-  const { data, error } = await requireDb().rpc("diagnose_sync_matches", { p_records: records });
+// My scores that wait for the administrator to add or correct the chart.
+export async function loadMyPendingScores() {
+  const { data, error } = await requireDb().rpc("my_pending_sync_scores");
   if (error) throw error;
-  return data?.[0] || { key_match: 0, identity_match: 0, title_only_match: 0, unmatched: 0 };
+  return data || [];
 }

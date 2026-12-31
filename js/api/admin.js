@@ -1,5 +1,5 @@
-import { fetchAllRows, requireDb } from "./supabase.js?v=20261231023";
-import { bannerExtension, downloadBlob } from "../lib/files.js?v=20261231023";
+import { fetchAllRows, requireDb } from "./supabase.js?v=20261231024";
+import { bannerExtension, downloadBlob } from "../lib/files.js?v=20261231024";
 
 let versionNameCache = null;
 export async function versionNames(db) {
@@ -63,8 +63,15 @@ export async function deleteFeedback(id) {
   if (error) throw error;
 }
 
-export async function approveSongRequest(id) {
-  const { error } = await requireDb().rpc("approve_song_request_v2", { p_request_id: id });
+// Handles every identical request at once. Returns how many held charts were registered.
+export async function approveSongRequest(id, level) {
+  const { data, error } = await requireDb().rpc("approve_song_request_v3", { p_request_id: id, p_level: level });
+  if (error) throw error;
+  return Number(data) || 0;
+}
+
+export async function rejectSongRequest(id) {
+  const { error } = await requireDb().rpc("reject_song_request_v2", { p_request_id: id });
   if (error) throw error;
 }
 

@@ -225,3 +225,41 @@ dialog.psm-child-dialog
   font-size: 0.84rem;
   line-height: 1.6;
 }
+
+/* Charts waiting for the administrator, above the updated songs. */
+.sync-pending {
+  margin: 0 var(--inset) 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.sync-pending h3,
+.sync-pending p {
+  margin: 0 0 6px;
+}
+.sync-pending p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.sync-pending ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sync-pending li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.sync-pending li div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sync-pending b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sync-pending small {
+  color: var(--muted);
+}

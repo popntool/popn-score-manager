@@ -9,15 +9,16 @@ import {
   loadCorrectionNoticeCounts,
   loadVersions,
   rejectBannerRequest,
+  rejectSongRequest,
   updateStatus,
-} from "../../api/admin.js?v=20261231023";
-import { invalidateUserCache } from "../../api/users.js?v=20261231023";
-import { openAdminEditor } from "./editor.js?v=20261231023";
-import { renderAdmin, setAdminMasterFilters, setAdminPage, setAdminSearch, setAdminTab } from "./list.js?v=20261231023";
-import { askConfirm, askText } from "../dialogs.js?v=20261231023";
-import { $, debounce, escapeHtml } from "../../lib/dom.js?v=20261231023";
-import { refreshGameVersions } from "../../session.js?v=20261231023";
-import { state } from "../../state.js?v=20261231023";
+} from "../../api/admin.js?v=20261231024";
+import { invalidateUserCache } from "../../api/users.js?v=20261231024";
+import { openAdminEditor } from "./editor.js?v=20261231024";
+import { renderAdmin, setAdminMasterFilters, setAdminPage, setAdminSearch, setAdminTab } from "./list.js?v=20261231024";
+import { askConfirm, askText } from "../dialogs.js?v=20261231024";
+import { $, debounce, escapeHtml } from "../../lib/dom.js?v=20261231024";
+import { refreshGameVersions } from "../../session.js?v=20261231024";
+import { state } from "../../state.js?v=20261231024";
 
 export async function populateAdminMasterFilters() {
   const select = $("#adminVersionFilter"),
@@ -71,6 +72,7 @@ export function initAdmin() {
       version = event.target.closest("[data-edit-version]"),
       removeVersion = event.target.closest("[data-delete-version]"),
       approve = event.target.closest("[data-approve-request]"),
+      rejectRequest = event.target.closest("[data-reject-request]"),
       approveBanner = event.target.closest("[data-approve-banner]"),
       rejectBanner = event.target.closest("[data-reject-banner]"),
       status = event.target.closest("[data-status-id]"),
@@ -96,10 +98,31 @@ export function initAdmin() {
         alert("バージョンを削除しました。");
       }
       if (approve) {
-        await approveSongRequest(approve.dataset.approveRequest);
+        let level = null;
+        if (approve.dataset.requestLevel === "0") {
+          const text = await askText("公式サイトから難易度を取得できていません。難易度（1～50）を入力してください。");
+          if (text === null) return;
+          level = Number(text.normalize("NFKC").trim());
+          if (!Number.isInteger(level) || level < 1 || level > 50) {
+            alert("難易度は1～50の数字で入力してください。");
+            return;
+          }
+        }
+        approve.disabled = true;
+        const count = await approveSongRequest(approve.dataset.approveRequest, level);
+        state.scoreDataDirty = true;
+        invalidateUserCache();
         await renderAdmin();
         await refreshAdminNotices();
-        alert("曲マスターへ登録・統合しました。");
+        alert(`曲マスターへ反映しました。${count ? `承認待ちだった${count}件のスコアを登録しました。` : ""}`);
+      }
+      if (
+        rejectRequest &&
+        (await askConfirm("この依頼を却下しますか？\n同じ内容の依頼もまとめて却下します。スコアは登録されません。"))
+      ) {
+        await rejectSongRequest(rejectRequest.dataset.rejectRequest);
+        await renderAdmin();
+        await refreshAdminNotices();
       }
       if (approveBanner) {
         await approveBannerRequest(

@@ -1,19 +1,19 @@
-import { saveOfficialPopnClass } from "../api/auth.js?v=20261231023";
-import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231023";
-import { savePsrSnapshot } from "../api/psr-history.js?v=20261231023";
-import { diagnoseSyncMatches, syncScores } from "../api/scores.js?v=20261231023";
-import { requireDb } from "../api/supabase.js?v=20261231023";
-import { saveUpdateHistory } from "../api/update-history.js?v=20261231023";
-import { invalidateUserCache } from "../api/users.js?v=20261231023";
+import { saveOfficialPopnClass } from "../api/auth.js?v=20261231024";
+import { loadScoreCatalogCached } from "../api/catalog-cache.js?v=20261231024";
+import { savePsrSnapshot } from "../api/psr-history.js?v=20261231024";
+import { loadMyPendingScores, syncScores } from "../api/scores.js?v=20261231024";
+import { requireDb } from "../api/supabase.js?v=20261231024";
+import { saveUpdateHistory } from "../api/update-history.js?v=20261231024";
+import { invalidateUserCache } from "../api/users.js?v=20261231024";
 import {
   collectSyncUpdates,
   showSyncFailures,
   showSyncUpdates,
   snapshotRegisteredSyncRows,
   storedSyncRow,
-} from "./sync-results.js?v=20261231023";
-import { refreshAuth } from "../session.js?v=20261231023";
-import { state } from "../state.js?v=20261231023";
+} from "./sync-results.js?v=20261231024";
+import { refreshAuth } from "../session.js?v=20261231024";
+import { state } from "../state.js?v=20261231024";
 
 function syncNotice() {
   let box = document.querySelector("#syncSaveNotice");
@@ -91,29 +91,12 @@ function protectRegisteredSyncValues(records, registeredRows) {
   });
 }
 
-// Classify metadata *before* any score RPC. Failure to classify aborts the sync (fail closed).
-async function identifyHeldSyncSongs(records) {
+// Songs whose title is registered under another genre or artist. Their scores are held by the
+// database like every other mismatch; the administrator also gets a correction request.
+async function findSyncReviewIssues(records) {
   const { data, error } = await requireDb().rpc("inspect_sync_review_records", { p_records: records });
   if (error) throw new Error(`曲情報の安全確認に失敗しました（保存はしていません）：${error.message}`);
-  const rows = Array.isArray(data) ? data : [];
-  const keyOf = (x) => [x.master_key, x.genre, x.title, x.artist].map((v) => String(v ?? "")).join("\u001f");
-  const held = new Map(rows.map((row) => [keyOf(row), row]));
-  const normal = [],
-    excluded = [];
-  for (const record of records) {
-    const issue = held.get(keyOf(record));
-    if (issue)
-      excluded.push({
-        ...record,
-        reason: "曲情報の照合不一致（保存保留）",
-        registered_genre: issue.registered_genre || "",
-        registered_artist: issue.registered_artist || "",
-      });
-    else normal.push(record);
-  }
-  if (rows.length && !excluded.length)
-    throw new Error("曲情報の保留対象を特定できませんでした。誤保存防止のため同期を中止しました。");
-  return { normal, excluded, issues: [...new Map(rows.map((row) => [keyOf(row), row])).values()] };
+  return Array.isArray(data) ? data : [];
 }
 
 async function notifySyncReviewIssues(issues) {
@@ -177,44 +160,29 @@ export async function importHash() {
       ).length,
     );
     status.textContent = `0/${progress.max}譜面を保存する準備中`;
-    const diagnosis = await diagnoseSyncMatches(safeRecords);
-    const diagnosticText = `同期照合（譜面数）\nキー一致 ${diagnosis.key_match}／3項目・曲名＋アーティスト一致 ${diagnosis.identity_match}／要確認 ${diagnosis.title_only_match}／未登録 ${diagnosis.unmatched}`;
-    status.textContent = diagnosticText.replaceAll("\n", "・");
-    const heldSync = await identifyHeldSyncSongs(safeRecords);
-    const reportFailures = await notifySyncReviewIssues(heldSync.issues);
+    const issues = await findSyncReviewIssues(safeRecords);
+    const reportFailures = await notifySyncReviewIssues(issues);
     const result = await syncScores(
-      heldSync.normal,
+      safeRecords,
       (info) => {
         progress.max = Math.max(1, info.total);
         progress.value = info.done;
         status.textContent = `${info.done}/${info.total}譜面を${syncVersion.name}へ保存中${info.retrying ? "・通信状況に応じて自動再送しています" : ""}`;
       },
       syncVersion,
-    ); // Merge safety holds into the existing saved/failed result shown to users.
-    result.failed += heldSync.excluded.length;
-    result.failed_details.push(
-      ...heldSync.excluded.map((row) => ({
-        master_key: row.master_key,
-        genre: row.genre,
-        title: row.title,
-        artist: row.artist,
-        chart: row.chart,
-        score: row.score,
-        version_score: row.version_score,
-        error: "曲情報の照合不一致。修正後に再同期してください。",
-      })),
     );
-    if (reportFailures) {
-      console.warn(`${reportFailures}件の修正依頼を管理者へ通知できませんでした`);
-      result.failed_details.forEach((row) => {
-        if (row.error === "曲情報の照合不一致。修正後に再同期してください。")
-          row.error += " 管理者への自動通知にも失敗しました。";
-      });
-    }
+    if (reportFailures) console.warn(`${reportFailures}件の修正依頼を管理者へ通知できませんでした`);
+    // Charts missing from the song master, or with another level, wait for the administrator.
+    const pending = result.unmatched
+      ? await loadMyPendingScores().catch((error) => {
+          console.warn("承認待ちの譜面を取得できませんでした", error);
+          return [];
+        })
+      : [];
     invalidateUserCache();
     if (hasOfficialPopnClass && syncVersion.is_current) await saveOfficialPopnClass(syncedOfficialPopnClass);
     progress.value = progress.max;
-    status.textContent = `${syncVersion.name}へ保存完了：${result.saved}譜面・曲マスター未登録 ${result.unmatched}譜面（条件を満たすデータを仮保存）${hasOfficialPopnClass ? `・ポップンクラス ${syncedOfficialPopnClass.toFixed(2)}` : ""}`;
+    status.textContent = `${syncVersion.name}へ保存完了：${result.saved}譜面・承認待ち ${result.unmatched}譜面${hasOfficialPopnClass ? `・ポップンクラス ${syncedOfficialPopnClass.toFixed(2)}` : ""}`;
     try {
       if (result.saved > 0) {
         state.selectedGameVersion = syncVersion;
@@ -251,15 +219,15 @@ export async function importHash() {
     }
     notice.querySelector("strong").textContent = result.failed ? "スコアの一部を保存しました" : "同期完了";
     if (result.failed) {
-      if (!showSyncFailures(result))
+      if (!showSyncFailures(result, pending))
         alert(
-          `同期は一部完了しました。保存 ${result.saved}譜面／保存できなかった譜面 ${result.failed}譜面／曲マスター未登録 ${result.unmatched}譜面（仮保存対象は承認後に反映）。曲情報の保留分は管理者による修正後、その他の失敗分は時間をおいて再同期してください。`,
+          `同期は一部完了しました。保存 ${result.saved}譜面／保存できなかった譜面 ${result.failed}譜面／承認待ち ${result.unmatched}譜面（管理者の承認後に登録されます）。保存できなかった譜面は時間をおいて再同期してください。`,
         );
     } else {
       const updates = collectSyncUpdates(syncBefore, state.scores);
-      if (!showSyncUpdates(updates))
+      if (!showSyncUpdates(updates, pending))
         alert(
-          `同期完了：${syncVersion.name}へ${result.saved}譜面を保存しました。曲マスター未登録 ${result.unmatched}譜面（仮保存対象は承認後に反映）。${hasOfficialPopnClass ? ` ポップンクラス ${syncedOfficialPopnClass.toFixed(2)}。` : ""}`,
+          `同期完了：${syncVersion.name}へ${result.saved}譜面を保存しました。${result.unmatched ? `承認待ち ${result.unmatched}譜面（管理者の承認後に登録されます）。` : ""}${hasOfficialPopnClass ? ` ポップンクラス ${syncedOfficialPopnClass.toFixed(2)}。` : ""}`,
         );
     }
     notice.remove();

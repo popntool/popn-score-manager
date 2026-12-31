@@ -1,15 +1,16 @@
-import { versionNames } from "../../api/admin.js?v=20261231023";
-import { requireDb } from "../../api/supabase.js?v=20261231023";
-import { loadWikiDifficultiesForSongs } from "../../api/wiki-sync.js?v=20261231023";
-import { bannerHtml } from "../song-card.js?v=20261231023";
-import { CHARTS, CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231023";
-import { $, escapeHtml, pagerControls, scrollPageTo } from "../../lib/dom.js?v=20261231023";
+import { versionNames } from "../../api/admin.js?v=20261231024";
+import { requireDb } from "../../api/supabase.js?v=20261231024";
+import { loadWikiDifficultiesForSongs } from "../../api/wiki-sync.js?v=20261231024";
+import { bannerHtml } from "../song-card.js?v=20261231024";
+import { CHART_LABELS, CHART_LEVEL_FIELDS } from "../../lib/charts.js?v=20261231024";
+import { $, escapeHtml, pagerControls, scrollPageTo } from "../../lib/dom.js?v=20261231024";
 
 const fmt = (v) => (v ? new Date(v).toLocaleString("ja-JP") : "-"),
   PAGE_SIZE = 50,
   USER_PAGE_SIZE = 30;
 
 const pageSize = () => (tab === "users" ? USER_PAGE_SIZE : PAGE_SIZE);
+const REQUEST_KINDS = { song: "曲の追加", chart: "パートの追加", level: "難易度の修正" };
 let tab = "master",
   search = "",
   page = 1,
@@ -85,7 +86,7 @@ async function rows() {
     if (error) throw error;
     return (data || []).filter((x) => typeof x.image_path === "string" && x.image_path.trim());
   }
-  const { data, error } = await db.rpc("admin_list_song_requests", { p_search: search });
+  const { data, error } = await db.rpc("admin_list_song_requests_v2", { p_search: search });
   if (error) throw error;
   return data || [];
 }
@@ -144,10 +145,10 @@ function view(all) {
             }
             if (!candidates.length) {
               const hints = Array.isArray(x.title_candidates) ? x.title_candidates : [];
-              return `<div class="correction-target"><small>登録マスター</small><div>曲名・アーティスト完全一致候補なし（承認不可）</div>${hints.length ? `<small>曲名一致の参考候補（アーティスト要確認）：${hints.map((c) => `${escapeHtml(c.genre)} / ${escapeHtml(c.title)} / ${escapeHtml(c.artist)}`).join(" ／ ")}</small>` : ""}<input type="hidden" data-correction-song="${escapeHtml(x.fingerprint)}" value=""></div>`;
+              return `<div class="correction-target"><small>登録マスター</small><div>曲名・アーティストが両方一致する曲はありません</div>${hints.length ? `<small>曲名一致の参考候補（アーティスト要確認）：${hints.map((c) => `${escapeHtml(c.genre)} / ${escapeHtml(c.title)} / ${escapeHtml(c.artist)}`).join(" ／ ")}</small>` : ""}<input type="hidden" data-correction-song="${escapeHtml(x.fingerprint)}" value=""></div>`;
             }
             return `<label>登録マスター<select data-correction-song="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" ? "disabled" : ""}><option value="">選択してください</option>${candidates.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.genre)} / ${escapeHtml(c.title)} / ${escapeHtml(c.artist)}</option>`).join("")}</select></label><small>候補が複数あるため対象曲を選択してください。</small>`;
-          })()}</div><div class="admin-actions"><button class="main-button" data-correction-decision="approved" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" || !(x.candidates || []).length ? "disabled" : ""}>承認</button><button class="sub-button" data-correction-decision="rejected" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" ? "disabled" : ""}>却下</button></div></article>`,
+          })()}</div><div class="admin-actions"><button class="main-button" data-correction-decision="approved" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" || !(x.candidates || []).length ? "disabled" : ""}>承認</button><button class="sub-button" data-correction-decision="rejected" data-correction-id="${escapeHtml(x.fingerprint)}" ${x.status !== "pending" ? "disabled" : ""}>別の曲</button></div></article>`,
       )
       .join("");
   else if (tab === "users")
@@ -173,8 +174,14 @@ function view(all) {
   else if (tab === "requests")
     html = list
       .map((x) => {
-        const valid = CHARTS.includes(x.chart) && Number(x.level) >= 1 && Number(x.level) <= 50;
-        return `<article class="admin-card request-card"><div class="request-card-content"><strong>${escapeHtml(x.title)}</strong><div class="request-chart">${chartTag(x.chart, valid ? Number(x.level) : "レベル未設定")}</div><small class="request-meta">${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small class="request-meta">送信者：${escapeHtml(x.username || "不明")}</small>${String(x.note || "").trim() ? `<div class="request-note"><small>補足</small><p>${escapeHtml(x.note)}</p></div>` : ""}<small class="request-meta">${fmt(x.created_at)}</small></div><div class="admin-actions"><button class="main-button" data-approve-request="${x.id}" ${valid ? "" : "disabled"}>承認</button><button data-status-table="song_requests" data-status-id="${x.id}" data-status="rejected" class="sub-button">却下</button></div></article>`;
+        const level = Number(x.level) || 0,
+          users = Number(x.users) || 1,
+          names = x.usernames || [],
+          change =
+            x.kind === "level"
+              ? `${chartTag(x.chart, x.current_level)}<span aria-label="から">→</span>${chartTag(x.chart, level)}`
+              : chartTag(x.chart, level || "レベル不明");
+        return `<article class="admin-card request-card"><div class="request-card-content"><small class="request-kind">${REQUEST_KINDS[x.kind] || ""}${users > 1 ? `・${users}人分` : ""}</small><strong>${escapeHtml(x.title)}</strong><div class="request-chart">${change}</div><small class="request-meta">${escapeHtml(x.genre)} / ${escapeHtml(x.artist)}</small><small class="request-meta">送信者：${escapeHtml(names.slice(0, 3).join("、") || "不明")}${names.length > 3 ? ` ほか${names.length - 3}人` : ""}</small>${(x.notes || []).length ? `<div class="request-note"><small>補足</small><p>${escapeHtml(x.notes.join("\n"))}</p></div>` : ""}<small class="request-meta">${fmt(x.created_at)}</small></div><div class="admin-actions"><button class="main-button" data-approve-request="${x.id}" data-request-level="${level}">承認</button><button data-reject-request="${x.id}" class="sub-button">却下</button></div></article>`;
       })
       .join("");
   else
