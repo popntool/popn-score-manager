@@ -1,4 +1,4 @@
-import { requireDb } from "./supabase.js?v=20261231026";
+import { requireDb } from "./supabase.js?v=20261231027";
 
 // Called after scores are read back from Supabase. The function also refreshes the highest clear of the
 // user list; its name dates from the rating this site used before the pop'n class.

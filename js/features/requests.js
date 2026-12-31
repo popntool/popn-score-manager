@@ -1,13 +1,14 @@
-import { currentUser } from "../api/auth.js?v=20261231026";
+import { currentUser } from "../api/auth.js?v=20261231027";
 import {
   loadBannerRequestSongs,
   loadFeedbackHistory,
   submitBannerRequest,
   submitFeedback,
   submitSongRequest,
-} from "../api/requests.js?v=20261231026";
-import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231026";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231026";
+} from "../api/requests.js?v=20261231027";
+import { openMenuChild } from "./dialogs.js?v=20261231027";
+import { CHART_LEVEL_FIELDS } from "../lib/charts.js?v=20261231027";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231027";
 
 async function renderFeedbackHistory() {
   const box = $("#feedbackHistory");
@@ -43,10 +44,8 @@ export function initRequests() {
     $("#feedbackDialog").showModal();
     await renderFeedbackHistory();
   });
-  $("#supportButton").addEventListener("click", () => {
-    $("#menuDialog").close();
-    $("#supportDialog").showModal();
-  });
+  $("#sourcesButton").addEventListener("click", () => openMenuChild("#sourcesDialog"));
+  $("#supportButton").addEventListener("click", () => openMenuChild("#supportDialog"));
   $("#bannerRequestButton").addEventListener("click", async () => {
     const user = await currentUser();
     if (!user) {
