@@ -13,7 +13,7 @@
   width: 100%;
   min-height: 46px;
   margin: 0 0 12px;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 #psrHistoryDialog #psrHistoryStatus:empty {
   display: none;
@@ -31,7 +31,7 @@
   margin: 10px 0;
   padding: 22px 12px;
   border: 1px dashed var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   text-align: center;
   color: var(--muted);
 }
@@ -43,7 +43,7 @@
   min-width: 0;
   padding: 13px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--page);
 }
 .psr-history-item > div:first-child {
@@ -71,7 +71,7 @@
   min-height: 38px;
   padding: 7px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -80,13 +80,13 @@
   cursor: pointer;
 }
 .psr-history-actions [data-psr-delete] {
-  color: #cf365a;
+  color: var(--danger);
 }
 .psr-compare-total {
   margin: 0 0 12px;
   padding: 13px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--page);
   font-size: 1rem;
   font-weight: 800;
@@ -102,7 +102,7 @@
   font-size: 0.82rem;
 }
 .psr-compare-rank b {
-  color: #e64477;
+  color: var(--danger);
 }
 .psr-compare-name {
   min-width: 0;
@@ -126,7 +126,7 @@
   width: 100%;
   min-height: 46px;
   margin: 0 0 12px;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 #updateHistoryDialog #updateHistoryStatus:empty,
 #updateHistoryImageDialog #updateHistoryImageStatus:empty {
@@ -146,7 +146,7 @@
   margin: 10px 0;
   padding: 22px 12px;
   border: 1px dashed var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   text-align: center;
   color: var(--muted);
 }
@@ -168,17 +168,17 @@
   background: var(--page);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   cursor: pointer;
   min-width: 0;
   overflow: hidden;
 }
 .update-history-entry-delete {
   flex: none;
-  border-radius: 14px;
-  border: 1px solid #e3b7c0;
-  background: #fff5f7;
-  color: #b33a53;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--danger);
   font-weight: 700;
   cursor: pointer;
   width: auto;
@@ -186,7 +186,7 @@
   padding: 0 10px;
 }
 .update-history-entry-delete:hover {
-  background: #ffe9ee;
+  background: var(--surface-2);
 }
 .update-history-entry strong,
 .update-history-entry small {
@@ -199,7 +199,7 @@
 }
 .update-history-entry-open {
   flex: none;
-  color: var(--navy);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -210,7 +210,7 @@
 .update-history-preview-wrap {
   background: var(--page);
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: auto;
   max-height: 65dvh;
   text-align: center;
@@ -233,7 +233,7 @@
   flex: 1;
   max-width: 280px;
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--line);
 }
 .update-history-pagination {
@@ -284,7 +284,7 @@ dialog#averageScoreDialog.psm-child-dialog .average-score-body {
   padding: 7px 34px 7px 12px;
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a4484' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808693' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 18px 18px;

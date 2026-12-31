@@ -83,8 +83,8 @@
   gap: 8px;
   margin: 0;
   padding: 10px;
-  border: 2px solid var(--line);
-  border-radius: 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 .request-levels legend {
   padding: 0 5px;
@@ -100,16 +100,16 @@
   font-variant-numeric: tabular-nums;
 }
 .request-levels .light {
-  color: #1762b8;
+  border-top: 4px solid var(--chart-light);
 }
 .request-levels .normal {
-  color: #1b8b38;
+  border-top: 4px solid var(--chart-normal);
 }
 .request-levels .hyper {
-  color: #8a7100;
+  border-top: 4px solid var(--chart-hyper);
 }
 .request-levels .ex {
-  color: #b50064;
+  border-top: 4px solid var(--chart-ex);
 }
 .banner-request-dialog select,
 .banner-request-dialog input[type="file"] {
@@ -122,8 +122,8 @@
 }
 .banner-request-preview {
   overflow: hidden;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--page);
 }
 .banner-request-preview img {
@@ -190,7 +190,7 @@
   display: block;
   padding: 11px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--text);
   font-weight: 700;
@@ -207,7 +207,7 @@
 .guide-sections section {
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--surface);
   scroll-margin-top: 12px;
 }
@@ -232,8 +232,8 @@
 .guide-formula {
   margin: 12px 0;
   padding: 12px;
-  border-radius: 10px;
-  background: var(--page);
+  border-radius: 8px;
+  background: var(--surface-2);
   font-size: 0.88rem;
   line-height: 1.65;
   font-weight: 700;
@@ -315,8 +315,7 @@ dialog.psm-child-dialog :is(.mypage-section h3, .image-share-section h3, .feedba
   display: block;
   width: 4px;
   height: 18px;
-  background: var(--blue);
-  border-radius: 3px;
+  background: var(--chart-ex);
 }
 dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   margin: 0;
@@ -346,7 +345,7 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   min-height: 40px;
   padding: 8px 16px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface-2);
   color: var(--text);
   font-weight: 800;
@@ -418,9 +417,9 @@ dialog.psm-child-dialog :is(.mypage-section, .image-share-section) p {
   place-items: center;
   min-height: 46px;
   padding: 9px 16px;
-  border-radius: 10px;
-  background: var(--navy);
-  color: #fff;
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--on-button);
   font-weight: 800;
   text-decoration: none;
 }

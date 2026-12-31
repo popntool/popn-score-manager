@@ -1,4 +1,4 @@
-import { $ } from "../lib/dom.js?v=20261231005";
+import { $ } from "../lib/dom.js?v=20261231006";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {
@@ -71,8 +71,8 @@ export function initDialogs() {
   document.querySelectorAll("dialog").forEach(bindDialog);
   window.alert = showNotice;
   $("#menuButton").addEventListener("click", () => $("#menuDialog").showModal());
-  $("#reloadButton").addEventListener("click", (event) => {
-    event.currentTarget.classList.add("is-loading");
-    location.reload();
+  $("#adminOpenButton").addEventListener("click", () => {
+    $("#menuDialog").close();
+    $("#adminTabButton").click();
   });
 }

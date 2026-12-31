@@ -11,7 +11,6 @@ select:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
-.header-actions,
 .action-row,
 .dialog-actions {
   display: flex;
@@ -19,8 +18,7 @@ select:focus-visible {
   gap: 8px;
 }
 .main-button,
-.sub-button,
-.icon-button {
+.sub-button {
   border: 0;
   min-height: 42px;
   padding: 9px 14px;
@@ -37,7 +35,7 @@ select:focus-visible {
   margin-bottom: 14px;
   background: var(--surface-2);
   border: 2px solid var(--yellow);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .notice span {
   font-size: 0.88rem;
@@ -94,7 +92,7 @@ input {
   gap: 10px;
 }
 .error {
-  color: #d21d4e;
+  color: var(--danger);
   font-weight: 800;
 }
 textarea {
@@ -131,7 +129,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 3px 2px;
+  padding: 10px 16px 2px;
   color: var(--muted);
   font-size: 0.76rem;
 }
@@ -141,10 +139,10 @@ textarea {
   gap: 4px;
 }
 .pager-controls button {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--text);
@@ -156,13 +154,10 @@ textarea {
 }
 .pager-select select {
   min-width: 92px;
-  min-height: 34px;
+  min-height: 44px;
   padding: 4px 24px 4px 8px;
   text-align: center;
   font-weight: 900;
-}
-.icon-button.is-loading {
-  animation: loading-spin 0.7s linear infinite;
 }
 .list-sort-controls {
   display: grid;
@@ -184,8 +179,8 @@ textarea {
   height: 38px;
   min-height: 38px;
   appearance: none;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
@@ -200,36 +195,20 @@ textarea {
 .tab-panel[hidden] {
   display: none !important;
 }
-.player-bar,
-.panel,
-.medal-summary {
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  box-shadow: var(--shadow);
-}
-.tabs button.active,
 .admin-tabs button.active {
-  background: var(--navy);
-  color: var(--surface);
+  background: var(--button);
+  color: var(--on-button);
 }
 .main-button {
-  border-radius: 11px;
-  background: linear-gradient(115deg, #304d9a, #263c83);
-  color: #fff;
-  box-shadow: 0 3px 10px rgba(38, 60, 131, 0.12);
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--on-button);
 }
 .sub-button,
-.icon-button,
 .dialog-back {
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 11px;
-}
-.icon-button {
-  width: 44px;
-  padding: 0;
-  color: var(--text);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .search,
 select,
@@ -237,9 +216,8 @@ input,
 textarea,
 .medal-picker-button {
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 8px;
   background: var(--surface);
-  box-shadow: none;
 }
 input:focus,
 select:focus,
@@ -252,9 +230,8 @@ textarea:focus,
 .admin-tabs button,
 .feedback-history-card {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--surface);
-  box-shadow: none;
 }
 .menu-modal .setting-row:hover,
 .setting-row:hover {
@@ -284,6 +261,6 @@ textarea,
 
 @media (hover: hover) {
   .main-button:hover {
-    filter: brightness(1.08);
+    opacity: 0.86;
   }
 }

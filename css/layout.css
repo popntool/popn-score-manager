@@ -1,4 +1,4 @@
-/* Page frame: top bar, player bar, tabs and panels. */
+/* Page frame: top bar with the ratings, main tabs and panels. */
 footer {
   padding: 20px 16px 28px;
   text-align: center;
@@ -6,159 +6,168 @@ footer {
   font-size: 0.78rem;
 }
 .page-shell {
-  width: min(1120px, calc(100% - 24px));
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 0 24px;
+  padding: 0 0 12px;
 }
 .topbar {
-  padding: 7px max(16px, calc((100% - 1120px) / 2));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: var(--header);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 20;
-  min-height: 58px;
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 3px 18px rgba(31, 53, 112, 0.04);
+  height: var(--header-height);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--page);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1120px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 8px 0 16px;
 }
 .brand {
+  flex: none;
+}
+.psm-mark,
+.psm-wordmark {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--text);
+}
+.player-ratings {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  gap: 18px;
+  min-width: 0;
+  white-space: nowrap;
 }
-.player-bar {
-  gap: 10px;
-  padding: 10px 13px;
-  margin-bottom: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  position: relative;
-  overflow: hidden;
-}
-.player-bar small,
-.panel-heading small {
-  font-weight: 900;
-  letter-spacing: 0.09em;
-  color: var(--muted);
-}
-.tabs {
+.player-rating {
   display: grid;
-  gap: 6px;
-  margin-bottom: 9px;
-  padding: 5px;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  gap: 1px;
+}
+.player-rating small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+.player-rating strong {
+  font-family: var(--number-font);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.header-actions {
+  display: flex;
+  margin-left: auto;
+}
+.header-button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+}
+
+/* Main tabs: along the bottom on phones, inside the top bar on wide screens. */
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: var(--nav-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--line);
+  background: var(--page);
 }
 .tabs button {
-  min-height: 46px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-weight: 900;
-  border-radius: 10px;
-  transition:
-    background-color 0.16s,
-    color 0.16s;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.tabs button.active {
+  color: var(--text);
+}
+.tabs button.active .ui-icon {
+  stroke-width: 2.5;
 }
 .panel {
-  background: var(--surface);
-  padding: 14px;
+  padding: 12px 16px;
+}
+#scoresPanel,
+#popclassPanel {
+  padding: 0;
 }
 .panel-heading {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
   align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 .panel-heading > div:first-child {
   display: grid;
   gap: 2px;
 }
-.tabs.has-admin {
-  grid-template-columns: repeat(4, 1fr);
-}
-.player-bar .player-identity {
-  display: none;
-}
-.player-ratings {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
-  min-width: 0;
-  text-align: center;
-  white-space: nowrap;
-}
-.player-ratings > span {
-  display: grid;
-  grid-template-rows: auto auto;
-  place-items: center;
-  align-content: center;
-  gap: 2px;
-  min-width: 0;
-  padding: 0 12px;
-  text-align: center;
-}
-.player-ratings .player-official-class {
-  border-right: 1px solid var(--line);
-  border-color: var(--line);
-}
-.player-ratings small {
-  font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  line-height: 1.15;
-}
-.player-ratings strong {
-  font-size: 1.14rem;
-  font-weight: 900;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.035em;
-}
-.topbar .brand-wordmark {
-  min-width: 0;
-  flex: none;
-}
-.psm-wordmark {
-  display: block;
-  object-fit: contain;
-  object-position: left center;
-  max-width: 100%;
-  height: auto;
-}
-.psm-wordmark-header {
-  width: 200px;
-}
-.player-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: linear-gradient(var(--pink), var(--blue));
-}
 .panel-heading h1 {
   margin: 0;
-  font-size: clamp(1.16rem, 3.5vw, 1.48rem);
-  font-weight: 750;
-  line-height: 1.35;
-  letter-spacing: -0.035em;
   color: var(--text);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 .panel-heading small {
+  color: var(--muted);
   font-size: 0.68rem;
   font-weight: 650;
-  letter-spacing: 0.11em;
-  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+#popclassPanel .panel-heading {
+  margin: 0;
+  padding: 10px 16px 0;
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    top: env(safe-area-inset-top, 0px);
+    right: calc(max(0px, (100% - 1120px) / 2) + 112px);
+    bottom: auto;
+    left: auto;
+    width: 440px;
+    height: 59px;
+    padding: 0;
+    border: 0;
+  }
+  .tabs button {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .page-shell {
+    padding-top: 10px;
+  }
 }

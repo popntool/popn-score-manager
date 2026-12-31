@@ -1,18 +1,13 @@
 /* Dialog shell and menu. This file owns the frame, header, shared controls and spacing of every menu screen;
    content that belongs to one screen is styled in that screen's file. */
-.score-list,
-.user-list {
-  display: grid;
-  gap: 7px;
-}
 dialog {
   width: min(520px, calc(100% - 24px));
   padding: 0;
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 12px;
   background: var(--surface);
-  box-shadow: 0 24px 70px rgba(12, 25, 57, 0.22);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
 }
 dialog form {
   position: relative;
@@ -41,7 +36,6 @@ dialog label {
   z-index: 2;
   border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: 0 2px 8px rgba(31, 53, 112, 0.06);
 }
 .dialog-actions {
   justify-content: flex-end;
@@ -106,8 +100,7 @@ body > .psm-floating-medal-picker > .compact-medal-option .compact-medal-empty {
   transform: scale(0.995);
 }
 dialog::backdrop {
-  background: rgba(14, 25, 52, 0.52);
-  backdrop-filter: blur(5px);
+  background: rgba(8, 10, 16, 0.62);
 }
 #usersPanel .search,
 #usersPanel .search input,
@@ -157,20 +150,18 @@ dialog::backdrop {
   justify-content: center;
   gap: 6px;
   padding: 8px 7px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 0;
+  border-radius: 8px;
   background: var(--surface-2);
   color: var(--text);
   text-decoration: none;
   text-align: center;
   cursor: pointer;
   transition:
-    border-color 0.15s,
     background-color 0.15s;
 }
 #menuDialog .menu-tile:is(:hover, :focus-visible) {
-  border-color: var(--focus);
-  background: var(--surface);
+  background: var(--line);
 }
 #menuDialog .menu-tile:focus-visible {
   outline: 2px solid var(--focus);
@@ -184,7 +175,7 @@ dialog::backdrop {
   width: 28px;
   height: 28px;
   box-sizing: border-box;
-  color: var(--navy);
+  color: var(--text);
 }
 #menuDialog .menu-icon-sprite {
   position: absolute;
@@ -243,8 +234,7 @@ dialog.psm-child-dialog {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  border-radius: 12px;
 }
 
 /* Forms placed directly inside a dialog do not add a second inset. */
@@ -291,7 +281,7 @@ dialog.psm-child-dialog :is(.account-dialog-header, .menu-fixed-header) :is(.dia
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 8px;
   box-shadow: none;
   line-height: 1.2;
   font-size: 0.92rem;
@@ -317,8 +307,8 @@ dialog.psm-child-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not
   max-width: 100%;
   min-height: 40px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--page);
+  border-radius: 8px;
+  background: var(--field-fill);
   color: var(--text);
   font-size: 1rem;
 }
@@ -326,13 +316,13 @@ dialog.psm-child-dialog :is(.main-button, .sub-button) {
   box-sizing: border-box;
   min-height: 40px;
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 800;
 }
 dialog.psm-child-dialog .main-button {
-  background: var(--navy);
-  color: #fff;
+  background: var(--button);
+  color: var(--on-button);
 }
 dialog.psm-child-dialog .sub-button {
   background: var(--surface-2);

@@ -1,8 +1,9 @@
-import { currentUser } from "../api/auth.js?v=20261231005";
-import { saveScore } from "../api/scores.js?v=20261231005";
-import { invalidateUserCache } from "../api/users.js?v=20261231005";
-import { applyFilters } from "./score-filters.js?v=20261231005";
-import { $ } from "../lib/dom.js?v=20261231005";
+import { currentUser } from "../api/auth.js?v=20261231006";
+import { saveScore } from "../api/scores.js?v=20261231006";
+import { invalidateUserCache } from "../api/users.js?v=20261231006";
+import { applyFilters } from "./score-filters.js?v=20261231006";
+import { songHero } from "./song-card.js?v=20261231006";
+import { $ } from "../lib/dom.js?v=20261231006";
 import {
   COOL_PERFECT,
   MEDALS,
@@ -12,19 +13,12 @@ import {
   isCoolPerfect,
   medalFromClearStatus,
   medalInfo,
-} from "../lib/medals.js?v=20261231005";
-import { rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231005";
-import { refreshAuth } from "../session.js?v=20261231005";
-import { state } from "../state.js?v=20261231005";
+} from "../lib/medals.js?v=20261231006";
+import { rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231006";
+import { refreshAuth } from "../session.js?v=20261231006";
+import { state } from "../state.js?v=20261231006";
 
 let selectedSong = null;
-function resizeManualTitle() {
-  const el = $("#songTitleInput");
-  if (!el) return;
-  el.style.height = "auto";
-  el.style.height = `${Math.max(38, el.scrollHeight)}px`;
-}
-
 function setHistoryInput(row) {
   const input = $("#manualHistoryScore"),
     stored = Math.max(Number(row?.official_score) || 0, Number(row?.manual_history_score) || 0),
@@ -116,11 +110,10 @@ async function openScoreEditor(button) {
     alert("スコアを登録するにはログインしてください。");
     return;
   }
-  const row = state.scores.find((x) => x.id === button.dataset.editScore);
+  const row = state.scores.find((x) => String(x.id) === button.dataset.editScore);
   if (!row) return;
   selectedSong = row;
-  $("#songGenreInput").value = row.genre;
-  $("#songTitleInput").value = `${row.title} / ${row.chart} ${row.level}`;
+  $("#manualHero").innerHTML = songHero(row);
   $("#manualArtist").textContent = row.artist || "－";
   $("#manualArtist").title = row.artist || "";
   $("#manualArtist").hidden = false;
@@ -130,8 +123,6 @@ async function openScoreEditor(button) {
   $("#manualWikiDifficulty").textContent = row.wiki_difficulty_text || "未設定";
   $("#manualWikiDifficulty").title = row.wiki_difficulty_text || "未設定";
   $("#manualWikiDifficulty").hidden = false;
-  $("#songGenreInput").disabled = true;
-  $("#songTitleInput").disabled = true;
   setHistoryInput(row);
   $("#historyScoreGuide").textContent = "選択中のゲームバージョンのスコアが上回る場合は同じ値を表示します";
   $("#manualScoreInput").value = row.version_score || 0;
@@ -142,7 +133,6 @@ async function openScoreEditor(button) {
   $("#manualError").textContent = "";
   $("#manualDialog h2").textContent = "登録スコアを編集";
   $("#manualDialog").showModal();
-  requestAnimationFrame(resizeManualTitle);
 }
 
 function chooseMedal(code, mirror = true) {
@@ -202,7 +192,6 @@ export const EMPTY_OPTION = '<span class="compact-medal-empty" aria-hidden="true
 export function initScoreEditor() {
   $("#manualScoreInput").addEventListener("input", updateRankPreview);
   $("#manualHistoryScore").addEventListener("input", updateRankPreview);
-  $("#songTitleInput").addEventListener("input", resizeManualTitle);
   $("#manualForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!selectedSong) {
@@ -249,20 +238,18 @@ export function initScoreEditor() {
       $("#manualError").textContent = error.message || error;
     }
   });
-  $("#scoreList").addEventListener("click", async (event) => {
+  $("#scoreList").addEventListener("click", (event) => {
     const pager = event.target.closest("[data-score-page]");
     if (pager && !pager.disabled) {
       state.scorePage = Number(pager.dataset.scorePage);
       applyFilters(false);
       $("#scoreList").scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
     }
-    const button = event.target.closest("[data-edit-score]");
-    if (button) await openScoreEditor(button);
   });
-  $("#popclassContent").addEventListener("click", async (event) => {
-    const button = event.target.closest("[data-edit-score]");
-    if (button) await openScoreEditor(button);
+  $("#songDetailEdit").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    $("#songDetailDialog").close();
+    await openScoreEditor(button);
   });
   $("#currentMedalPicker").innerHTML = medalPickerHtml("current-medal");
   $("#currentMedalPickerButton").addEventListener("click", () => {

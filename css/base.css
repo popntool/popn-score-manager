@@ -1,5 +1,19 @@
 /* Theme colours and element defaults. Every colour used by more than one screen is a variable here. */
 
+/* Condensed figures for scores and ratings (OFL, see assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-700.woff2") format("woff2");
+}
+
 /* Official chart palette: single source for chart badges across score and sync lists. */
 :root {
   font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
@@ -9,6 +23,9 @@
   --chart-normal: #33b75d;
   --chart-hyper: #efbd31;
   --chart-ex: #e9478e;
+  --number-font: "Barlow Semi Condensed", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --header-height: calc(60px + env(safe-area-inset-top, 0px));
+  --nav-height: calc(62px + env(safe-area-inset-bottom, 0px));
 }
 * {
   box-sizing: border-box;
@@ -55,6 +72,22 @@ code {
 [hidden] {
   display: none !important;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ui-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 body.modal-open {
   position: fixed;
   left: 0;
@@ -63,56 +96,44 @@ body.modal-open {
   overflow: hidden;
   touch-action: none;
 }
+html[data-theme="light"] {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f2f4;
+  --text: #111318;
+  --muted: #5d6370;
+  --line: #e3e5ea;
+  --field-fill: #f1f2f4;
+  --button: #111318;
+  --on-button: #ffffff;
+  --focus: #176fb5;
+  --gold: #8a5a00;
+  --danger: #b3263f;
+  --shadow: none;
+  --pink: #f7b3cf;
+  --blue: #9dcdf0;
+  --yellow: #efbd31;
+  --green: #86dba8;
+}
 html[data-theme="dark"] {
   color-scheme: dark;
-  --page: #11182b;
-  --surface: #1b2540;
-  --surface-2: #25304e;
-  --header: #1b2540;
-  --text: #f5f7ff;
-  --muted: #b1bdd8;
-  --navy: #f5f7ff;
-  --line: #39496b;
-  --pink: #ff709c;
-  --blue: #66c5fa;
-  --yellow: #ffda6a;
+  --page: #0c0e13;
+  --surface: #14171e;
+  --surface-2: #1f232c;
+  --text: #f4f5f7;
+  --muted: #a3a9b6;
+  --line: #2b303b;
+  --field-fill: #1f232c;
+  --button: #f4f5f7;
+  --on-button: #111318;
+  --focus: #8fd0ff;
+  --gold: #ffcf40;
+  --danger: #ff8fa3;
+  --shadow: none;
+  --pink: #f7a6c6;
+  --blue: #8fcaf2;
+  --yellow: #ffcf40;
   --green: #8cddb0;
-  --focus: #7bbdff;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
-  --field-fill: #24345e;
-  --admin-history-bg: #203652;
-  --admin-history-pill: #284d70;
-  --admin-history-label: #8fd0ff;
-  --admin-current-bg: #472b45;
-  --admin-current-pill: #63364f;
-  --admin-current-label: #ff9ec5;
-}
-html[data-theme="light"] {
-  --page: #f5f7ff;
-  --surface: #ffffff;
-  --surface-2: #f3f5ff;
-  --header: #ffffff;
-  --text: #19254a;
-  --muted: #69748e;
-  --navy: #263c83;
-  --line: #dce3f4;
-  --pink: #ff638f;
-  --blue: #6ccaff;
-  --yellow: #ffda5c;
-  --green: #86dba8;
-  --focus: #3574e7;
-  --shadow: 0 8px 28px rgba(31, 53, 112, 0.055);
-  --field-fill: #f5f7ff;
-  --admin-history-bg: #eef8ff;
-  --admin-history-pill: #d8efff;
-  --admin-history-label: #1979c8;
-  --admin-current-bg: #fff0f7;
-  --admin-current-pill: #ffd9ea;
-  --admin-current-label: #e94b8a;
-}
-html[data-theme="dark"] .main-button {
-  background: #405fb0;
-  color: #fff;
 }
 button:not(:disabled) {
   -webkit-tap-highlight-color: transparent;

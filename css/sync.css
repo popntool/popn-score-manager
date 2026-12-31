@@ -12,7 +12,7 @@
 .sync-status,
 .sync-step {
   padding: 11px;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .sync-status {
   font-weight: 900;
@@ -32,8 +32,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--blue);
-  color: #fff;
+  background: var(--button);
+  color: var(--on-button);
 }
 .sync-step h3 {
   margin: 0 0 5px;
@@ -49,21 +49,21 @@
   place-items: center;
   width: 100%;
   min-height: 42px;
-  border-radius: 9px;
+  border-radius: 8px;
   font-weight: 900;
 }
 .sync-lead,
 .sync-status {
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   background: var(--surface-2);
 }
 .sync-step button {
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
 }
 .official-link {
-  border: 2px solid var(--line);
-  background: var(--blue);
-  color: #fff;
+  border: 1px solid var(--line);
+  background: var(--button);
+  color: var(--on-button);
 }
 
 /* Songs updated by a sync. */
@@ -75,66 +75,36 @@
   background: transparent;
   overflow: visible;
 }
-.sync-update-dialog::backdrop {
-  background: rgba(18, 31, 68, 0.58);
-  backdrop-filter: blur(2px);
-}
 .sync-update-modal {
   position: relative;
   overflow: hidden;
-  border: 2px solid #f3cf5a;
-  border-radius: 26px;
-  background: linear-gradient(180deg, #fff8c9 0, #fffdf5 28%, #fffdf8 100%);
-  box-shadow: 0 20px 60px rgba(11, 28, 69, 0.28);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
   color: var(--text);
 }
 .sync-update-head {
-  padding: 26px 28px 18px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 20% 15%, #fff4a8 0 3px, transparent 4px),
-    radial-gradient(circle at 82% 24%, #ffd34d 0 4px, transparent 5px), linear-gradient(135deg, #fff9d4, #fff2a7);
+  padding: 18px 16px 12px;
+  border-bottom: 1px solid var(--line);
 }
 .sync-update-title-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
 }
 .sync-update-title-row h2 {
   margin: 0;
-  color: #24438d;
-  font-size: clamp(2rem, 7vw, 3rem);
-  font-weight: 950;
-  letter-spacing: 0.03em;
-  text-shadow: 2px 2px 0 #fff;
-}
-.sync-update-title-row h2::first-letter {
-  color: #ff4f91;
+  font-size: 1.3rem;
 }
 .sync-update-count {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 5px 12px;
-  border: 2px solid #ffb7cf;
-  border-radius: 999px;
-  background: #fff;
-  color: #e83278;
-  font-size: 0.95rem;
-  font-weight: 900;
+  font-family: var(--number-font);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 .sync-update-head p {
-  margin: 10px 0 0;
-  color: #24438d;
-  font-weight: 800;
-}
-.sync-update-close {
-  top: 12px;
-  right: 12px;
-  background: #fff;
-  box-shadow: 0 4px 12px #20366c26;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 .sync-update-list {
   display: grid;
@@ -146,10 +116,7 @@
 .sync-update-item {
   display: grid;
   gap: 14px;
-  border: 1px solid #f0dfaa;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 3px 10px rgba(36, 67, 141, 0.07);
+  border-bottom: 1px solid var(--line);
 }
 .sync-update-top {
   display: grid;
@@ -164,18 +131,13 @@
 .sync-update-banner {
   display: block;
   object-fit: contain;
-  border: 1px solid #d8e1f4;
-  border-radius: 10px;
-  background: #fff;
   box-sizing: border-box;
 }
 .sync-update-no-banner {
   display: grid;
   place-items: center;
-  border: 1px solid #d8e1f4;
-  border-radius: 10px;
-  background: #f7fbff;
-  color: #ff6da5;
+  background: var(--surface-2);
+  color: var(--muted);
   font-size: 22px;
   font-weight: 900;
 }
@@ -184,7 +146,6 @@
   grid-template-rows: auto auto;
   align-self: stretch;
   min-width: 0;
-  border-radius: 11px;
   overflow: hidden;
   background: transparent;
 }
@@ -213,8 +174,8 @@
   background: var(--chart-light);
 }
 .sync-update-level {
-  background: transparent;
-  color: #141414;
+  color: var(--text);
+  font-family: var(--number-font);
 }
 .sync-update-song-title {
   min-width: 0;
@@ -223,7 +184,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  color: #172c65;
+  color: var(--text);
   line-height: 1.35;
   word-break: break-word;
 }
@@ -247,7 +208,7 @@
 }
 .sync-update-heading-cell:nth-child(2),
 .sync-update-value-cell:nth-child(2) {
-  border-left: 1px dashed #d6deee;
+  border-left: 1px solid var(--line);
 }
 .sync-update-heading-cell {
   min-height: 30px;
@@ -259,10 +220,7 @@
   align-items: center;
   justify-content: center;
   min-height: 30px;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: #eef0f4;
-  color: #59677f;
+  color: var(--muted);
   font-size: 0.78rem;
   font-weight: 800;
   white-space: nowrap;
@@ -278,15 +236,16 @@
   white-space: nowrap;
 }
 .sync-update-score-value b {
-  color: #1f376f;
+  color: var(--text);
+  font-family: var(--number-font);
   line-height: 1;
 }
 .sync-update-score-value .is-new {
-  color: #eb3f7d;
+  color: var(--gold);
 }
 .sync-update-score-value > span,
 .sync-update-arrow {
-  color: #8794aa;
+  color: var(--muted);
   font-weight: 900;
 }
 .sync-update-medal-value {
@@ -307,8 +266,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #edf0f5;
-  color: #758198;
+  color: var(--muted);
   font-weight: 900;
 }
 .sync-update-actions {
@@ -317,10 +275,7 @@
   justify-content: center;
 }
 .sync-update-actions .main-button {
-  min-width: 180px;
-  border-radius: 999px;
-  background: #ff4f91;
-  box-shadow: 0 5px 0 #d72f70;
+  width: 100%;
 }
 
 /* Records a sync could not save. */
@@ -331,10 +286,6 @@
   border: 0;
   background: transparent;
 }
-.sync-failure-dialog::backdrop {
-  background: rgba(18, 31, 68, 0.58);
-  backdrop-filter: blur(2px);
-}
 .sync-failure-modal {
   position: relative;
   max-height: min(82vh, 760px);
@@ -343,10 +294,9 @@
   flex-direction: column;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--surface, #fff);
+  border-radius: 12px;
+  background: var(--surface);
   color: var(--text);
-  box-shadow: 0 20px 60px rgba(11, 28, 69, 0.28);
 }
 .sync-failure-modal h2 {
   margin: 0 42px 10px 0;
@@ -375,8 +325,8 @@
 .sync-failure-item {
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface-2, #f7f9fd);
+  border-radius: 8px;
+  background: var(--surface-2);
 }
 .sync-failure-title {
   display: flex;
@@ -392,9 +342,7 @@
 .sync-failure-title span {
   display: inline-flex;
   padding: 2px 8px;
-  border-radius: 999px;
-  background: #e8efff;
-  color: #294d87;
+  background: var(--line);
   font-size: 0.72rem;
   font-weight: 900;
 }
@@ -421,7 +369,7 @@
 .sync-failure-values span {
   padding: 3px 8px;
   border-radius: 8px;
-  background: var(--surface, #fff);
+  background: var(--surface);
   font-size: 0.78rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -440,7 +388,7 @@
   margin-top: 6px;
   padding: 8px;
   border-radius: 8px;
-  background: rgba(80, 94, 125, 0.09);
+  background: var(--surface);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: var(--text);
@@ -512,12 +460,6 @@ dialog.psm-child-dialog
   .sync-update-dialog {
     width: calc(100vw - 14px);
   }
-  .sync-update-modal {
-    border-radius: 22px;
-  }
-  .sync-update-head {
-    padding: 20px 16px 14px;
-  }
   .sync-update-list {
     padding: 10px;
     gap: 10px;
@@ -559,7 +501,6 @@ dialog.psm-child-dialog
   }
   .sync-update-heading-cell span {
     min-height: 26px;
-    padding: 2px 8px;
     font-size: 0.7rem;
   }
   .sync-update-value-cell {
@@ -567,10 +508,10 @@ dialog.psm-child-dialog
     gap: 6px;
   }
   .sync-update-score-value b {
-    font-size: 0.88rem;
+    font-size: 1.05rem;
   }
   .sync-update-score-value .is-new {
-    font-size: 0.96rem;
+    font-size: 1.3rem;
   }
   .sync-update-medal img {
     width: 34px;
@@ -582,16 +523,6 @@ dialog.psm-child-dialog
   .sync-update-actions {
     padding: 0 10px 12px;
   }
-  .sync-update-title-row {
-    gap: 8px;
-  }
-  .sync-update-count {
-    min-height: 30px;
-    padding: 3px 9px;
-  }
-  .sync-update-head p {
-    font-size: 0.86rem;
-  }
 }
 
 @media (max-width: 560px) {
@@ -601,7 +532,7 @@ dialog.psm-child-dialog
   .sync-failure-modal {
     max-height: 86vh;
     padding: 18px 14px;
-    border-radius: 20px;
+    border-radius: 8px;
   }
   .sync-failure-meta {
     grid-template-columns: 70px minmax(0, 1fr);

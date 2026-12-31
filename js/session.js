@@ -1,19 +1,19 @@
-import { isAdmin, loadVersions } from "./api/admin.js?v=20261231005";
-import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231005";
-import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231005";
-import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231005";
-import { loadRivals } from "./api/rivals.js?v=20261231005";
-import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231005";
-import { isConfigured } from "./api/supabase.js?v=20261231005";
-import { invalidateUserCache } from "./api/users.js?v=20261231005";
-import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231005";
-import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231005";
-import { setTheme } from "./features/settings.js?v=20261231005";
-import { activeTab } from "./features/tabs.js?v=20261231005";
-import { refreshUsers } from "./features/users.js?v=20261231005";
-import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231005";
-import { $, escapeHtml } from "./lib/dom.js?v=20261231005";
-import { state } from "./state.js?v=20261231005";
+import { isAdmin, loadVersions } from "./api/admin.js?v=20261231006";
+import { currentUser, discardRejectedSession, loadMyProfile } from "./api/auth.js?v=20261231006";
+import { loadCatalogRevision, loadScoreCatalogCached } from "./api/catalog-cache.js?v=20261231006";
+import { saveMyPsrSummary } from "./api/psr-summary.js?v=20261231006";
+import { loadRivals } from "./api/rivals.js?v=20261231006";
+import { HIGH_CHEERS_SLUG } from "./api/scores.js?v=20261231006";
+import { isConfigured } from "./api/supabase.js?v=20261231006";
+import { invalidateUserCache } from "./api/users.js?v=20261231006";
+import { populateAdminMasterFilters } from "./features/admin/index.js?v=20261231006";
+import { applyFilters, populateVersionFilter } from "./features/score-filters.js?v=20261231006";
+import { setTheme } from "./features/settings.js?v=20261231006";
+import { activeTab } from "./features/tabs.js?v=20261231006";
+import { refreshUsers } from "./features/users.js?v=20261231006";
+import { clearViewState, openRestoredTab, restoreViewState } from "./features/view-state.js?v=20261231006";
+import { $, escapeHtml } from "./lib/dom.js?v=20261231006";
+import { state } from "./state.js?v=20261231006";
 
 let preferenceUserId = null,
   scoreLoadKey = "",
@@ -81,7 +81,6 @@ async function performRefreshAuth(resetPage = true) {
     $("#officialPopnClass").textContent = "－";
     state.isAdmin = false;
     adminCheckedUserId = null;
-    document.body.classList.remove("score-card-responsive");
     state.scores = [];
     scoreLoadKey = "";
     state.scoreDataDirty = true;
@@ -128,10 +127,7 @@ async function performRefreshAuth(resetPage = true) {
       state.isAdmin = await adminTask;
       adminCheckedUserId = user.id;
     }
-    $("#adminTabButton").hidden = !state.isAdmin;
     document.querySelectorAll(".admin-only").forEach((x) => (x.hidden = !state.isAdmin));
-    document.querySelector(".tabs").classList.toggle("has-admin", state.isAdmin);
-    document.body.classList.add("score-card-responsive");
     const nextScoreKey = `${user.id}|${state.selectedGameVersion?.id || ""}`;
     if (isConfigured && (state.scoreDataDirty || scoreLoadKey !== nextScoreKey || !state.scores.length)) {
       window.psmLoading?.status("曲データを読み込んでいます", 58);

@@ -132,7 +132,7 @@
   object-fit: contain;
   border: 1px solid var(--line);
   border-radius: 5px;
-  color: #76809b;
+  color: var(--muted);
   font-size: 0.68rem;
   font-weight: 900;
   background: var(--page) !important;

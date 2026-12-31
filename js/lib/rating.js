@@ -1,4 +1,4 @@
-import { isFailedMedal } from "./medals.js?v=20261231005";
+import { isFailedMedal } from "./medals.js?v=20261231006";
 
 const truncate2 = (value) => Math.floor((Number(value) || 0) * 100 + Number.EPSILON) / 100;
 export function songPopClass(row, score = row?.version_score, currentClearStatus = row?.current_clear_status) {
@@ -45,27 +45,49 @@ export function popClassSelection(rows) {
   return { current, other, total };
 }
 
+// Best first: rank and the lowest score that earns it.
+const RANK_THRESHOLDS = [
+  ["S+", 99000],
+  ["S", 98000],
+  ["AAA", 95000],
+  ["AA+", 93000],
+  ["AA", 90000],
+  ["A+", 86000],
+  ["A", 82000],
+  ["B+", 77000],
+  ["B", 72000],
+  ["C", 62000],
+  ["D", 50000],
+  ["E", 0],
+];
+
 export function rankFromScore(score, medalCode = "none") {
   const n = Math.max(0, Math.min(100000, Number(score) || 0)),
     medal = String(medalCode || "none").toLowerCase(),
     cleared = medal !== "none" && !isFailedMedal(medal);
-  let result;
-  if (n >= 99000) result = "S+";
-  else if (n >= 98000) result = "S";
-  else if (n >= 95000) result = "AAA";
-  else if (n >= 93000) result = "AA+";
-  else if (n >= 90000) result = "AA";
-  else if (n >= 86000) result = "A+";
-  else if (n >= 82000) result = "A";
-  else if (n >= 77000) result = "B+";
-  else if (n >= 72000) result = "B";
-  else if (n >= 62000) result = "C";
-  else if (n >= 50000) result = "D";
-  else result = "E";
+  const result = RANK_THRESHOLDS.find(([, from]) => n >= from)[0];
   return !cleared && ["S+", "S", "AAA", "AA+", "AA"].includes(result) ? "A+" : result;
 }
 
-// Best first.
-export const RANKS = ["S+", "S", "AAA", "AA+", "AA", "A+", "A", "B+", "B", "C", "D", "E"];
+// Distance to the next rank. An uncleared score stops at A+ however high it is.
+export function rankProgress(score, medalCode) {
+  const n = Math.max(0, Math.min(100000, Number(score) || 0)),
+    rank = rankFromScore(n, medalCode),
+    byScore = RANK_THRESHOLDS.findIndex(([, from]) => n >= from);
+  if (rank !== RANK_THRESHOLDS[byScore][0])
+    return { from: rank, to: RANK_THRESHOLDS[byScore][0], percent: 100, remaining: 0, needsClear: true };
+  if (byScore === 0) return { from: rank, to: "", percent: 100, remaining: 0, needsClear: false };
+  const start = RANK_THRESHOLDS[byScore][1],
+    [to, target] = RANK_THRESHOLDS[byScore - 1];
+  return {
+    from: rank,
+    to,
+    percent: Math.floor(((n - start) / (target - start)) * 100),
+    remaining: target - n,
+    needsClear: false,
+  };
+}
+
+export const RANKS = RANK_THRESHOLDS.map(([rank]) => rank);
 
 export const rankImageUrl = (rank) => `./assets/ranks/${rank.replace("+", "plus").toLowerCase()}.png`;
