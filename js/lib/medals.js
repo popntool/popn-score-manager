@@ -106,6 +106,32 @@ export function storedCurrentMedalCode(row) {
 export const isNoPlay = (row) =>
   Number(row.score) <= 0 && Number(row.version_score) <= 0 && canonicalMedalCode(row.medal_code) === "none";
 
+const CLEAR_GROUPS = [
+  ["cool-perfect", "COOL", ["cool_perfect"]],
+  ["perfect", "PERFECT", ["perfect"]],
+  ["full-combo", "FC", ["full_combo"]],
+  ["clear", "CLEAR", ["clear"]],
+  ["easy", "EASY", ["easy", "long_off"]],
+  ["failed", "FAILED", ["failed"]],
+];
+
+// All-time medals counted in wider groups. Groups without a chart are left out.
+export function clearGroups(rows) {
+  const counts = {};
+  for (const row of rows) {
+    if (isNoPlay(row)) continue;
+    const code = canonicalMedalCode(row.medal_code);
+    if (code === "none" && !isCoolPerfect(row.score)) continue;
+    const status = isCoolPerfect(row.score) ? "cool_perfect" : clearStatusFromMedal(code);
+    counts[status] = (counts[status] || 0) + 1;
+  }
+  return CLEAR_GROUPS.map(([key, label, statuses]) => ({
+    key,
+    label,
+    count: statuses.reduce((sum, status) => sum + (counts[status] || 0), 0),
+  })).filter(({ count }) => count);
+}
+
 // All-time medal counts in display order: COOL PERFECT, each medal, no medal, NO PLAY.
 export function medalStats(rows) {
   const played = rows.filter((row) => !isNoPlay(row)),

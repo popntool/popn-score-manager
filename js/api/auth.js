@@ -1,4 +1,4 @@
-import { db, requireDb } from "./supabase.js?v=20261231013";
+import { db, requireDb } from "./supabase.js?v=20261231014";
 
 const USERNAME_DOMAIN = "users.popn-score-manager.local";
 const clean = (value) => String(value || "").trim();

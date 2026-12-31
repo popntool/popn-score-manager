@@ -1,5 +1,5 @@
-import { fetchAllRows, isMissingTable, requireDb } from "./supabase.js?v=20261231013";
-import { downloadBlob } from "../lib/files.js?v=20261231013";
+import { fetchAllRows, isMissingTable, requireDb } from "./supabase.js?v=20261231014";
+import { downloadBlob } from "../lib/files.js?v=20261231014";
 
 const halfSpace = (value) => String(value ?? "").replaceAll("　", " ");
 export async function importSongMaster(file) {
