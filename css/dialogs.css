@@ -238,8 +238,10 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   position: relative;
   z-index: 1;
   display: grid;
+  align-content: center;
   gap: 8px;
-  padding: 16px;
+  min-height: 119px;
+  padding: 12px 16px;
 }
 .menu-player-name {
   overflow: hidden;
@@ -253,13 +255,6 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
 .menu-player .player-rating strong {
   font-size: 36px;
   line-height: 36px;
-}
-.menu-sync {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 6px;
 }
 .menu-section-title {
   margin: 20px 0 4px;

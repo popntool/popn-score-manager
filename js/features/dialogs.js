@@ -68,7 +68,7 @@ function openMenu() {
   $("#menuPlayerName").textContent = $("#playerName").textContent;
   $("#menuPlayerPsr").textContent = $("#totalPopClass").textContent;
   $("#menuPlayerClass").textContent = $("#officialPopnClass").textContent;
-  fillBannerWall($("#menuPlayerWall"), 9);
+  fillBannerWall($("#menuPlayerWall"), 6);
   $("#menuDialog").showModal();
 }
 
