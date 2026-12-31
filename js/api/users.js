@@ -1,5 +1,5 @@
-import { createMatcher, foldText } from "../lib/search-text.js?v=20261231023";
-import { requireDb } from "./supabase.js?v=20261231023";
+import { createMatcher, foldText } from "../lib/search-text.js?v=20261231024";
+import { requireDb } from "./supabase.js?v=20261231024";
 
 // Public user summaries change far less often than search text. Fetch the version's
 // public list once, cache it briefly, and filter username searches locally. This

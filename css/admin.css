@@ -170,6 +170,8 @@
 }
 .request-chart {
   display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .admin-no-image {
   display: grid;

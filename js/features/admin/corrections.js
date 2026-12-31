@@ -1,10 +1,10 @@
-import { decideSyncCorrection } from "../../api/admin.js?v=20261231023";
-import { invalidateUserCache } from "../../api/users.js?v=20261231023";
-import { refreshAdminNotices } from "./index.js?v=20261231023";
-import { renderAdmin } from "./list.js?v=20261231023";
-import { askConfirm } from "../dialogs.js?v=20261231023";
-import { $ } from "../../lib/dom.js?v=20261231023";
-import { state } from "../../state.js?v=20261231023";
+import { decideSyncCorrection } from "../../api/admin.js?v=20261231024";
+import { invalidateUserCache } from "../../api/users.js?v=20261231024";
+import { refreshAdminNotices } from "./index.js?v=20261231024";
+import { renderAdmin } from "./list.js?v=20261231024";
+import { askConfirm } from "../dialogs.js?v=20261231024";
+import { $ } from "../../lib/dom.js?v=20261231024";
+import { state } from "../../state.js?v=20261231024";
 
 // Correction requests: approve/reject one, or every checked row.
 function correctionField(attribute, id) {
@@ -34,7 +34,7 @@ async function decideCorrections(ids, decision) {
   await renderAdmin();
   await refreshAdminNotices();
   alert(
-    `${done}件を${decision === "approved" ? "承認" : "却下"}しました。${failed.length ? `\n処理できなかった依頼：${failed.length}件\n${[...new Set(failed)].join("\n")}` : ""}`,
+    `${done}件を${decision === "approved" ? "承認" : "「別の曲」と"}しました。${decision === "rejected" ? "追加するかどうかは「登録依頼」で判断してください。" : ""}${failed.length ? `\n処理できなかった依頼：${failed.length}件\n${[...new Set(failed)].join("\n")}` : ""}`,
   );
 }
 
@@ -50,7 +50,9 @@ export function initAdminCorrections() {
     }
     if (
       !(await askConfirm(
-        decision === "approved" ? "公式サイトのジャンル名を曲マスターへ反映しますか？" : "この修正依頼を却下しますか？",
+        decision === "approved"
+          ? "公式サイトのジャンル名を曲マスターへ反映しますか？"
+          : "登録済みの曲とは別の曲として扱いますか？\n曲の追加は「登録依頼」で承認できます。",
       ))
     )
       return;
@@ -72,7 +74,8 @@ export function initAdminCorrections() {
       alert("修正依頼を選択してください。");
       return;
     }
-    if (!(await askConfirm(`選択した${ids.length}件を${decision === "approved" ? "承認" : "却下"}しますか？`))) return;
+    if (!(await askConfirm(`選択した${ids.length}件を${decision === "approved" ? "承認" : "「別の曲」と"}しますか？`)))
+      return;
     batch.disabled = true;
     try {
       await decideCorrections(ids, decision);

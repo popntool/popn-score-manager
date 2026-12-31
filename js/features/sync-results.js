@@ -1,6 +1,14 @@
-import { bannerHtml, cardFoot, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231023";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231023";
-import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231023";
+import {
+  bannerHtml,
+  cardFoot,
+  chartTag,
+  currentRecord,
+  isUnplayed,
+  medalHtml,
+  rankHtml,
+} from "./song-card.js?v=20261231024";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231024";
+import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231024";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";
@@ -101,8 +109,25 @@ export function syncUpdateCard(row) {
 </article>`;
 }
 
-export function showSyncUpdates(updates) {
-  if (!updates.length) return false;
+const PENDING_REASONS = {
+  song: () => "曲が未登録",
+  chart: () => "パートが未登録",
+  level: (row) => `難易度が登録と違う（登録 ${row.current_level}）`,
+  info: () => "ジャンルかアーティストが登録と違う",
+};
+
+function pendingSection(pending) {
+  if (!pending.length) return "";
+  return `<section class="sync-pending"><h3>承認待ち ${pending.length}譜面</h3><p>管理者に依頼を送りました。承認されると自動で登録されます。</p><ul>${pending
+    .map(
+      (row) =>
+        `<li><div><b>${escapeHtml(row.title)}</b>${chartTag({ ...row, level: Number(row.level) || "" })}</div><small>${escapeHtml(PENDING_REASONS[row.reason]?.(row) || "")}</small></li>`,
+    )
+    .join("")}</ul></section>`;
+}
+
+export function showSyncUpdates(updates, pending = []) {
+  if (!updates.length && !pending.length) return false;
   const dialog = $("#syncUpdateDialog"),
     list = $("#syncUpdateList"),
     summary = $("#syncUpdateSummary");
@@ -116,19 +141,19 @@ export function showSyncUpdates(updates) {
   ]
     .map(([label, value]) => `<span class="player-rating"><small>${label}</small><strong>${value}</strong></span>`)
     .join("");
-  list.innerHTML = updates.map(syncUpdateCard).join("");
+  list.innerHTML = pendingSection(pending) + updates.map(syncUpdateCard).join("");
   dialog.hidden = false;
   dialog.showModal();
   return true;
 }
 
-export function showSyncFailures(result) {
+export function showSyncFailures(result, pending = []) {
   const dialog = $("#syncFailureDialog"),
     summary = $("#syncFailureSummary"),
     list = $("#syncFailureList");
   if (!dialog || !summary || !list) return false;
   const details = Array.isArray(result?.failed_details) ? result.failed_details : [];
-  summary.textContent = `同期は一部完了しました。保存 ${Number(result?.saved) || 0}譜面／保存できなかった譜面 ${Number(result?.failed) || 0}譜面／曲マスター未登録 ${Number(result?.unmatched) || 0}譜面です。保存できなかった譜面の記録は変更されていません。`;
+  summary.textContent = `同期は一部完了しました。保存 ${Number(result?.saved) || 0}譜面／保存できなかった譜面 ${Number(result?.failed) || 0}譜面／承認待ち ${Number(result?.unmatched) || 0}譜面です。保存できなかった譜面の記録は変更されていません。`;
   list.innerHTML = details.length
     ? details
         .map(
@@ -137,6 +162,7 @@ export function showSyncFailures(result) {
         )
         .join("")
     : '<p class="empty">失敗した譜面の詳細を取得できませんでした。</p>';
+  list.insertAdjacentHTML("beforeend", pendingSection(pending));
   dialog.showModal();
   return true;
 }
