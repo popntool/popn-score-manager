@@ -386,6 +386,56 @@ dialog input::file-selector-button {
   color: var(--danger);
   font-weight: 700;
 }
+#myPageDialog .danger-text-button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--danger);
+}
+#deleteAccountDialog > form {
+  margin: 0;
+}
+#deleteAccountName {
+  overflow-wrap: anywhere;
+}
+#deleteAccountDialog .mypage-section .delete-account-warning {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+.delete-account-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+#deleteAccountDialog .delete-account-agree {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+}
+#deleteAccountDialog .mypage-section .delete-account-agree input {
+  flex: none;
+  width: 22px;
+  min-height: 0;
+  height: 22px;
+  margin: 0;
+}
+#deleteAccountDialog .danger-solid-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #b3263f;
+  color: #fff;
+  font-weight: 700;
+}
+#deleteAccountDialog .danger-solid-button:disabled {
+  opacity: 0.6;
+}
 #displaySettingsDialog .display-settings-content {
   display: grid;
   margin: 0 calc(var(--inset) * -1);

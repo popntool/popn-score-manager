@@ -1,9 +1,9 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231029";
-import { loadUsers, searchUsers } from "../api/users.js?v=20261231029";
-import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231029";
-import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231029";
-import { rankUsers } from "../lib/user-ranking.js?v=20261231029";
-import { state } from "../state.js?v=20261231029";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231030";
+import { loadUsers, searchUsers } from "../api/users.js?v=20261231030";
+import { $, debounce, escapeHtml, pagerControls, scrollPageTo, writeClipboard } from "../lib/dom.js?v=20261231030";
+import { updateSortDirectionLabels } from "../lib/sort-labels.js?v=20261231030";
+import { rankUsers } from "../lib/user-ranking.js?v=20261231030";
+import { state } from "../state.js?v=20261231030";
 
 const PAGE_SIZE = 50;
 export const refreshUserSortLabels = () => updateSortDirectionLabels($("#userSortField"), $("#userSortOrder"));

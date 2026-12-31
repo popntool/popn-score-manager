@@ -1,4 +1,4 @@
-import { currentChanges } from "../api/update-history.js?v=20261231029";
+import { currentChanges } from "../api/update-history.js?v=20261231030";
 import {
   CARD_H,
   CARD_W,
@@ -18,10 +18,10 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20261231029";
-import { downloadBlob } from "../lib/files.js?v=20261231029";
-import { formatDateTime } from "../lib/format.js?v=20261231029";
-import { rankFromScore } from "../lib/rating.js?v=20261231029";
+} from "./common.js?v=20261231030";
+import { downloadBlob } from "../lib/files.js?v=20261231030";
+import { formatDateTime } from "../lib/format.js?v=20261231030";
+import { rankFromScore } from "../lib/rating.js?v=20261231030";
 
 export const HISTORY_IMAGE_PAGE_SIZE = 80;
 
