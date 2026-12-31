@@ -1,19 +1,19 @@
 import{isConfigured,requireDb}from"./supabase.js";
-import{levelScoreAverages}from"./average-scores.js?v=3.2.49";
-import{changePassword,changeUsername,currentUser,loadMyProfile,login,logout,onAuthChange,register,saveDisplayPreferences,saveOfficialPopnClass,savePoptomo}from"./auth.js?v=20261231002";
-import{downloadSongMaster,importSongMaster}from"./songs.js?v=3.3.3";
-import{currentMedalCode,currentMedalForNewSong,rankFromScore,saveScore,songPopClass,syncScores,diagnoseSyncMatches,diagnoseTitleOnlyMatches}from"./scores.js?v=3.3.81";
-import{loadScoreCatalogCached as loadScoreCatalog}from"./catalog-cache.js?v=3.3.81";
-import{loadUsers,invalidateUserCache}from"./users.js?v=3.3.81";
-import{saveMyPsrSummary}from"./psr-summary.js?v=3.3.81";
-import{loadRivals,toggleRival,saveVisibility,rivalSongScores}from"./rivals.js?v=3.2.49";
-import{filterScores,MEDALS,medalInfo,medalInfo as rivalMedalInfo,renderPopClass,renderScores,renderStats,renderUsers,setTheme,showTab}from"./ui.js?v=20261231002";
-import{loadBannerRequestSongs,loadFeedbackHistory,submitBannerRequest,submitFeedback,submitSongRequest}from"./requests.js?v=3.2.49";
-import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAdminTab,decideSyncCorrection,deleteFeedback,deleteUser,deleteVersion,exportUserScoresCsv,isAdmin,loadAdminNotices,loadCorrectionNoticeCounts,loadVersions,rejectBannerRequest,renderAdmin,saveSong,saveVersion,setAdminMasterFilters,setAdminPage,setAdminSearch,setAdminTab,updateStatus,uploadSongBanner}from"./admin.js?v=20261231002";
-import{loadWikiDifficulty,syncWikiDifficultyRange}from"./wiki-sync.js?v=3.2.49";
-import{shareLevelMedalImage,shareMedalDistributionImage,sharePopClassImage}from"./share.js?v=3.4.6";
-import{listPsrSnapshots,savePsrSnapshot,deletePsrSnapshot,comparePsrSnapshot}from"./psr-history.js?v=3.3.81";
-import{listUpdateHistory,getUpdateHistory,saveUpdateHistory,deleteUpdateHistory,currentChanges,renderUpdateHistoryImage,downloadHistoryImage,shareHistoryImage,HISTORY_IMAGE_PAGE_SIZE}from"./update-history.js?v=3.7.3";
+import{levelScoreAverages}from"./average-scores.js?v=20261231003";
+import{changePassword,changeUsername,currentUser,discardRejectedSession,loadMyProfile,login,logout,onAuthChange,register,saveDisplayPreferences,saveOfficialPopnClass,savePoptomo}from"./auth.js?v=20261231003";
+import{downloadSongMaster,importSongMaster}from"./songs.js?v=20261231003";
+import{currentMedalCode,currentMedalForNewSong,rankFromScore,saveScore,songPopClass,syncScores,diagnoseSyncMatches,diagnoseTitleOnlyMatches}from"./scores.js?v=20261231003";
+import{loadCatalogRevision,loadScoreCatalogCached as loadScoreCatalog}from"./catalog-cache.js?v=20261231003";
+import{loadUsers,invalidateUserCache}from"./users.js?v=20261231003";
+import{saveMyPsrSummary}from"./psr-summary.js?v=20261231003";
+import{loadRivals,toggleRival,saveVisibility,rivalSongScores}from"./rivals.js?v=20261231003";
+import{filterScores,MEDALS,medalInfo,medalInfo as rivalMedalInfo,renderPopClass,renderScores,renderStats,renderUsers,setTheme,showTab}from"./ui.js?v=20261231003";
+import{loadBannerRequestSongs,loadFeedbackHistory,submitBannerRequest,submitFeedback,submitSongRequest}from"./requests.js?v=20261231003";
+import{approveBannerRequest,approveSongRequest,clearMyRegisteredScores,currentAdminTab,decideSyncCorrection,deleteFeedback,deleteUser,deleteVersion,exportUserScoresCsv,isAdmin,loadAdminNotices,loadCorrectionNoticeCounts,loadVersions,rejectBannerRequest,renderAdmin,saveSong,saveVersion,setAdminMasterFilters,setAdminPage,setAdminSearch,setAdminTab,updateStatus,uploadSongBanner}from"./admin.js?v=20261231003";
+import{loadWikiDifficulty,syncWikiDifficultyRange}from"./wiki-sync.js?v=20261231003";
+import{shareLevelMedalImage,shareMedalDistributionImage,sharePopClassImage}from"./share.js?v=20261231003";
+import{listPsrSnapshots,savePsrSnapshot,deletePsrSnapshot,comparePsrSnapshot}from"./psr-history.js?v=20261231003";
+import{listUpdateHistory,getUpdateHistory,saveUpdateHistory,deleteUpdateHistory,currentChanges,renderUpdateHistoryImage,downloadHistoryImage,shareHistoryImage,HISTORY_IMAGE_PAGE_SIZE}from"./update-history.js?v=20261231003";
 
 let scores=[],scorePage=1,userRows=[],userPage=1,userRequest=0,rivals=[],myUserId=null,authMode="login",selectedSong=null,editingScoreId=null,admin=false,adminEdit=null,preferenceUserId=null,officialPopnClass=null,gameVersions=[],selectedGameVersion=null,scoreLoadKey="",scoreDataDirty=true,adminCheckedUserId=null,rivalsLoadedUserId=null,refreshAuthPromise=null; 
 const $=selector=>document.querySelector(selector);
@@ -46,7 +46,65 @@ $("#gameVersionSelect").addEventListener("change",async event=>{
  try{await refreshAuth();if($(".tabs button.active")?.dataset.tab==="users")await refreshUsers(true);}catch(error){selectedGameVersion=previous;event.target.value=previous.id;localStorage.setItem("popn-game-version",previous.id);alert(error.message||error);}
 });
 function setScoreLoading(loading){const panel=$("#scoresPanel"),loader=$("#scoreLoading"),overview=$("#scoreOverview");panel?.classList.toggle("is-score-loading",loading);if(loader)loader.hidden=!loading;if(overview&&loading)overview.hidden=true;}
-async function performRefreshAuth(resetPage=true){window.psmLoading?.status("アカウントを確認しています",18);const user=await currentUser();myUserId=user?.id||null;if(isConfigured)await refreshGameVersions();if(user&&rivalsLoadedUserId!==user.id){rivals=await loadRivals().catch(()=>[]);rivalsLoadedUserId=user.id;}else if(!user){rivals=[];rivalsLoadedUserId=null;}document.body.classList.remove("auth-pending","auth-guest","auth-user");document.body.classList.add(user?"auth-user":"auth-guest");$("#logoutButton").hidden=!user;if(!user){invalidateUserCache();userRows=[];userRequest++;preferenceUserId=null;officialPopnClass=null;$("#playerName").textContent="";$("#officialPopnClass").textContent="－";admin=false;adminCheckedUserId=null;document.body.classList.remove("score-card-responsive");scores=[];scoreLoadKey="";scoreDataDirty=true;setScoreLoading(false);$("#scoreOverview").hidden=true;return;}const showLoading=!scores.length;try{if(showLoading)setScoreLoading(true);const profile=await loadMyProfile(user.id);$("#playerName").textContent=String(profile?.username||user.user_metadata?.username||"PLAYER");officialPopnClass=profile?.official_popn_class==null?null:Number(profile.official_popn_class);$("#officialPopnClass").textContent=Number.isFinite(officialPopnClass)?officialPopnClass.toFixed(2):"－";if(preferenceUserId!==user.id){setTheme(profile.theme);const level=profile.default_level==null?"ALL":String(profile.default_level);$("#defaultLevelFilter").value=level;$("#levelFilter").value=level;preferenceUserId=user.id;}if(adminCheckedUserId!==user.id){admin=await isAdmin().catch(()=>false);adminCheckedUserId=user.id;}$("#adminTabButton").hidden=!admin;document.querySelectorAll(".admin-only").forEach(x=>x.hidden=!admin);document.querySelector(".tabs").classList.toggle("has-admin",admin);document.body.classList.add("score-card-responsive");const nextScoreKey=`${user.id}|${selectedGameVersion?.id||""}`;if(isConfigured&&(scoreDataDirty||scoreLoadKey!==nextScoreKey||!scores.length)){window.psmLoading?.status("曲データを読み込んでいます",58);scores=await loadScoreCatalog(user.id,selectedGameVersion);await saveMyPsrSummary(scores,selectedGameVersion);invalidateUserCache();scoreLoadKey=nextScoreKey;scoreDataDirty=false;}else if(!isConfigured){scores=[];scoreLoadKey="";}populateVersionFilter();if(admin)await populateAdminMasterFilters();applyFilters(resetPage);$("#scoreOverview").hidden=false;}finally{if(showLoading)setScoreLoading(false);}}
+let sessionCheckedUserId=null;
+async function performRefreshAuth(resetPage=true){
+ window.psmLoading?.status("アカウントを確認しています",18);
+ const user=await currentUser();
+ myUserId=user?.id||null;
+ // Requests that do not need each other's result start together. Attach handlers now:
+ // a rejection must surface where the task is awaited, not as an unhandled rejection.
+ const start=task=>{task.catch(()=>{});return task;};
+ const versionsTask=start(isConfigured?refreshGameVersions():Promise.resolve());
+ if(!user){
+  await versionsTask;
+  rivals=[];rivalsLoadedUserId=null;
+  document.body.classList.remove("auth-pending","auth-guest","auth-user");document.body.classList.add("auth-guest");
+  $("#logoutButton").hidden=true;
+  invalidateUserCache();userRows=[];userRequest++;preferenceUserId=null;officialPopnClass=null;$("#playerName").textContent="";$("#officialPopnClass").textContent="－";admin=false;adminCheckedUserId=null;document.body.classList.remove("score-card-responsive");scores=[];scoreLoadKey="";scoreDataDirty=true;setScoreLoading(false);$("#scoreOverview").hidden=true;
+  return;
+ }
+ const profileTask=start(loadMyProfile(user.id));
+ const adminTask=adminCheckedUserId!==user.id?isAdmin().catch(()=>false):null;
+ const rivalsTask=rivalsLoadedUserId!==user.id?loadRivals().catch(()=>[]):null;
+ const revisionTask=isConfigured&&(scoreDataDirty||!scores.length)?start(loadCatalogRevision()):null;
+ await versionsTask;
+ if(rivalsTask){rivals=await rivalsTask;rivalsLoadedUserId=user.id;}
+ document.body.classList.remove("auth-pending","auth-guest","auth-user");document.body.classList.add("auth-user");
+ $("#logoutButton").hidden=false;
+ const showLoading=!scores.length;
+ try{
+  if(showLoading)setScoreLoading(true);
+  let profile;
+  try{profile=await profileTask;}
+  catch(error){if(await discardRejectedSession())return performRefreshAuth(resetPage);throw error;}
+  $("#playerName").textContent=String(profile?.username||user.user_metadata?.username||"PLAYER");
+  officialPopnClass=profile?.official_popn_class==null?null:Number(profile.official_popn_class);
+  $("#officialPopnClass").textContent=Number.isFinite(officialPopnClass)?officialPopnClass.toFixed(2):"－";
+  if(preferenceUserId!==user.id){
+   setTheme(profile.theme);
+   const level=profile.default_level==null?"ALL":String(profile.default_level);
+   $("#defaultLevelFilter").value=level;$("#levelFilter").value=level;preferenceUserId=user.id;
+  }
+  if(adminTask){admin=await adminTask;adminCheckedUserId=user.id;}
+  $("#adminTabButton").hidden=!admin;document.querySelectorAll(".admin-only").forEach(x=>x.hidden=!admin);document.querySelector(".tabs").classList.toggle("has-admin",admin);document.body.classList.add("score-card-responsive");
+  const nextScoreKey=`${user.id}|${selectedGameVersion?.id||""}`;
+  if(isConfigured&&(scoreDataDirty||scoreLoadKey!==nextScoreKey||!scores.length)){
+   window.psmLoading?.status("曲データを読み込んでいます",58);
+   scores=await loadScoreCatalog(user.id,selectedGameVersion,revisionTask);
+   // Only the user list reads this summary, so the score list does not wait for it.
+   saveMyPsrSummary(scores,selectedGameVersion).catch(error=>console.error(error)).finally(invalidateUserCache);
+   scoreLoadKey=nextScoreKey;scoreDataDirty=false;
+  }else if(!isConfigured){scores=[];scoreLoadKey="";}
+  populateVersionFilter();
+  if(admin)populateAdminMasterFilters().catch(error=>console.error(error));
+  applyFilters(resetPage);$("#scoreOverview").hidden=false;
+ }finally{if(showLoading)setScoreLoading(false);}
+ // Confirm once per user, after the screen is ready, that the server still accepts the session.
+ if(sessionCheckedUserId!==user.id){
+  sessionCheckedUserId=user.id;
+  discardRejectedSession().then(rejected=>{if(rejected)return refreshAuth();}).catch(error=>console.warn("Session check skipped",error));
+ }
+}
 async function refreshAuth(resetPage=true){if(refreshAuthPromise)return refreshAuthPromise;refreshAuthPromise=performRefreshAuth(resetPage).finally(()=>{refreshAuthPromise=null;});return refreshAuthPromise;}
 function updateAdminScoreCardPreviewScale(){}
 function scheduleAdminScoreCardPreview(){}
@@ -238,7 +296,7 @@ async function loadGuideDialog(){
   if($("#guideDialog"))return $("#guideDialog");
   if(!guideLoadPromise){
     guideLoadPromise=(async()=>{
-      const response=await fetch("./partials/guide.html?v=20261231002");
+      const response=await fetch("./partials/guide.html?v=20261231003");
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       const template=document.createElement("template");
       template.innerHTML=await response.text();

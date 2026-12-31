@@ -1,7 +1,7 @@
-const VERSION="20261231002";
+const VERSION="20261231003";
 
 async function fetchPartial(name){
-  const response=await fetch(`./partials/${name}.html?v=${VERSION}`,{cache:"no-store"});
+  const response=await fetch(`./partials/${name}.html?v=${VERSION}`);
   if(!response.ok)throw new Error(`${name}.html: HTTP ${response.status}`);
   return await response.text();
 }
@@ -9,6 +9,12 @@ async function fetchPartial(name){
 async function boot(){
   try{
     window.psmLoading?.status("画面を準備しています");
+
+    // Runs alongside the HTML downloads, but app.js still waits for its answer:
+    // the app must not start saving a sync that a version reload would interrupt.
+    const versionCheck=import(`./version-check.js?v=${VERSION}`)
+      .then(async module=>({watchForUpdates:module.watchForUpdates,reloading:await module.checkOnLaunch()}));
+    versionCheck.catch(()=>{});
 
     // User UI is split from index.html. Admin HTML is isolated in admin-only partials.
     const [auth,app,dialogs,adminMenu,adminPanel,adminDialog]=await Promise.all([
@@ -32,8 +38,8 @@ async function boot(){
     document.querySelector("#adminPanelMount").innerHTML=adminPanel;
     document.querySelector("#adminDialogMount").innerHTML=adminDialog;
 
-    const {checkOnLaunch,watchForUpdates}=await import(`./version-check.js?v=${VERSION}`);
-    if(await checkOnLaunch())return;
+    const {watchForUpdates,reloading}=await versionCheck;
+    if(reloading)return;
     watchForUpdates();
     await import(`./app.js?v=${VERSION}`);
   }catch(error){

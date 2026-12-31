@@ -1,6 +1,6 @@
-import{popClassSelection,songPopClass}from"./scores.js?v=3.3.79";
-import{medalInfo}from"./ui.js?v=3.2.49";
-import{SHARE_TEXT}from"./share-text.js?v=3.4.6";
+import{popClassSelection,songPopClass}from"./scores.js?v=20261231003";
+import{medalInfo}from"./ui.js?v=20261231003";
+import{SHARE_TEXT}from"./share-text.js?v=20261231003";
 
 const HASHTAG="#popn_score_manager",BG="#fffaf0",PANEL="#fffdf6",INK="#142b67",MUTED="#69789d",LINE="#3153a0",ACCENT="#ffd851",PINK="#ff789a";
 const TARGET_BYTES=1024*1024;

@@ -1,5 +1,5 @@
 import{requireDb}from"./supabase.js";
-import{popClassSelection}from"./scores.js?v=3.3.79";
+import{popClassSelection}from"./scores.js?v=20261231003";
 
 // Display and persistence both use the same JavaScript selection and rating.
 // Called after scores are read back from Supabase after a completed write.
