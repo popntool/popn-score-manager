@@ -1,9 +1,9 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231020";
-import { loadUsers } from "../api/users.js?v=20261231020";
-import { openMenuChild } from "./dialogs.js?v=20261231020";
-import { copyPoptomo, renderUserPage, userRow } from "./users.js?v=20261231020";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231020";
-import { state } from "../state.js?v=20261231020";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20261231021";
+import { loadUsers } from "../api/users.js?v=20261231021";
+import { openMenuChild } from "./dialogs.js?v=20261231021";
+import { copyPoptomo, renderUserPage, userRow } from "./users.js?v=20261231021";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231021";
+import { state } from "../state.js?v=20261231021";
 
 // Highest PSR first. The figures come from the user list, which may still be loading.
 function showRivals(users = []) {

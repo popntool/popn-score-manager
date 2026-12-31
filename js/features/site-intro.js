@@ -1,11 +1,11 @@
 // Sample screens under the login form. They use the markup of the real screens, so they follow the
 // current design and theme. Drawn for guests only: signed-in users download none of these images.
-import { medalBarHtml } from "./score-list.js?v=20261231020";
-import { songCard, songHero } from "./song-card.js?v=20261231020";
-import { rivalComparison } from "./song-detail.js?v=20261231020";
-import { syncUpdateCard } from "./sync-results.js?v=20261231020";
-import { $ } from "../lib/dom.js?v=20261231020";
-import { clearStatusFromMedal } from "../lib/medals.js?v=20261231020";
+import { medalBarHtml } from "./score-list.js?v=20261231021";
+import { songCard, songHero } from "./song-card.js?v=20261231021";
+import { rivalComparison } from "./song-detail.js?v=20261231021";
+import { syncUpdateCard } from "./sync-results.js?v=20261231021";
+import { $ } from "../lib/dom.js?v=20261231021";
+import { clearStatusFromMedal } from "../lib/medals.js?v=20261231021";
 
 // Sample records. Never put a player name here: anyone can open this page.
 const song = (title, genre, level, banner, medal, score, currentMedal = medal, currentScore = score) => ({
