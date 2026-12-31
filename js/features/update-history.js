@@ -1,24 +1,24 @@
-import { currentUser } from "../api/auth.js?v=20261231027";
+import { currentUser } from "../api/auth.js?v=20261231028";
 import {
   currentChanges,
   deleteUpdateHistory,
   getUpdateHistory,
   listUpdateHistory,
   saveUpdateHistory,
-} from "../api/update-history.js?v=20261231027";
-import { askConfirm } from "./dialogs.js?v=20261231027";
-import { historyRow, icon } from "./song-card.js?v=20261231027";
-import { syncUpdateCard } from "./sync-results.js?v=20261231027";
+} from "../api/update-history.js?v=20261231028";
+import { askConfirm } from "./dialogs.js?v=20261231028";
+import { historyRow, icon } from "./song-card.js?v=20261231028";
+import { syncUpdateCard } from "./sync-results.js?v=20261231028";
 import {
   HISTORY_IMAGE_PAGE_SIZE,
   downloadHistoryImage,
   renderUpdateHistoryImage,
   shareHistoryImage,
-} from "../images/update-history.js?v=20261231027";
-import { withCurrentBanners } from "../lib/banners.js?v=20261231027";
-import { $, escapeHtml } from "../lib/dom.js?v=20261231027";
-import { formatDateTime } from "../lib/format.js?v=20261231027";
-import { state } from "../state.js?v=20261231027";
+} from "../images/update-history.js?v=20261231028";
+import { withCurrentBanners } from "../lib/banners.js?v=20261231028";
+import { $, escapeHtml } from "../lib/dom.js?v=20261231028";
+import { formatDateTime } from "../lib/format.js?v=20261231028";
+import { state } from "../state.js?v=20261231028";
 
 // The list and the updated songs of one save are separate dialogs. The image is made from the same save.
 let updateHistoryRows = [],

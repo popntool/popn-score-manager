@@ -1,6 +1,6 @@
 // The two screens before login: the introduction and the login/registration form.
 // bootstrap.js starts this before the rest of the app, so it must not import anything that needs Supabase.
-import { $ } from "../lib/dom.js?v=20261231027";
+import { $ } from "../lib/dom.js?v=20261231028";
 
 export let authMode = "login";
 export function setAuthMode(mode) {
@@ -22,6 +22,7 @@ export function setAuthMode(mode) {
   confirmRow.hidden = loginMode;
   notice.hidden = loginMode;
   $("#authGateUsernameNotice").hidden = loginMode;
+  $("#authGatePolicyNotice").hidden = loginMode;
   confirmInput.required = !loginMode;
   if (loginMode) confirmInput.value = "";
   $("#authGateError").textContent = "";
@@ -36,8 +37,9 @@ function showScreen() {
     wasForm = !$("#authGate").hidden;
   $("#authGate").hidden = !mode;
   $("#siteIntro").hidden = Boolean(mode);
-  if (mode) setAuthMode(mode);
-  else if (wasForm && document.body.classList.contains("auth-guest")) window.scrollTo(0, introScroll);
+  // Closing a dialog over the form also ends up here; keep the tab the person chose.
+  if (mode && !wasForm) setAuthMode(mode);
+  else if (!mode && wasForm && document.body.classList.contains("auth-guest")) window.scrollTo(0, introScroll);
 }
 
 function openForm(mode) {

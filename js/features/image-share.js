@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20261231027";
-import { fillBannerWall } from "./random-banners.js?v=20261231027";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231027";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231027";
-import { sharePopClassImage } from "../images/class-targets.js?v=20261231027";
-import { $ } from "../lib/dom.js?v=20261231027";
-import { initLevelRange } from "../lib/level-range.js?v=20261231027";
-import { popClassSelection } from "../lib/rating.js?v=20261231027";
-import { state } from "../state.js?v=20261231027";
+import { currentUser } from "../api/auth.js?v=20261231028";
+import { fillBannerWall } from "./random-banners.js?v=20261231028";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20261231028";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20261231028";
+import { sharePopClassImage } from "../images/class-targets.js?v=20261231028";
+import { $ } from "../lib/dom.js?v=20261231028";
+import { initLevelRange } from "../lib/level-range.js?v=20261231028";
+import { popClassSelection } from "../lib/rating.js?v=20261231028";
+import { state } from "../state.js?v=20261231028";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),
