@@ -1,5 +1,5 @@
-import { compareCharts } from "../lib/charts.js?v=20261231005";
-import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231005";
+import { compareCharts } from "../lib/charts.js?v=20261231006";
+import { escapeHtml, pagerControls } from "../lib/dom.js?v=20261231006";
 import {
   COOL_PERFECT,
   clearCounts,
@@ -8,8 +8,8 @@ import {
   medalInfo,
   medalOrder,
   medalStats,
-} from "../lib/medals.js?v=20261231005";
-import { popClassSelection, rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231005";
+} from "../lib/medals.js?v=20261231006";
+import { popClassSelection, rankFromScore, rankImageUrl, songPopClass } from "../lib/rating.js?v=20261231006";
 
 const PAGE_SIZE = 50;
 // Much faster than localeCompare() when sorting thousands of rows.

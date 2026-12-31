@@ -133,13 +133,12 @@ footer {
 }
 .psm-wordmark {
   display: block;
-  object-fit: contain;
-  object-position: left center;
   max-width: 100%;
   height: auto;
+  color: var(--text);
 }
 .psm-wordmark-header {
-  width: 200px;
+  width: 180px;
 }
 .player-bar::before {
   content: "";
