@@ -50,7 +50,9 @@ export function initAdminCorrections() {
     }
     if (
       !(await askConfirm(
-        decision === "approved" ? "公式サイトのジャンル名を曲マスターへ反映しますか？" : "登録済みの曲とは別の曲として扱いますか？\n曲の追加は「登録依頼」で承認できます。",
+        decision === "approved"
+          ? "公式サイトのジャンル名を曲マスターへ反映しますか？"
+          : "登録済みの曲とは別の曲として扱いますか？\n曲の追加は「登録依頼」で承認できます。",
       ))
     )
       return;
@@ -72,7 +74,8 @@ export function initAdminCorrections() {
       alert("修正依頼を選択してください。");
       return;
     }
-    if (!(await askConfirm(`選択した${ids.length}件を${decision === "approved" ? "承認" : "「別の曲」と"}しますか？`))) return;
+    if (!(await askConfirm(`選択した${ids.length}件を${decision === "approved" ? "承認" : "「別の曲」と"}しますか？`)))
+      return;
     batch.disabled = true;
     try {
       await decideCorrections(ids, decision);

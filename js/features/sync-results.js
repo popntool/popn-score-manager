@@ -1,4 +1,12 @@
-import { bannerHtml, cardFoot, chartTag, currentRecord, isUnplayed, medalHtml, rankHtml } from "./song-card.js?v=20261231024";
+import {
+  bannerHtml,
+  cardFoot,
+  chartTag,
+  currentRecord,
+  isUnplayed,
+  medalHtml,
+  rankHtml,
+} from "./song-card.js?v=20261231024";
 import { $, escapeHtml } from "../lib/dom.js?v=20261231024";
 import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20261231024";
 
