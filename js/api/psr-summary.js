@@ -1,5 +1,5 @@
-import { requireDb } from "./supabase.js?v=20261231008";
-import { popClassSelection } from "../lib/rating.js?v=20261231008";
+import { requireDb } from "./supabase.js?v=20261231009";
+import { popClassSelection } from "../lib/rating.js?v=20261231009";
 
 // Display and persistence both use the same JavaScript selection and rating.
 // Called after scores are read back from Supabase after a completed write.

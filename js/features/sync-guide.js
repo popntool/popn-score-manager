@@ -1,4 +1,4 @@
-import { $ } from "../lib/dom.js?v=20261231008";
+import { $ } from "../lib/dom.js?v=20261231009";
 
 function openSyncDialog(from) {
   const dialog = $("#syncDialog");
@@ -161,8 +161,7 @@ function syncCodeReady() {
 
 export function initSyncGuide() {
   $("#syncHelpButton").addEventListener("click", () => openSyncDialog("menu"));
-  for (const id of ["#scoreSyncButton", "#scoreStartSyncButton"])
-    $(id).addEventListener("click", () => openSyncDialog("page"));
+  $("#scoreStartSyncButton").addEventListener("click", () => openSyncDialog("page"));
   // Preload once; do not fetch between the user's tap and the clipboard operation.
   prepareSyncBookmarklet().catch(() => {});
   syncCopyButton.addEventListener("click", () => {
