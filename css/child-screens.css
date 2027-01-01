@@ -210,9 +210,6 @@ dialog input::file-selector-button {
 .image-share-section {
   padding-top: 0 !important;
 }
-.image-share-section:first-of-type {
-  margin-top: 3px !important;
-}
 .image-share-lead {
   padding-top: 14px;
 }

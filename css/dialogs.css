@@ -68,15 +68,24 @@ dialog.psm-child-dialog > form:only-child > * {
   padding: env(safe-area-inset-top, 0px) 8px 0 4px;
   background: var(--page);
 }
-/* Song banners run behind the title of the menu's screens. The song screens show their own banner right below. */
-dialog.psm-child-dialog:not(#menuDialog, #songDetailDialog, #manualDialog) .account-dialog-header,
-.banner-heading {
-  background:
-    linear-gradient(90deg, rgba(var(--veil), 0.95) 0 45%, rgba(var(--veil), 0.4) 100%),
-    var(--header-banner-1, none) right 0 bottom 1px / 244px 58px no-repeat,
-    var(--header-banner-2, none) right 247px bottom 1px / 244px 58px no-repeat,
-    var(--header-banner-3, none) right 494px bottom 1px / 244px 58px no-repeat,
-    var(--page);
+/* Two whole song banners, never under text: below the header of the menu and its screens,
+   and above each choice of the share screen. */
+.banner-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0 calc(var(--inset) * -1);
+}
+.banner-strip img {
+  width: 100%;
+  height: auto;
+}
+dialog form > .account-dialog-header + .banner-strip {
+  margin-top: -14px;
+}
+/* Text that starts right below the banners needs room. */
+dialog > .banner-strip:has(+ :is(p, .player-ratings, #classCompareContent)) {
+  margin-bottom: 12px;
 }
 .account-dialog-header :is(h1, h2) {
   flex: 1;
@@ -248,52 +257,24 @@ body > .psm-floating-medal-picker > .compact-medal-option :is(img, .compact-meda
   color: var(--text);
 }
 
-/* Four whole song banners as a dimmed background, with a name and a figure over them:
-   the top of the menu and each choice of the share screen. */
-:is(.menu-player, .share-cover) {
-  display: grid;
-  position: relative;
-  margin: 0 calc(var(--inset) * -1);
-  overflow: hidden;
-  background: var(--surface-2);
-  color: var(--card-text);
+/* A name and its figure under the banners: the player in the menu, each choice of the share screen. */
+.banner-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
 }
-:is(.menu-player, .share-cover) > * {
-  grid-area: 1 / 1;
+.banner-caption > :first-child {
   min-width: 0;
-}
-.menu-player-wall {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-}
-.menu-player-wall img {
-  width: 100%;
-  height: auto;
-}
-:is(.menu-player, .share-cover)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(var(--veil), 0.95) 0 40%, rgba(var(--veil), 0.35) 100%);
-}
-:is(.menu-player-body, .share-cover-body) {
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  gap: 4px;
-  padding: 0 var(--inset);
-}
-.menu-player-name {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 1.05rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-:is(.menu-player, .share-cover) small {
-  color: var(--card-muted);
+.banner-caption .player-rating {
+  flex: none;
+  justify-items: end;
 }
-:is(.menu-player, .share-cover) .player-rating strong {
+.banner-caption .player-rating strong {
   font-size: 36px;
   line-height: 36px;
 }

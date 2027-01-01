@@ -1,12 +1,12 @@
-import { currentUser } from "../api/auth.js?v=20270101003";
-import { fillBannerWall } from "./random-banners.js?v=20270101003";
-import { shareLevelMedalImage } from "../images/level-medals.js?v=20270101003";
-import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20270101003";
-import { sharePopClassImage } from "../images/class-targets.js?v=20270101003";
-import { $ } from "../lib/dom.js?v=20270101003";
-import { initLevelRange } from "../lib/level-range.js?v=20270101003";
-import { popClassSelection } from "../lib/rating.js?v=20270101003";
-import { state } from "../state.js?v=20270101003";
+import { currentUser } from "../api/auth.js?v=20270101004";
+import { fillBannerStrip } from "./random-banners.js?v=20270101004";
+import { shareLevelMedalImage } from "../images/level-medals.js?v=20270101004";
+import { shareMedalDistributionImage } from "../images/medal-distribution.js?v=20270101004";
+import { sharePopClassImage } from "../images/class-targets.js?v=20270101004";
+import { $ } from "../lib/dom.js?v=20270101004";
+import { initLevelRange } from "../lib/level-range.js?v=20270101004";
+import { popClassSelection } from "../lib/rating.js?v=20270101004";
+import { state } from "../state.js?v=20270101004";
 
 function populateShareLevels() {
   const select = $("#shareLevelSelect"),
@@ -41,10 +41,9 @@ export async function runImageShare(button, task) {
 }
 
 // The top of each choice shows the banners that will be on the image.
-// Four cover it; a level with fewer songs repeats them.
 function bannersOf(rows) {
-  const urls = [...new Set(rows.map((row) => row.banner_url).filter(Boolean))].slice(0, 4);
-  return urls.length ? Array.from({ length: 4 }, (_, index) => urls[index % urls.length]) : [];
+  const urls = [...new Set(rows.map((row) => row.banner_url).filter(Boolean))].slice(0, 2);
+  return urls.length === 1 ? [urls[0], urls[0]] : urls;
 }
 const songsBetween = (low, high) =>
   state.scores
@@ -54,18 +53,18 @@ const songsBetween = (low, high) =>
 function fillLevelCover() {
   const level = Number($("#shareLevelSelect").value);
   $("#shareLevelFigure").textContent = level || "－";
-  fillBannerWall($("#shareLevelWall"), bannersOf(songsBetween(level, level)));
+  fillBannerStrip($("#shareLevelWall"), bannersOf(songsBetween(level, level)));
 }
 function fillRangeCover() {
   const low = Number($("#shareRangeStartSelect").value),
     high = Number($("#shareRangeEndSelect").value);
   $("#shareRangeFigure").textContent = low === high ? low : `${low}～${high}`;
-  fillBannerWall($("#shareRangeWall"), bannersOf(songsBetween(low, high)));
+  fillBannerStrip($("#shareRangeWall"), bannersOf(songsBetween(low, high)));
 }
 function fillShareCovers() {
   const { current, other, total } = popClassSelection(state.scores);
   $("#shareClassFigure").textContent = total.toFixed(2);
-  fillBannerWall($("#shareClassWall"), bannersOf([...current, ...other].sort((a, b) => b.pop_class - a.pop_class)));
+  fillBannerStrip($("#shareClassWall"), bannersOf([...current, ...other].sort((a, b) => b.pop_class - a.pop_class)));
   fillLevelCover();
   fillRangeCover();
 }
