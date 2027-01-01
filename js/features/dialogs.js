@@ -1,5 +1,5 @@
-import { changeHeaderBanners, fillBannerWall, randomBanners } from "./random-banners.js?v=20270101003";
-import { $ } from "../lib/dom.js?v=20270101003";
+import { fillBannerStrip } from "./random-banners.js?v=20270101004";
+import { $ } from "../lib/dom.js?v=20270101004";
 
 let lockedScroll = 0;
 export function lockPageScroll(scrollY) {
@@ -14,7 +14,6 @@ function syncDialogLock() {
     locked = document.body.classList.contains("modal-open");
   if (open && !locked) {
     lockPageScroll(window.scrollY);
-    changeHeaderBanners();
   } else if (!open && locked) {
     document.body.classList.remove("modal-open");
     document.body.style.top = "";
@@ -22,9 +21,25 @@ function syncDialogLock() {
   }
 }
 
+// Every full screen gets two song banners below its header, other ones each time it opens.
+// The song screens and the share screen show banners of their own there.
+function addBannerStrip(dialog) {
+  const header = dialog.querySelector(".account-dialog-header");
+  if (!header || dialog.matches("#songDetailDialog, #manualDialog, #imageShareDialog")) return null;
+  const strip = document.createElement("div");
+  strip.className = "banner-strip";
+  strip.setAttribute("aria-hidden", "true");
+  header.after(strip);
+  return strip;
+}
+
 export function bindDialog(dialog) {
   dialog.addEventListener("close", () => queueMicrotask(syncDialogLock));
-  new MutationObserver(syncDialogLock).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  const strip = addBannerStrip(dialog);
+  new MutationObserver(() => {
+    if (dialog.open && strip) fillBannerStrip(strip);
+    syncDialogLock();
+  }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
   dialog
     .querySelectorAll("[data-dialog-close]")
     .forEach((button) => button.addEventListener("click", () => dialog.close()));
@@ -65,11 +80,9 @@ export function askText(message) {
   });
 }
 
-// The top of the menu: the player over song banners that change every time.
 function openMenu() {
   $("#menuPlayerName").textContent = $("#playerName").textContent;
   $("#menuPlayerClass").textContent = $("#totalPopClass").textContent;
-  fillBannerWall($("#menuPlayerWall"), randomBanners(4));
   $("#menuDialog").showModal();
 }
 
@@ -82,6 +95,7 @@ export function initDialogs() {
   document.querySelectorAll("dialog").forEach(bindDialog);
   window.alert = showNotice;
   $("#menuButton").addEventListener("click", openMenu);
+  $("#adminTabButton").addEventListener("click", () => fillBannerStrip($("#adminBanners")));
   $("#adminOpenButton").addEventListener("click", () => {
     $("#menuDialog").close();
     $("#adminTabButton").click();

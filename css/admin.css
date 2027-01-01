@@ -14,10 +14,11 @@
 }
 
 /* Every section stays in view, so pending requests are not hidden off screen. */
-.banner-heading {
-  height: 60px;
-  margin: -12px -16px 0;
-  padding: 0 16px;
+#adminPanel {
+  --inset: 16px;
+}
+#adminPanel > .banner-strip {
+  max-width: 560px;
 }
 .admin-tabs {
   display: grid;

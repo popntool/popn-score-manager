@@ -11,14 +11,14 @@ import {
   rejectBannerRequest,
   rejectSongRequest,
   updateStatus,
-} from "../../api/admin.js?v=20270101003";
-import { invalidateUserCache } from "../../api/users.js?v=20270101003";
-import { openAdminEditor } from "./editor.js?v=20270101003";
-import { renderAdmin, setAdminMasterFilters, setAdminPage, setAdminSearch, setAdminTab } from "./list.js?v=20270101003";
-import { askConfirm, askText } from "../dialogs.js?v=20270101003";
-import { $, debounce, escapeHtml } from "../../lib/dom.js?v=20270101003";
-import { refreshGameVersions } from "../../session.js?v=20270101003";
-import { state } from "../../state.js?v=20270101003";
+} from "../../api/admin.js?v=20270101004";
+import { invalidateUserCache } from "../../api/users.js?v=20270101004";
+import { openAdminEditor } from "./editor.js?v=20270101004";
+import { renderAdmin, setAdminMasterFilters, setAdminPage, setAdminSearch, setAdminTab } from "./list.js?v=20270101004";
+import { askConfirm, askText } from "../dialogs.js?v=20270101004";
+import { $, debounce, escapeHtml } from "../../lib/dom.js?v=20270101004";
+import { refreshGameVersions } from "../../session.js?v=20270101004";
+import { state } from "../../state.js?v=20270101004";
 
 export async function populateAdminMasterFilters() {
   const select = $("#adminVersionFilter"),
