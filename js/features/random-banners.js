@@ -1,9 +1,19 @@
-// Random song banners for the loading screen, the menu and its screens.
-import { state } from "../state.js?v=20270101004";
+// Random song banners for the loading screen, the top of the menu and the headers of its screens.
+import { state } from "../state.js?v=20270101005";
 
 const STORAGE_KEY = "psm-loading-banners";
 const FETCH_COUNT = 16;
 const KEEP_COUNT = 96;
+
+// The headers of the menu screens draw these from the stylesheet (see dialogs.css).
+export function changeHeaderBanners() {
+  randomBanners(3).forEach((url, index) =>
+    document.documentElement.style.setProperty(
+      `--header-banner-${index + 1}`,
+      `url("${new URL(url, document.baseURI).href}")`,
+    ),
+  );
+}
 
 export function randomBanners(count) {
   const urls = [...new Set(state.scores.map((row) => row.banner_url).filter(Boolean))],
@@ -13,8 +23,8 @@ export function randomBanners(count) {
   return picked;
 }
 
-export function fillBannerStrip(strip, urls = randomBanners(2)) {
-  strip.replaceChildren(
+export function fillBannerWall(wall, urls) {
+  wall.replaceChildren(
     ...urls.map((url) => {
       const image = new Image(244, 58);
       image.alt = "";

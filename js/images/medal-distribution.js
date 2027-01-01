@@ -11,9 +11,9 @@ import {
   shareBlob,
   text,
   theme,
-} from "./common.js?v=20270101004";
-import { canvasToBlob } from "../lib/canvas.js?v=20270101004";
-import { medalStats } from "../lib/medals.js?v=20270101004";
+} from "./common.js?v=20270101005";
+import { canvasToBlob } from "../lib/canvas.js?v=20270101005";
+import { medalStats } from "../lib/medals.js?v=20270101005";
 
 const LEVEL_W = 72,
   TOTAL_W = 76,
