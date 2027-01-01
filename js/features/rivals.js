@@ -1,9 +1,9 @@
-import { loadRivals, toggleRival } from "../api/rivals.js?v=20270101004";
-import { loadUsers } from "../api/users.js?v=20270101004";
-import { openMenuChild } from "./dialogs.js?v=20270101004";
-import { copyPoptomo, renderUserPage, userRow } from "./users.js?v=20270101004";
-import { $, escapeHtml } from "../lib/dom.js?v=20270101004";
-import { state } from "../state.js?v=20270101004";
+import { loadRivals, toggleRival } from "../api/rivals.js?v=20270101005";
+import { loadUsers } from "../api/users.js?v=20270101005";
+import { openMenuChild } from "./dialogs.js?v=20270101005";
+import { copyPoptomo, renderUserPage, userRow } from "./users.js?v=20270101005";
+import { $, escapeHtml } from "../lib/dom.js?v=20270101005";
+import { state } from "../state.js?v=20270101005";
 
 // Highest class first. The figures come from the user list, which may still be loading.
 function showRivals(users = []) {

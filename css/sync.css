@@ -1,5 +1,6 @@
 /* Score sync guide and result dialogs. */
 .sync-dialog form {
+  gap: 14px;
   background: var(--surface);
   color: var(--text);
 }

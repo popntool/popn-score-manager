@@ -6,9 +6,9 @@ import {
   isUnplayed,
   medalHtml,
   rankHtml,
-} from "./song-card.js?v=20270101004";
-import { $, escapeHtml } from "../lib/dom.js?v=20270101004";
-import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20270101004";
+} from "./song-card.js?v=20270101005";
+import { $, escapeHtml } from "../lib/dom.js?v=20270101005";
+import { currentMedalCode, isSameMedal } from "../lib/medals.js?v=20270101005";
 
 export function storedSyncRow(row) {
   return row && !String(row.id || "").startsWith("catalog:") && String(row.source || "") !== "catalog";
